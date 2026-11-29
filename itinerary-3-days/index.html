@@ -219,6 +219,14 @@
         }
         .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
         .wa-float:hover { transform: scale(1.1); }
+        /* Itinerary photo strip: authentic tour photographs */
+        .itin-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 0 0 20px; }
+        .itin-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid #222; border-radius: 8px; }
+        .itin-photos img.pos-top { object-position: 50% 8%; }
+        @media (max-width: 600px) {
+            .itin-photos { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .itin-photos img:first-child { grid-column: 1 / -1; }
+        }
     </style>
 </head>
 <body>
@@ -246,6 +254,12 @@
         <h1 class="playfair">3-Day Custom Cairo & Day-Trip Itinerary</h1>
         <p>Our sweet-spot itinerary for first-time visitors with three full days. Choose any <strong>three</strong> of our seven private tours—usually two core days in Greater Cairo plus either historic Old Cairo or a full-day trip out to Alexandria or Fayoum.</p>
     </section>
+
+    <div class="itin-photos">
+        <img src="/travelers-waving-stone-temple-colonnade-egyp.webp" alt="Group of travelers waving between the granite pillars inside the Valley Temple of Khafre at the Giza Plateau" width="958" height="540" fetchpriority="high" decoding="async">
+        <img src="/alexandria-qaitbay-citadel-private-tour-group.webp" alt="Private tour group standing by the harbor beside the walls of the Citadel of Qaitbay in Alexandria" width="1600" height="720" loading="lazy" decoding="async">
+        <img src="/fayoum-desert-lake-private-tour-group.webp" alt="Private tour group smiling beside a desert lake with sand dunes in Fayoum" width="1600" height="1086" loading="lazy" decoding="async">
+    </div>
 
     <div class="itinerary-grid">
         <div class="selection-content">
