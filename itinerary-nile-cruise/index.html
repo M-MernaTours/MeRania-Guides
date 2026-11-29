@@ -230,6 +230,14 @@
             .itin-photos { grid-template-columns: 1fr 1fr; gap: 10px; }
             .itin-photos img:first-child { grid-column: 1 / -1; }
         }
+        /* Booking assurances (shared trust pattern) */
+        p.tb-note { margin: 12px 0 0; color: #a8a8a8; font-size: 0.8rem; line-height: 1.6; }
+        .tb-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+        .tb-split { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); text-align: left; }
+        p.tb-head { color: var(--gold); font-size: 0.72rem; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; line-height: 1.5; margin: 0 0 8px; }
+        .tb-terms { list-style: none; margin: 0; padding: 0; }
+        .tb-terms li { position: relative; padding-left: 16px; color: #c8c8c8; font-size: 0.84rem; line-height: 1.6; margin: 0 0 8px; }
+        .tb-terms li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
     </style>
 </head>
 <body>
@@ -322,7 +330,15 @@
                 <h2 class="playfair gold-text">Plan Your Nile Cruise</h2>
                 <p style="color: #888; font-size: 0.9rem; margin-top: 15px;">We match your cruise embarkation day to your flights, reserve your cabin, and handle all private shore guiding from Luxor through Aswan.</p>
                 <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20a%20private%20Nile%20Cruise%20Package." target="_blank" rel="noopener noreferrer" class="book-btn" style="margin-top: 30px;">Request Quote</a>
-                <p style="margin-top:20px; font-size:0.8rem; color:#858585;">Direct reply on WhatsApp · Cruise deposit and cancellation terms shared before you confirm</p>
+                <div class="tb-split">
+                    <p class="tb-head">Nile cruise booking (supplier terms)</p>
+                    <ul class="tb-terms">
+                        <li>Deposit of one cruise night per traveller; balance seven days before departure</li>
+                        <li>Booking within seven days: payment schedule agreed in your quotation</li>
+                        <li>Domestic flights: the airline&#x27;s terms apply</li>
+                    </ul>
+                    <p class="tb-note">Cruise cancellation terms are shared before you confirm · <a href="/process-policies/">Booking policies</a></p>
+                </div>
             </div>
         </aside>
     </div>

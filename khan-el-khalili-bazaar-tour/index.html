@@ -255,6 +255,12 @@
         }
         .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
         .wa-float:hover { transform: scale(1.1); }
+        /* Booking assurances (shared trust pattern) */
+        .tb-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 24px auto 0; padding: 0; max-width: 760px; }
+        .tb-row li { display: inline-flex; align-items: baseline; gap: 8px; color: #d8d8d8; font-size: 0.9rem; line-height: 1.5; }
+        .tb-row li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; }
+        p.tb-scope { margin: 12px auto 0; max-width: 760px; color: #a8a8a8; font-size: 0.82rem; line-height: 1.6; text-align: center; }
+        .tb-scope a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
     </style>
 </head>
 <body>
@@ -407,6 +413,13 @@
             <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20a%20Private%20Khan%20El%20Khalili%20Walking%20Tour." target="_blank" rel="noopener noreferrer" class="btn-gold">Plan on WhatsApp</a>
             <a href="/contact/" class="btn-outline">Contact Us</a>
         </div>
+        <ul class="tb-row" aria-label="Booking assurances">
+            <li>No deposit</li>
+            <li>Free cancellation</li>
+            <li>Pay when you meet your guide</li>
+            <li>No obligation to shop</li>
+        </ul>
+        <p class="tb-scope">Standard private tour terms. <a href="/process-policies/">Booking policies</a></p>
         <p class="kh-more">Planning more of Cairo? See our <a href="/day-tours/" class="internal-link">private day tours</a>, our <a href="/post-cairo-activities/" class="internal-link">visual guide to Cairo and Giza experiences</a> and <a href="/things-to-do-in-cairo/" class="internal-link">things to do in Cairo</a>.</p>
     </section>
 </main>
