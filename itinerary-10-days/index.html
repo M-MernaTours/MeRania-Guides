@@ -217,6 +217,14 @@
         }
         .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
         .wa-float:hover { transform: scale(1.1); }
+        /* Itinerary photo strip: authentic tour photographs */
+        .itin-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 0 0 20px; }
+        .itin-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid #222; border-radius: 8px; }
+        .itin-photos img.pos-top { object-position: 50% 8%; }
+        @media (max-width: 600px) {
+            .itin-photos { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .itin-photos img:first-child { grid-column: 1 / -1; }
+        }
     </style>
 </head>
 <body>
@@ -248,6 +256,12 @@
         <h1 class="playfair">10-Day Private Egypt Itinerary: Cairo, Luxor & Aswan</h1>
         <p>Designed for travelers who want the classic Cairo-to-Abu-Simbel route at a steadier pace. Compared with our 8-day schedule, the extra two days open up unhurried time in Aswan for Nubian culture and a calm departure morning.</p>
     </section>
+
+    <div class="itin-photos">
+        <img src="/ramses-ii-statue-memphis-tourists.webp" alt="Private tour guests with their licensed guide in front of the colossal reclining statue of Ramses II at Memphis Open-Air Museum" width="1024" height="768" fetchpriority="high" decoding="async">
+        <img src="/is4.webp" alt="Two travelers standing in the arcaded courtyard of a historic mosque in Islamic Cairo" width="1600" height="1200" loading="lazy" decoding="async">
+        <img src="/luxor-east-bank-colossal-seated-pharaoh-statue.webp" alt="Colossal seated granite statue of a pharaoh beside carved temple columns on Luxor's East Bank" width="1199" height="1426" class="pos-top" loading="lazy" decoding="async">
+    </div>
 
     <div class="itinerary-grid">
         <div class="itinerary-timeline">

@@ -213,6 +213,14 @@
         }
         .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
         .wa-float:hover { transform: scale(1.1); }
+        /* Itinerary photo strip: authentic tour photographs */
+        .itin-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 0 0 20px; }
+        .itin-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid #222; border-radius: 8px; }
+        .itin-photos img.pos-top { object-position: 50% 8%; }
+        @media (max-width: 600px) {
+            .itin-photos { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .itin-photos img:first-child { grid-column: 1 / -1; }
+        }
     </style>
 </head>
 <body>
@@ -240,6 +248,12 @@
         <h1 class="playfair">2-Tour Private Cairo Itinerary (48-Hour Highlights)</h1>
         <p>Built for travelers on a short weekend break, business extension, or 48-hour layover. Pick any <strong>two</strong> of our seven private day tours from Cairo and see the highlights with your own licensed Egyptologist, a private air-conditioned vehicle, and start times planned around your flights.</p>
     </section>
+
+    <div class="itin-photos">
+        <img src="/giza-pyramids-women-private-tour-group.webp" alt="Group of travelers smiling and waving in the desert with the Giza pyramids behind them" width="1416" height="720" fetchpriority="high" decoding="async">
+        <img src="/grand-egyptian-museum-private-tour-group.webp" alt="Private tour guests holding the Egyptian Tour Guide sign in front of a colossal seated royal statue at the Grand Egyptian Museum" width="1080" height="886" class="pos-top" loading="lazy" decoding="async">
+        <img src="/cairo-historic-building-private-tour-group.webp" alt="Private tour group standing in front of a richly decorated historic stone building in Cairo" width="1440" height="1080" loading="lazy" decoding="async">
+    </div>
 
     <div class="itinerary-grid">
         <div class="selection-content">
