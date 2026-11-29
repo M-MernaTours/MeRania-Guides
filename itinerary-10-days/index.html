@@ -225,6 +225,18 @@
             .itin-photos { grid-template-columns: 1fr 1fr; gap: 10px; }
             .itin-photos img:first-child { grid-column: 1 / -1; }
         }
+        /* Booking assurances (shared trust pattern) */
+        .tb-list { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,0.08); text-align: left; }
+        .tb-list li { display: flex; align-items: flex-start; gap: 10px; color: #d0d0d0; font-size: 0.86rem; line-height: 1.6; margin: 0 0 8px; }
+        .tb-list li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+        p.tb-note { margin: 12px 0 0; color: #a8a8a8; font-size: 0.8rem; line-height: 1.6; }
+        .tb-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+        .tb-split { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); text-align: left; }
+        p.tb-head { color: var(--gold); font-size: 0.72rem; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; line-height: 1.5; margin: 0 0 8px; }
+        .tb-split .tb-list { margin: 0 0 14px; padding: 0; border-top: 0; }
+        .tb-terms { list-style: none; margin: 0; padding: 0; }
+        .tb-terms li { position: relative; padding-left: 16px; color: #c8c8c8; font-size: 0.84rem; line-height: 1.6; margin: 0 0 8px; }
+        .tb-terms li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
     </style>
 </head>
 <body>
@@ -329,7 +341,22 @@
                 <h2 class="playfair gold-text">Plan Your 10-Day Trip</h2>
                 <p style="color: #888; font-size: 0.9rem; margin-top: 15px;">Available as private guiding and ground transport only, or with coordinated hotels, domestic flights, and optional Nile Cruise arrangements tailored to your dates.</p>
                 <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20request%20a%20private%20quote%20for%20the%2010-Day%20Full%20Egypt%20Experience." target="_blank" rel="noopener noreferrer" class="book-btn" style="margin-top: 30px;">Get 10-Day Offer</a>
-                <p style="margin-top:20px; font-size:0.8rem; color:#858585;">Direct reply on WhatsApp · No deposit for private guiding · Hotels, cruises &amp; flights: separate terms</p>
+                <div class="tb-split">
+                    <p class="tb-head">Private guiding &amp; transport</p>
+                    <ul class="tb-list" aria-label="Private guiding booking assurances">
+                        <li>No deposit</li>
+                        <li>Free cancellation</li>
+                        <li>Pay when you meet your guide</li>
+                    </ul>
+                    <p class="tb-head">If we arrange hotels, a cruise or flights</p>
+                    <ul class="tb-terms">
+                        <li>Hotels: deposit of one night per booked room; balance seven days before check-in</li>
+                        <li>Nile cruises: deposit of one cruise night per traveller; balance seven days before departure</li>
+                        <li>Domestic flights: the airline&#x27;s terms apply</li>
+                        <li>Booking within seven days: payment schedule agreed in your quotation</li>
+                    </ul>
+                    <p class="tb-note">Supplier cancellation terms are shared before you confirm · <a href="/process-policies/">Booking policies</a></p>
+                </div>
             </div>
         </aside>
     </div>

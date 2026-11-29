@@ -227,6 +227,12 @@
             .itin-photos { grid-template-columns: 1fr 1fr; gap: 10px; }
             .itin-photos img:first-child { grid-column: 1 / -1; }
         }
+        /* Booking assurances (shared trust pattern) */
+        .tb-list { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,0.08); text-align: left; }
+        .tb-list li { display: flex; align-items: flex-start; gap: 10px; color: #d0d0d0; font-size: 0.86rem; line-height: 1.6; margin: 0 0 8px; }
+        .tb-list li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+        p.tb-note { margin: 12px 0 0; color: #a8a8a8; font-size: 0.8rem; line-height: 1.6; }
+        .tb-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
     </style>
 </head>
 <body>
@@ -325,7 +331,12 @@
                     <li>Chilled Bottled Water & Local Support</li>
                 </ul>
                 <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20customize%20my%203-Day%20Egypt%20Itinerary." target="_blank" rel="noopener noreferrer" class="cta-btn">Book Custom Itinerary</a>
-                <p style="margin-top:20px; font-size:0.8rem; color:#858585;">Direct reply on WhatsApp · No deposit required</p>
+                <ul class="tb-list" aria-label="Booking assurances">
+                    <li>No deposit</li>
+                    <li>Free cancellation</li>
+                    <li>Pay when you meet your guide (cash or agreed bank transfer)</li>
+                </ul>
+                <p class="tb-note">Direct reply on WhatsApp · <a href="/process-policies/">Booking policies</a></p>
             </div>
         </aside>
     </div>

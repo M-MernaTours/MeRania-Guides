@@ -181,8 +181,18 @@
         .hero-eyebrow { color: var(--gold); letter-spacing: 3px; text-transform: uppercase; font-weight: 600; font-size: 0.82rem; margin-bottom: 12px; }
         .hero-overlay h1 { font-size: clamp(2rem, 4.8vw, 3.8rem); color: var(--white); margin: 0 0 16px; max-width: 920px; line-height: 1.18; text-shadow: 2px 2px 12px rgba(0,0,0,0.65); }
         .hero-subtitle { color: #F0F0F0; max-width: 680px; font-size: clamp(0.95rem, 1.8vw, 1.15rem); line-height: 1.7; margin-bottom: 28px; text-shadow: 1px 1px 8px rgba(0,0,0,0.65); }
-        .hero-assurance { color: #F0F0F0; max-width: 680px; font-size: 0.88rem; line-height: 1.6; margin: 18px 0 0; text-shadow: 1px 1px 8px rgba(0,0,0,0.65); }
-        .hero-assurance a { color: #FFFFFF; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        /* Booking assurances (shared trust pattern) */
+        .tb-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 24px auto 0; padding: 0; max-width: 760px; }
+        .tb-row li { display: inline-flex; align-items: baseline; gap: 8px; color: #d8d8d8; font-size: 0.9rem; line-height: 1.5; }
+        .tb-row li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; }
+        p.tb-scope { margin: 12px auto 0; max-width: 760px; color: #a8a8a8; font-size: 0.82rem; line-height: 1.6; text-align: center; }
+        .tb-scope a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+        .hero-trust { margin: 20px auto 0; max-width: 720px; }
+        .hero-trust .tb-row { margin-top: 0; }
+        .hero-trust .tb-row li { color: #F5F5F5; font-weight: 500; text-shadow: 1px 1px 8px rgba(0,0,0,0.7); }
+        .hero-trust .tb-scope { margin-top: 8px; color: #F0F0F0; font-size: 0.8rem; text-shadow: 1px 1px 8px rgba(0,0,0,0.7); }
+        .hero-trust .tb-scope a { color: #FFFFFF; font-weight: 600; }
+        @media (max-width: 480px) { .hero-trust { margin-top: 14px; } .hero-trust .tb-row { gap: 4px 14px; } .hero-trust .tb-row li { font-size: 0.85rem; } .hero-trust .tb-scope { margin-top: 6px; font-size: 0.78rem; } }
         .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
         .btn-outline {
             display: inline-block; background: rgba(15, 15, 15, 0.55); color: var(--white); text-decoration: none;
@@ -355,6 +365,16 @@
             .slide { transition: none; }
             *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
         }
+        @media (max-width: 480px) { .slider-container { min-height: 640px; } .hero-overlay { padding-bottom: 60px; } }
+        @media (max-width: 480px) and (max-height: 700px) {
+            .hero-overlay { justify-content: flex-start; padding-top: 10px; }
+            .hero-eyebrow { margin-bottom: 8px; }
+            .hero-overlay h1 { margin-bottom: 10px; }
+            .hero-subtitle { margin-bottom: 16px; line-height: 1.55; }
+            .hero-actions { gap: 10px; }
+            .hero-trust { margin-top: 10px; }
+        }
+        @media (max-width: 480px) and (max-height: 600px) { .hero-trust { margin-top: max(10px, calc(100vh - 458px)); } }
     </style>
 </head>
 <body>
@@ -394,7 +414,14 @@
                     <a href="/tours/" class="btn-outline">Explore Private Tours</a>
                     <a href="/contact/" class="btn-outline">Plan Your Custom Trip</a>
                 </div>
-                <p class="hero-assurance">Private tours: no deposit · No cancellation fees · Pay when you meet your guide · <a href="/process-policies/">Booking policies</a></p>
+                <div class="hero-trust">
+                    <ul class="tb-row" aria-label="Private tour booking assurances">
+                        <li>No deposit</li>
+                        <li>Free cancellation</li>
+                        <li>Pay when you meet your guide</li>
+                    </ul>
+                    <p class="tb-scope">For standard private tours · Hotels, cruises &amp; flights follow separate terms · <a href="/process-policies/">Booking policies</a></p>
+                </div>
             </div>
             <div class="slider-controls" aria-label="Hero slideshow controls">
                 <button type="button" class="slider-nav-btn" id="slider-prev" aria-label="Previous slide">&#8249;</button>

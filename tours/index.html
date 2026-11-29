@@ -292,6 +292,12 @@
         @media (max-width: 1100px) {
             .audience-grid { grid-template-columns: 1fr; max-width: 800px; margin-left: auto; margin-right: auto; }
         }
+        /* Booking assurances (shared trust pattern) */
+        .tb-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 24px auto 0; padding: 0; max-width: 760px; }
+        .tb-row li { display: inline-flex; align-items: baseline; gap: 8px; color: #d8d8d8; font-size: 0.9rem; line-height: 1.5; }
+        .tb-row li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; }
+        p.tb-scope { margin: 12px auto 0; max-width: 760px; color: #a8a8a8; font-size: 0.82rem; line-height: 1.6; text-align: center; }
+        .tb-scope a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
     </style>
 </head>
 <body>
@@ -399,7 +405,15 @@
 
     <section class="tours-help" aria-labelledby="tours-help-heading">
         <h2 id="tours-help-heading" class="playfair gold-text">Not Sure Where to Start?</h2>
-        <p>Tell us your travel dates, group size, and interests, and we will suggest suitable private options. No deposit is required for private tours, tips are always optional, and every quotation is transparent with no hidden fees.</p>
+        <p>Tell us your travel dates, group size, and interests, and we will suggest suitable private options.</p>
+        <ul class="tb-row" aria-label="Private tour booking assurances">
+            <li>No deposit</li>
+            <li>Free cancellation</li>
+            <li>Pay when you meet your guide</li>
+            <li>Tips always optional</li>
+            <li>No hidden fees</li>
+        </ul>
+        <p class="tb-scope">For standard private tours. Hotels, Nile cruises and domestic flights follow separate terms.</p>
         <div class="help-links">
             <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20help%20choosing%20a%20private%20tour%20in%20Egypt." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
             <a href="/process-policies/">Booking Process &amp; Policies</a>
