@@ -281,6 +281,17 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
         }
+        /* Audience cards: compact companions to the four main categories */
+        .audience-section { margin: -40px 0 120px; }
+        .audience-section > h2 { text-align: center; font-size: 2.2rem; margin-bottom: 40px; }
+        .audience-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        .audience-card .card-img-wrapper { aspect-ratio: 16 / 9; }
+        .audience-card .card-info { padding: 30px; }
+        .audience-card .card-info h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: 1.6rem; margin-bottom: 12px; }
+        .audience-card .card-info p { min-height: 0; margin-bottom: 22px; }
+        @media (max-width: 1100px) {
+            .audience-grid { grid-template-columns: 1fr; max-width: 800px; margin-left: auto; margin-right: auto; }
+        }
     </style>
 </head>
 <body>
@@ -358,6 +369,32 @@
                 <span class="card-btn">Discover Cairo Experiences</span>
             </div>
         </a>
+    </section>
+
+    <section class="audience-section" aria-labelledby="audience-heading">
+        <h2 id="audience-heading" class="playfair gold-text">Find the Right Private Tour for You</h2>
+        <div class="audience-grid">
+            <a href="/female-tour-guides-egypt/" class="tour-card audience-card">
+                <div class="card-img-wrapper">
+                    <img src="/about1.webp" alt="Merna and Rania, licensed Egyptologist tour guides, smiling together outdoors in Egypt" width="1228" height="1224" loading="lazy" decoding="async">
+                </div>
+                <div class="card-info">
+                    <h3>Tours With a Female Guide</h3>
+                    <p>Travel with Merna, Rania or another licensed female guide from our team, subject to availability.</p>
+                    <span class="card-btn">Explore Female-Guided Tours</span>
+                </div>
+            </a>
+            <a href="/family-private-tours-egypt/" class="tour-card audience-card">
+                <div class="card-img-wrapper">
+                    <img src="/fayoum-desert-lake-panoramic-view.webp" alt="Desert lake surrounded by sand and rocky terrain in Fayoum, seen from a high viewpoint" width="1200" height="1415" loading="lazy" decoding="async">
+                </div>
+                <div class="card-info">
+                    <h3>Family-Friendly Private Tours</h3>
+                    <p>Private tours paced for families, with flexible timing and routes planned around your group.</p>
+                    <span class="card-btn">Plan a Family Tour</span>
+                </div>
+            </a>
+        </div>
     </section>
 
     <section class="tours-help" aria-labelledby="tours-help-heading">
