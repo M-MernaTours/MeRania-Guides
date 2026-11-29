@@ -57,6 +57,23 @@ private messages. This exception does not authorize other customer photographs
 or use of this photograph on other pages; additional guest photographs require
 separate authorization.
 
+### Exception — Owner-Approved Family Tours Guest Photographs
+The business owner has confirmed that the business holds the necessary rights
+and permissions to publish the following three original guest photographs.
+They are approved for use only on `family-private-tours-egypt/`:
+- `family-tour-great-sphinx-giza-pyramids.webp`
+- `guide-and-family-grand-egyptian-museum-hall.webp`
+- `fayoum-family-tour-lakeside-photo.webp`
+
+In addition, `family-tour-great-sphinx-giza-pyramids.webp` is approved for the
+Family-Friendly Private Tours card on `tours/`.
+
+The same conditions listed under the Nile Felucca exception apply. Do not
+publish guest names, nationalities, contact information, booking records or
+private messages. This exception does not authorize other guest photographs,
+other pages (including `female-tour-guides-egypt/`) or other uses; additional
+guest photographs or placements require separate authorization.
+
 ## 1. Project identity
 - Business: Egyptian Tour Guide – Merna & Rania (private guided tours in Egypt).
 - Website: https://mmernaguide.info/
