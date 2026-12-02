@@ -14,7 +14,7 @@
         });
         gtag('set', 'ads_data_redaction', true);
     </script>
-    <script src="/cookie-consent.js?v=1" defer></script>
+    <script src="/cookie-consent.js?v=2" defer></script>
     <noscript><style>[data-click-load-ui] { display: none !important; }</style></noscript>
 
     <meta charset="UTF-8">
@@ -250,6 +250,9 @@
         .ta-load-btn:hover { background: rgba(197, 160, 89, 0.12); }
         .ta-load-btn:focus-visible, .ta-profile-link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
         .ta-note { margin: 0; font-size: 0.8rem; color: #aaa; line-height: 1.5; }
+        /* Space for the official badge while it loads, so the content below does not move when it appears */
+        .ta-consent[data-click-load-state="loading"] .TA_rated, .ta-consent[data-click-load-state="loaded"] .TA_rated { min-height: 118px; }
+        .ta-consent .TA_links { list-style: none; margin: 0; padding: 0; }
         /* Typography Phase 4: shared tokens for elements that had no rule of their own */
         .contact-hero > p { font-size: var(--mr-fs-lead); line-height: var(--mr-lh-lead); }
     </style>

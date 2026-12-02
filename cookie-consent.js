@@ -284,25 +284,123 @@
   // The original badge markup sits in an inert <template>; nothing is requested from
   // TripAdvisor until the visitor presses the button. Without JS only the profile link shows
   // (the button and note are hidden by a <noscript> style in the page head).
+  //
+  // TripAdvisor's embed code registers its rendering function through window.onload, which
+  // never fires again once the page has loaded. While the badge loads, a temporary accessor on
+  // window.onload captures the handler TripAdvisor assigns; once every stylesheet and script it
+  // adds has finished loading, that handler is called once. The global load event is not
+  // dispatched again and no other page code runs. If TripAdvisor cannot be reached, a short
+  // message and the profile link are shown instead.
+  var TA_TIMEOUT_MS = 15000;
+  function pageLoaded() {
+    var nav = w.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    return nav ? nav.loadEventEnd > 0 : d.readyState === 'complete';
+  }
+  function showBadgeFallback(box, profileHref) {
+    box.setAttribute('data-click-load-state', 'failed');
+    if (box.querySelector('[data-click-load-fallback]')) return;
+    var p = d.createElement('p');
+    p.className = 'ta-note';
+    p.setAttribute('role', 'status');
+    p.setAttribute('data-click-load-fallback', '');
+    p.appendChild(d.createTextNode('The TripAdvisor badge could not be loaded right now. '));
+    if (profileHref) {
+      var a = d.createElement('a');
+      a.className = 'ta-profile-link';
+      a.href = profileHref;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = 'View our TripAdvisor profile';
+      p.appendChild(a);
+    }
+    box.appendChild(p);
+  }
+  function loadBadge(box, src, profileHref) {
+    var desc = Object.getOwnPropertyDescriptor(w, 'onload');
+    var hook = !!(desc && desc.configurable && desc.get && desc.set) && pageLoaded();
+    var handler = null, pending = 0, done = false, timer = null, observer = null;
+
+    function finish() {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (observer) observer.disconnect();
+      if (hook) Object.defineProperty(w, 'onload', desc);   // restore the native property
+    }
+    function render(force) {
+      if (done || !handler || (pending > 0 && !force)) return;
+      var fn = handler;
+      finish();
+      try { fn.call(w); box.setAttribute('data-click-load-state', 'loaded'); } catch (err) { showBadgeFallback(box, profileHref); }
+    }
+    function fail() { finish(); showBadgeFallback(box, profileHref); }
+    function track(el) {
+      pending++;
+      var settled = false;
+      function settle(ok) {
+        if (settled) return;
+        settled = true;
+        pending--;
+        if (!ok && !handler) { fail(); return; }
+        setTimeout(render, 0);
+      }
+      el.addEventListener('load', function () { settle(true); });
+      el.addEventListener('error', function () { settle(false); });
+    }
+
+    if (hook) {
+      // Page load is long over, so a handler assigned now would never run on its own.
+      // Any earlier onload value is set aside so TripAdvisor does not call it again.
+      desc.set.call(w, null);
+      Object.defineProperty(w, 'onload', {
+        configurable: true,
+        enumerable: desc.enumerable,
+        get: function () { return handler; },
+        set: function (v) { handler = typeof v === 'function' ? v : null; setTimeout(render, 0); }
+      });
+      if (w.MutationObserver) {
+        observer = new MutationObserver(function (list) {
+          list.forEach(function (m) {
+            Array.prototype.forEach.call(m.addedNodes, function (n) {
+              if (n.nodeType !== 1) return;
+              if ((n.tagName === 'SCRIPT' && n.src) || (n.tagName === 'LINK' && /stylesheet/i.test(n.rel) && n.href)) track(n);
+            });
+          });
+        });
+        observer.observe(d.documentElement, { childList: true, subtree: true });
+      }
+    }
+
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = src;
+    s.setAttribute('data-loadtrk', '');
+    s.onload = function () { this.loadtrk = true; };
+    if (hook) {
+      // Slow network: render with whatever has arrived; nothing at all: show the fallback.
+      timer = setTimeout(function () { if (handler) render(true); else fail(); }, TA_TIMEOUT_MS);
+    } else {
+      // Clicked before the page finished loading: the browser's own load event runs the badge.
+      s.addEventListener('error', function () { showBadgeFallback(box, profileHref); });
+    }
+    box.appendChild(s);   // tracked by the observer when hooked
+  }
   d.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('[data-click-load-btn]') : null;
     if (!btn) return;
     var box = btn.closest('[data-click-load]');
     var tpl = box && box.querySelector('template');
-    if (!tpl) return;
+    if (!tpl || box.hasAttribute('data-click-load-started')) return;
+    box.setAttribute('data-click-load-started', '');   // one load per widget, even on rapid clicks
+    box.setAttribute('data-click-load-state', 'loading');
+    var profile = box.querySelector('.ta-profile-link');
+    var profileHref = profile ? profile.href : '';
     var frag = d.importNode(tpl.content, true);
     var focusTarget = frag.querySelector('a[href]');
     box.innerHTML = '';
     box.appendChild(frag);
     var src = box.getAttribute('data-script-src');
-    if (src) {
-      var s = d.createElement('script');
-      s.async = true;
-      s.src = src;
-      s.setAttribute('data-loadtrk', '');
-      s.onload = function () { this.loadtrk = true; };
-      box.appendChild(s);
-    }
+    if (src) loadBadge(box, src, profileHref);
     if (focusTarget) focusTarget.focus();
   });
 
