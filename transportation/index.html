@@ -131,6 +131,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/typography.css?v=3">
     
     <style>
         /* Metric-matched fallback fonts: reduce layout shift while Poppins / Playfair Display load */
@@ -189,7 +190,7 @@
 
         /* --- Hero --- */
         .hero { padding: 120px 0 60px; text-align: center; }
-        .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: 25px; }
+        .hero h1 { font-size: var(--mr-fs-h1); margin-bottom: 25px; line-height: var(--mr-lh-h1); text-wrap: balance; }
         .divider { width: 80px; height: 2px; background: var(--gold); margin: 30px auto; }
 
         /* --- Services Grid --- */
@@ -209,29 +210,29 @@
         .service-box:hover img { transform: scale(1.08); filter: brightness(1); }
 
         .service-content { padding: 45px; text-align: center; }
-        .service-content h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: 2.2rem; margin-bottom: 20px; }
-        .service-content ul { list-style: none; margin-bottom: 30px; color: #888; line-height: 2; font-size: 1.05rem; }
+        .service-content h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); margin-bottom: 20px; line-height: var(--mr-lh-h2); }
+        .service-content ul { list-style: none; margin-bottom: 30px; color: #888; line-height: var(--mr-lh-list); font-size: var(--mr-fs-body); }
         .service-content ul li::before { content: "✔ "; color: var(--gold); font-weight: bold; }
         
         .book-btn { 
             display: inline-block; padding: 15px 40px; 
             background: var(--gold); color: #000; 
-            text-decoration: none; font-weight: 700; letter-spacing: 3px;
-            text-transform: uppercase; font-size: 0.85rem; transition: 0.3s;
+            text-decoration: none; font-weight: var(--mr-fw-btn); letter-spacing: var(--mr-ls-btn);
+            text-transform: uppercase; font-size: var(--mr-fs-btn); transition: 0.3s; line-height: var(--mr-lh-btn);
         }
         .book-btn:hover { background: #fff; color: #000; }
 
         /* --- Why Section --- */
         .why-section { padding: 100px 20px; background: #080808; text-align: center; border-top: 1px solid rgba(197,160,89,0.1); margin-bottom: 100px; }
-        .why-p { max-width: 900px; margin: 0 auto; color: #aaa; line-height: 2; font-size: 1.15rem; }
+        .why-p { max-width: var(--mr-measure); margin: 0 auto; color: #aaa; line-height: var(--mr-lh-body); font-size: var(--mr-fs-body); }
         .why-section:not(:last-of-type) { margin-bottom: 0; }
-        .why-section h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 25px; }
-        .why-section h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: 1.4rem; margin: 35px 0 15px; }
+        .why-section h2 { font-size: var(--mr-fs-h2); margin-bottom: 25px; line-height: var(--mr-lh-h2); }
+        .why-section h3 { font-family: 'Poppins', 'Poppins Fallback', sans-serif; color: var(--gold); font-size: var(--mr-fs-h3); margin: 35px 0 15px; font-weight: 600; line-height: var(--mr-lh-h3); }
         .why-section .why-p + .why-p, .quote-list + .why-p { margin-top: 20px; }
-        .hero-p { max-width: 850px; margin: 0 auto; color: var(--text-gray); line-height: 2; font-size: 1.1rem; }
+        .hero-p { max-width: 850px; margin: 0 auto; color: var(--text-gray); line-height: var(--mr-lh-lead); font-size: var(--mr-fs-lead); }
         .text-link { color: var(--gold); text-decoration: none; border-bottom: 1px dashed var(--gold); }
         .text-link:hover { color: var(--white); border-bottom-color: var(--white); }
-        .quote-list { list-style: none; max-width: 700px; margin: 25px auto 0; text-align: left; color: #ccc; line-height: 1.8; font-size: 1.05rem; }
+        .quote-list { list-style: none; max-width: 700px; margin: 25px auto 0; text-align: left; color: #ccc; line-height: var(--mr-lh-list); font-size: var(--mr-fs-body); }
         .quote-list li { position: relative; padding-left: 28px; margin-bottom: 10px; }
         .quote-list li::before { content: "✔"; position: absolute; left: 0; color: var(--gold); font-weight: bold; }
         .quote-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px 32px; margin-top: 35px; }
