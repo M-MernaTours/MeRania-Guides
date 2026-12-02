@@ -86,7 +86,8 @@
 
     <link rel="preload" href="/fonts/poppins-400-latin-v24.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/typography.css?v=5">
-    <link rel="preload" as="image" href="/slide3-1200w.webp">
+    <link rel="preload" as="image" href="/slide3-600w.webp" media="(max-width: 600px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/slide3-1200w.webp" media="not all and (max-width: 600px)" fetchpriority="high">
 
     <!-- Google Consent Mode v2: everything denied by default. The Google tag (G-JPLZ6FQMWQ) is loaded by /cookie-consent.js only after Analytics consent. -->
     <script>
@@ -165,6 +166,8 @@
             background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.82)), url('/slide3-1200w.webp') center/cover no-repeat;
             border-bottom: 2px solid var(--gold);
         }
+        /* Phones: a 600px-wide copy of the same background (identical image, smaller file) */
+        @media (max-width: 600px) { .hero-banner { background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.82)), url('/slide3-600w.webp'); } }
         .hero-banner h1 { font-size: var(--mr-fs-h1); margin-bottom: 18px; line-height: var(--mr-lh-h1); text-wrap: balance; }
         .hero-banner p { max-width: 820px; margin: 0 auto; color: #ddd; line-height: var(--mr-lh-lead); font-size: var(--mr-fs-lead); }
 
