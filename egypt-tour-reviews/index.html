@@ -83,13 +83,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="/slide1-1200w.webp">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPLZ6FQMWQ"></script>
+    <!-- Google Consent Mode v2: everything denied by default. The Google tag (G-JPLZ6FQMWQ) is loaded by /cookie-consent.js only after Analytics consent. -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-JPLZ6FQMWQ');
+        gtag('consent', 'default', {
+            'analytics_storage': 'denied',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+        });
+        gtag('set', 'ads_data_redaction', true);
     </script>
+    <script src="/cookie-consent.js?v=1" defer></script>
 
     <style>
         /* Metric-matched fallback fonts: reduce layout shift while Poppins / Playfair Display load */
@@ -351,7 +357,7 @@
             <div class="footer-grid">
                 <div class="footer-brand"><img src="/logo-header.webp" alt="Merna & Rania Logo" width="90" height="60" decoding="async"><p>Official Licensed Private Tour Guides providing high-end archaeological experiences across Egypt.</p></div>
                 <div><h2 class="footer-head">Explore</h2><ul class="footer-links"><li><a href="https://mmernaguide.info/">Home</a></li><li><a href="/about/">About Us</a></li><li><a href="/tours/">Our Tours</a></li><li><a href="/contact/">Contact Us</a></li></ul></div>
-                <div><h2 class="footer-head">Support</h2><ul class="footer-links"><li><a href="mailto:mmernaguide@mmernaguide.info">Email Support</a></li><li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Chat</a></li><li><a href="/process-policies/">Booking Process</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li></ul></div>
+                <div><h2 class="footer-head">Support</h2><ul class="footer-links"><li><a href="mailto:mmernaguide@mmernaguide.info">Email Support</a></li><li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Chat</a></li><li><a href="/process-policies/">Booking Process</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li></ul></div>
                 <div><h2 class="footer-head">Follow</h2><ul class="footer-links"><li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook</a></li><li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok</a></li><li><a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer">TripAdvisor</a></li></ul></div>
             </div>
             <p class="text-center" style="margin-top: 50px; color: #777; font-size: 0.8rem; letter-spacing: 1px;">© <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA & RANIA. ALL RIGHTS RESERVED.</p>

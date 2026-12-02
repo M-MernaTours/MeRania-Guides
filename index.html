@@ -84,13 +84,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="/family-tour-great-sphinx-giza-pyramids.webp" fetchpriority="high">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPLZ6FQMWQ"></script>
+    <!-- Google Consent Mode v2: everything denied by default. The Google tag (G-JPLZ6FQMWQ) is loaded by /cookie-consent.js only after Analytics consent. -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-JPLZ6FQMWQ');
+        gtag('consent', 'default', {
+            'analytics_storage': 'denied',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+        });
+        gtag('set', 'ads_data_redaction', true);
     </script>
+    <script src="/cookie-consent.js?v=1" defer></script>
 
     <style>
         /* Metric-matched fallback fonts: reduce layout shift while Poppins / Playfair Display load */
@@ -330,6 +336,11 @@
             height: 100% !important;
             border: 0;
         }
+        .map-consent { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 16px; text-align: center; background: #0b0b0b; }
+        .map-consent p { margin: 0; font-size: 0.85rem; color: #ccc; line-height: 1.5; }
+        .map-load-btn { min-height: 44px; padding: 10px 22px; background: var(--gold); color: #000; border: 0; border-radius: 4px; font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; }
+        .map-load-btn:hover { background: #d8b874; }
+        .map-load-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
         @media (max-width: 992px) {
             .explore-grid { grid-template-columns: 1fr; }
@@ -602,6 +613,7 @@
                         <li>📞 <a href="tel:+201029545765">+20 102 954 5765</a></li>
                         <li>✉️ <a href="mailto:mmernaguide@mmernaguide.info">mmernaguide@mmernaguide.info</a></li>
                         <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                        <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
                     </ul>
                 </div>
                 <div class="footer-social">
@@ -616,7 +628,7 @@
                 <div class="footer-map">
                     <h4 class="gold-text" style="font-size: 0.9rem; letter-spacing: 2px;">Find Us</h4>
                     <div class="map-box">
-                        <iframe title="Merna & Rania office location map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27640.877424110746!2d31.222095705214368!3d30.00500695131799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145839715e259693%3A0x4fb96052d7da875b!2sEgyptian%20Tour%20Guide%20%E2%80%93%20Merna%20%26%20Rania!5e0!3m2!1sen!2seg!4v1772812687006!5m2!1sen!2seg" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <div class="map-consent" data-embed-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27640.877424110746!2d31.222095705214368!3d30.00500695131799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145839715e259693%3A0x4fb96052d7da875b!2sEgyptian%20Tour%20Guide%20%E2%80%93%20Merna%20%26%20Rania!5e0!3m2!1sen!2seg!4v1772812687006!5m2!1sen!2seg" data-embed-title="Merna &amp; Rania office location map"><p>The map is provided by Google Maps and loads only if you choose to show it.</p><button type="button" class="map-load-btn" data-embed-load>Show map</button></div>
                     </div>
                 </div>
             </div>
