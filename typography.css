@@ -1,19 +1,66 @@
 /*!
  * Shared typography tokens – Egyptian Tour Guide – Merna & Rania
  *
- * Phase 1 (critical corrections). This file defines CSS custom properties only:
- * it contains no element or class rules, so it changes nothing on a page unless
- * that page's own CSS uses the variables below. Pages opt in individually.
+ * This file defines CSS custom properties only: it contains no element or class
+ * rules, so it changes nothing on a page unless that page's own CSS uses the
+ * variables below. Pages opt in individually.
+ *
+ * Phase 1: standard H1 and section H2 (critical corrections).
+ * Phase 2: tour and activity detail pages (full scale below).
  *
  * Fonts are still loaded by each page's existing Google Fonts link.
  * Sizes are in rem, so they follow the visitor's browser font-size setting.
  */
 :root {
-  /* Standard page H1: 32px on small screens -> 50px maximum on wide screens */
+  /* Standard page H1 (Playfair Display): 32px on small screens -> 50px maximum */
   --mr-fs-h1: clamp(2rem, 1.5rem + 1.9vw, 3.125rem);
   --mr-lh-h1: 1.18;
 
-  /* Section H2 (also used for large card titles): 24px -> 34px */
+  /* Section H2 (Playfair Display, also large card titles): 24px -> 34px */
   --mr-fs-h2: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
   --mr-lh-h2: 1.25;
+
+  /* Card and box titles (Playfair Display): 20px -> 24px */
+  --mr-fs-card: clamp(1.25rem, 1.15rem + 0.35vw, 1.5rem);
+  --mr-lh-card: 1.3;
+
+  /* Subordinate headings in body content and FAQ questions (Poppins 600): 18px */
+  --mr-fs-h3: 1.125rem;
+  --mr-lh-h3: 1.4;
+
+  /* Introductory text (Poppins): 17px -> 20px */
+  --mr-fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --mr-lh-lead: 1.7;
+
+  /* Body paragraphs and FAQ answers (Poppins): 16px -> 17px */
+  --mr-fs-body: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+  --mr-lh-body: 1.75;
+  --mr-lh-list: 1.7;
+
+  /* Card descriptions, sidebar copy and table cells (Poppins): 15px */
+  --mr-fs-card-text: 0.9375rem;
+  --mr-lh-card-text: 1.65;
+
+  /* Supporting notes and small print (Poppins): 14px */
+  --mr-fs-small: 0.875rem;
+  --mr-lh-small: 1.6;
+
+  /* Uppercase labels, tags, kickers and table headers (Poppins 600): 13px */
+  --mr-fs-label: 0.8125rem;
+  --mr-ls-label: 0.08em;
+  --mr-ls-kicker: 0.12em;
+
+  /* Breadcrumbs (Poppins, uppercase): 12px, the minimum for meaningful text */
+  --mr-fs-crumb: 0.75rem;
+  --mr-ls-crumb: 0.08em;
+
+  /* Buttons and CTAs (Poppins 600, uppercase): 14px */
+  --mr-fs-btn: 0.875rem;
+  --mr-fw-btn: 600;
+  --mr-ls-btn: 0.1em;
+  --mr-lh-btn: 1.2;
+
+  /* Reading widths: about 75-80 characters per line */
+  --mr-measure: 40rem;
+  --mr-measure-faq: 42rem;
 }

@@ -134,6 +134,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/typography.css?v=2">
     
     <style>
         /* Metric-matched fallback fonts: reduce layout shift while Poppins / Playfair Display load */
@@ -180,9 +181,11 @@
         }
 
         /* --- Tour Styles --- */
-        .breadcrumbs { padding: 30px 0 10px; font-size: 0.75rem; color: #7d7d7d; text-transform: uppercase; }
+        .breadcrumbs { padding: 30px 0 10px; font-size: var(--mr-fs-crumb); color: #7d7d7d; text-transform: uppercase; letter-spacing: var(--mr-ls-crumb); }
         .breadcrumbs a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
         .hero-banner { text-align: center; margin-bottom: 40px; }
+        .hero-banner > h1 { font-size: var(--mr-fs-h1); line-height: var(--mr-lh-h1); text-wrap: balance; }
+        .hero-banner > p { font-size: var(--mr-fs-lead); line-height: var(--mr-lh-lead); }
         .hero-banner img { width: 100%; height: 550px; object-fit: cover; object-position: 20% 50%; border-radius: 4px; border: 1px solid rgba(197,160,89,0.1); margin-top: 20px; }
 
         .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 40px 0; }
@@ -192,26 +195,26 @@
         .gallery-grid img.pos-left { object-position: 30% 50%; }
 
         .tour-content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 60px; margin-bottom: 80px; }
-        .info-block h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: 2.2rem; margin-bottom: 25px; border-bottom: 1px solid rgba(197,160,89,0.1); padding-bottom: 10px; }
-        .info-block p { line-height: 1.9; color: #ccc; margin-bottom: 30px; font-size: 1.05rem; }
+        .info-block h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); margin-bottom: 25px; border-bottom: 1px solid rgba(197,160,89,0.1); padding-bottom: 10px; line-height: var(--mr-lh-h2); }
+        .info-block p { line-height: var(--mr-lh-body); color: #ccc; margin-bottom: 30px; font-size: var(--mr-fs-body); max-width: var(--mr-measure); }
         .internal-link { color: var(--gold); text-decoration: underline; font-weight: 600; }
         
         .check-list { list-style: none; margin-bottom: 40px; }
-        .check-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 15px; color: #aaa; font-size: 0.95rem; }
+        .check-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 15px; color: #aaa; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); }
         .check-list li::before { content: "✔"; color: var(--gold); font-weight: bold; }
         
         .excluded-list li::before { content: "✕"; color: #777; font-weight: bold; }
 
         .booking-sidebar { background: var(--card-bg); border: 1px solid var(--gold); padding: 40px; position: sticky; top: 120px; }
-        .booking-sidebar h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: 1.8rem; margin-bottom: 20px; }
-        .sidebar-btn { display: block; width: 100%; padding: 18px; background: var(--gold); color: #000; text-align: center; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
+        .booking-sidebar h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 20px; line-height: var(--mr-lh-card); }
+        .sidebar-btn { display: block; width: 100%; padding: 18px; background: var(--gold); color: #000; text-align: center; text-decoration: none; font-weight: var(--mr-fw-btn); text-transform: uppercase; letter-spacing: var(--mr-ls-btn); transition: 0.3s; font-size: var(--mr-fs-btn); line-height: var(--mr-lh-btn); }
         .sidebar-btn:hover { background: #fff; }
 
         /* --- FAQ --- */
         .faq-section { margin-bottom: 100px; padding-top: 40px; border-top: 1px solid #222; }
-        .faq-item { border-bottom: 1px solid #222; padding: 25px 0; }
-        .faq-item strong { color: var(--gold); display: block; margin-bottom: 10px; font-size: 1.1rem; }
-        .faq-item p { color: #888; font-size: 0.95rem; line-height: 1.8; }
+        .faq-item { border-bottom: 1px solid #222; padding: 25px 0; max-width: var(--mr-measure-faq); margin-left: auto; margin-right: auto; }
+        .faq-item strong { color: var(--gold); display: block; margin-bottom: 10px; font-size: var(--mr-fs-h3); line-height: var(--mr-lh-h3); }
+        .faq-item p { color: #888; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
 
         .master-footer { background: #050505; padding: 100px 0 30px; border-top: 1px solid var(--gold); }
         .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; }
@@ -231,9 +234,9 @@
         .wa-float:hover { transform: scale(1.1); }
         /* Booking assurances (shared trust pattern) */
         .tb-list { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,0.08); text-align: left; }
-        .tb-list li { display: flex; align-items: flex-start; gap: 10px; color: #d0d0d0; font-size: 0.86rem; line-height: 1.6; margin: 0 0 8px; }
+        .tb-list li { display: flex; align-items: flex-start; gap: 10px; color: #d0d0d0; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin: 0 0 8px; }
         .tb-list li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-        p.tb-note { margin: 12px 0 0; color: #a8a8a8; font-size: 0.8rem; line-height: 1.6; }
+        p.tb-note { margin: 12px 0 0; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
         .tb-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
     </style>
 </head>
@@ -263,8 +266,8 @@
     </div>
 
     <section class="hero-banner">
-        <h1 class="playfair gold-text" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">Alexandria Day Tour from Cairo</h1>
-        <p style="color: #888; font-size: 1.1rem; margin-top: 10px;">Private 12-hour archaeological journey to the Pearl of the Mediterranean.</p>
+        <h1 class="playfair gold-text">Alexandria Day Tour from Cairo</h1>
+        <p style="color: #888; margin-top: 10px;">Private 12-hour archaeological journey to the Pearl of the Mediterranean.</p>
         <img src="/alexandria-qaitbay-citadel-private-tour-group.webp" alt="Private tour group standing by the harbor beside the walls of the Citadel of Qaitbay in Alexandria" width="1600" height="720" fetchpriority="high" decoding="async">
     </section>
 
