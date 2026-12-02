@@ -149,6 +149,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/typography.css?v=1">
 
     <style>
         /* Metric-matched fallback fonts: reduce layout shift while Poppins / Playfair Display load */
@@ -241,7 +242,7 @@
         .tour-card:hover .card-img-wrapper img { transform: scale(1.08); filter: brightness(1); }
 
         .card-info { padding: 45px; text-align: center; }
-        .card-info h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: 2.2rem; margin-bottom: 20px; letter-spacing: 1px; }
+        .card-info h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); margin-bottom: 20px; letter-spacing: 1px; overflow-wrap: break-word; }
         .card-info p { color: #888; font-size: 1rem; line-height: 1.8; margin-bottom: 30px; min-height: 60px; }
         .card-btn { color: var(--gold); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; border-bottom: 1px solid var(--gold); padding-bottom: 8px; transition: 0.3s; }
         .tour-card:hover .card-btn { color: var(--white); border-color: var(--white); }

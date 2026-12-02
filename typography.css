@@ -1,0 +1,19 @@
+/*!
+ * Shared typography tokens – Egyptian Tour Guide – Merna & Rania
+ *
+ * Phase 1 (critical corrections). This file defines CSS custom properties only:
+ * it contains no element or class rules, so it changes nothing on a page unless
+ * that page's own CSS uses the variables below. Pages opt in individually.
+ *
+ * Fonts are still loaded by each page's existing Google Fonts link.
+ * Sizes are in rem, so they follow the visitor's browser font-size setting.
+ */
+:root {
+  /* Standard page H1: 32px on small screens -> 50px on wide screens */
+  --mr-fs-h1: clamp(2rem, 1.5rem + 1.9vw, 3.25rem);
+  --mr-lh-h1: 1.18;
+
+  /* Section H2 (also used for large card titles): 24px -> 34px */
+  --mr-fs-h2: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
+  --mr-lh-h2: 1.25;
+}
