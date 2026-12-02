@@ -82,6 +82,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/typography.css?v=4">
     <link rel="preload" as="image" href="/family-tour-great-sphinx-giza-pyramids.webp" fetchpriority="high">
 
     <!-- Google Consent Mode v2: everything denied by default. The Google tag (G-JPLZ6FQMWQ) is loaded by /cookie-consent.js only after Analytics consent. -->
@@ -121,8 +122,8 @@
         .section-padding { padding: 88px 0; }
         .text-center { text-align: center; }
         .gold-text { color: var(--gold); }
-        .section-heading { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 18px; line-height: 1.2; }
-        .section-subtitle { color: var(--text-gray); max-width: 760px; margin: 0 auto; line-height: 1.8; font-size: 1rem; }
+        .section-heading { font-size: var(--mr-fs-h2); margin-bottom: 18px; line-height: var(--mr-lh-h2); }
+        .section-subtitle { color: var(--text-gray); max-width: var(--mr-measure); margin: 0 auto; line-height: var(--mr-lh-body); font-size: var(--mr-fs-body); }
 
         /* --- Header & Navigation --- */
         .main-header {
@@ -185,27 +186,27 @@
             display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
             padding: 0 24px; z-index: 2;
         }
-        .hero-eyebrow { color: var(--gold); letter-spacing: 3px; text-transform: uppercase; font-weight: 600; font-size: 0.82rem; margin-bottom: 12px; }
-        .hero-overlay h1 { font-size: clamp(2rem, 4.8vw, 3.8rem); color: var(--white); margin: 0 0 16px; max-width: 920px; line-height: 1.18; text-shadow: 2px 2px 12px rgba(0,0,0,0.65); }
-        .hero-subtitle { color: #F0F0F0; max-width: 680px; font-size: clamp(0.95rem, 1.8vw, 1.15rem); line-height: 1.7; margin-bottom: 28px; text-shadow: 1px 1px 8px rgba(0,0,0,0.65); }
+        .hero-eyebrow { color: var(--gold); letter-spacing: var(--mr-ls-kicker); text-transform: uppercase; font-weight: 600; font-size: var(--mr-fs-label); margin-bottom: 12px; }
+        .hero-overlay h1 { font-size: var(--mr-fs-h1-large); color: var(--white); margin: 0 0 16px; max-width: 920px; line-height: var(--mr-lh-h1-large); text-shadow: 2px 2px 12px rgba(0,0,0,0.65); text-wrap: balance; }
+        .hero-subtitle { color: #F0F0F0; max-width: 680px; font-size: var(--mr-fs-lead-hero); line-height: var(--mr-lh-lead); margin-bottom: 28px; text-shadow: 1px 1px 8px rgba(0,0,0,0.65); }
         /* Booking assurances (shared trust pattern) */
         .tb-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 24px auto 0; padding: 0; max-width: 760px; }
-        .tb-row li { display: inline-flex; align-items: baseline; gap: 8px; color: #d8d8d8; font-size: 0.9rem; line-height: 1.5; }
+        .tb-row li { display: inline-flex; align-items: baseline; gap: 8px; color: #d8d8d8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
         .tb-row li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; }
-        p.tb-scope { margin: 12px auto 0; max-width: 760px; color: #a8a8a8; font-size: 0.82rem; line-height: 1.6; text-align: center; }
+        p.tb-scope { margin: 12px auto 0; max-width: 760px; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); text-align: center; }
         .tb-scope a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
         .hero-trust { margin: 20px auto 0; max-width: 720px; }
         .hero-trust .tb-row { margin-top: 0; }
         .hero-trust .tb-row li { color: #F5F5F5; font-weight: 500; text-shadow: 1px 1px 8px rgba(0,0,0,0.7); }
-        .hero-trust .tb-scope { margin-top: 8px; color: #F0F0F0; font-size: 0.8rem; text-shadow: 1px 1px 8px rgba(0,0,0,0.7); }
+        .hero-trust .tb-scope { margin-top: 8px; color: #F0F0F0; font-size: var(--mr-fs-small); text-shadow: 1px 1px 8px rgba(0,0,0,0.7); }
         .hero-trust .tb-scope a { color: #FFFFFF; font-weight: 600; }
-        @media (max-width: 480px) { .hero-trust { margin-top: 14px; } .hero-trust .tb-row { gap: 4px 14px; } .hero-trust .tb-row li { font-size: 0.85rem; } .hero-trust .tb-scope { margin-top: 6px; font-size: 0.78rem; } }
+        @media (max-width: 480px) { .hero-trust { margin-top: 14px; } .hero-trust .tb-row { gap: 4px 14px; } .hero-trust .tb-row li { font-size: var(--mr-fs-small); } .hero-trust .tb-scope { margin-top: 6px; font-size: var(--mr-fs-small); } }
         .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
         .btn-outline {
             display: inline-block; background: rgba(15, 15, 15, 0.55); color: var(--white); text-decoration: none;
-            padding: 13px 28px; font-size: 0.8rem; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase;
+            padding: 13px 28px; font-size: var(--mr-fs-btn); font-weight: var(--mr-fw-btn); letter-spacing: var(--mr-ls-btn); text-transform: uppercase;
             border: 1px solid var(--gold); box-shadow: none; -webkit-tap-highlight-color: transparent;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.12s ease;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.12s ease; line-height: var(--mr-lh-btn);
         }
         .btn-outline:hover { background: var(--gold); color: #0F0F0F; box-shadow: none; }
 
@@ -257,11 +258,11 @@
         /* --- Meet Merna & Rania Intro --- */
         .intro-section { padding: 72px 0; border-bottom: 1px solid rgba(197, 160, 89, 0.1); }
         .intro-box { max-width: 860px; margin: 0 auto; text-align: center; }
-        .intro-eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-size: 0.75rem; font-weight: 600; margin-bottom: 12px; display: block; }
-        .intro-box p { color: var(--text-gray); line-height: 1.9; font-size: 1.02rem; margin-bottom: 18px; }
+        .intro-eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: var(--mr-ls-kicker); font-size: var(--mr-fs-label); font-weight: 600; margin-bottom: 12px; display: block; }
+        .intro-box p { color: var(--text-gray); line-height: var(--mr-lh-body); font-size: var(--mr-fs-body); margin-bottom: 18px; max-width: var(--mr-measure); margin-left: auto; margin-right: auto; }
         .intro-box p a { color: #e2c588; text-decoration: underline; text-underline-offset: 3px; }
         .intro-box p a:hover { color: var(--white); }
-        .text-link { color: var(--gold); text-decoration: none; font-weight: 600; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; display: inline-block; margin-top: 6px; transition: var(--transition); }
+        .text-link { color: var(--gold); text-decoration: none; font-weight: var(--mr-fw-btn); font-size: var(--mr-fs-btn); letter-spacing: var(--mr-ls-btn); text-transform: uppercase; display: inline-block; margin-top: 6px; transition: var(--transition); line-height: var(--mr-lh-btn); }
         .text-link:hover { color: var(--white); }
 
         /* --- Services Section --- */
@@ -273,8 +274,8 @@
         }
         .service-item:hover { transform: translateY(-8px); background: rgba(197, 160, 89, 0.05); border-color: var(--gold); }
         .service-icon { font-size: 2.6rem; color: var(--gold); margin-bottom: 18px; display: inline-block; }
-        .service-item h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: 1.65rem; color: var(--gold); margin-bottom: 14px; }
-        .service-item p { color: var(--text-gray); line-height: 1.8; font-size: 0.96rem; }
+        .service-item h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: var(--mr-fs-card); color: var(--gold); margin-bottom: 14px; line-height: var(--mr-lh-card); }
+        .service-item p { color: var(--text-gray); line-height: var(--mr-lh-card-text); font-size: var(--mr-fs-card-text); }
 
         /* --- Explore Categories Section --- */
         .explore-section { background: #121212; border-top: 1px solid rgba(197, 160, 89, 0.1); border-bottom: 1px solid rgba(197, 160, 89, 0.1); }
@@ -285,8 +286,8 @@
             transition: var(--transition);
         }
         .explore-card:hover { border-color: var(--gold); transform: translateY(-5px); }
-        .explore-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 12px; }
-        .explore-card p { color: var(--text-gray); line-height: 1.8; font-size: 0.95rem; margin-bottom: 18px; }
+        .explore-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: var(--mr-fs-card); color: var(--gold); margin-bottom: 12px; line-height: var(--mr-lh-card); }
+        .explore-card p { color: var(--text-gray); line-height: var(--mr-lh-card-text); font-size: var(--mr-fs-card-text); margin-bottom: 18px; }
         .explore-card p a { color: #e2c588; text-decoration: underline; text-underline-offset: 3px; }
         .explore-card p a:hover { color: var(--white); }
 
@@ -296,21 +297,21 @@
             background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(197, 160, 89, 0.1);
             padding: 30px 24px;
         }
-        .why-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: 1.25rem; margin-bottom: 10px; }
-        .why-card p { color: var(--text-gray); line-height: 1.75; font-size: 0.92rem; }
+        .why-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
+        .why-card p { color: var(--text-gray); line-height: var(--mr-lh-card-text); font-size: var(--mr-fs-card-text); }
 
         /* --- Trust Counter & Linked Reviews --- */
         .trust-section { background: #080808; border-top: 1px solid rgba(197, 160, 89, 0.1); padding: 76px 0; }
         .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; text-align: center; align-items: center; }
-        .counter-box { font-size: 3rem; font-weight: 700; color: var(--gold); line-height: 1.15; }
+        .counter-box { font-size: var(--mr-fs-stat); font-weight: 700; color: var(--gold); line-height: var(--mr-lh-stat); font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
         .stars { color: #f1c40f; font-size: 1.15rem; margin: 8px 0; }
-        .trust-item p { color: #a8a8a8; text-transform: uppercase; letter-spacing: 1.8px; font-size: 0.75rem; margin-top: 8px; }
+        .trust-item p { color: #a8a8a8; text-transform: uppercase; letter-spacing: var(--mr-ls-label); font-size: var(--mr-fs-label); margin-top: 8px; }
 
         .reviews-link-btn {
             display: inline-block; margin-top: 18px; color: var(--gold); text-decoration: none;
-            border: 1px solid var(--gold); padding: 12px 24px; font-size: 0.75rem;
-            font-weight: 600; letter-spacing: 2px; box-shadow: none; -webkit-tap-highlight-color: transparent;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.12s ease;
+            border: 1px solid var(--gold); padding: 12px 24px; font-size: var(--mr-fs-btn);
+            font-weight: var(--mr-fw-btn); letter-spacing: var(--mr-ls-btn); box-shadow: none; -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.12s ease; line-height: var(--mr-lh-btn);
         }
         .reviews-link-btn:hover { background: var(--gold); color: #000; box-shadow: none; }
 
@@ -319,7 +320,7 @@
             background: #121212; border-top: 1px solid rgba(197, 160, 89, 0.12);
             padding: 72px 0; text-align: center;
         }
-        .closing-cta p { color: var(--text-gray); max-width: 680px; margin: 0 auto 28px; line-height: 1.8; font-size: 1rem; }
+        .closing-cta p { color: var(--text-gray); max-width: 680px; margin: 0 auto 28px; line-height: var(--mr-lh-body); font-size: var(--mr-fs-body); }
         .closing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 
         /* --- Footer Section & MAP FIX --- */
@@ -346,7 +347,7 @@
             border: 0;
         }
         .map-consent { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 16px; text-align: center; background: #0b0b0b; }
-        .map-consent p { margin: 0; font-size: 0.85rem; color: #ccc; line-height: 1.5; }
+        .map-consent p { margin: 0; font-size: var(--mr-fs-small); color: #ccc; line-height: var(--mr-lh-small); }
         .map-load-btn { min-height: 44px; padding: 10px 22px; background: var(--gold); color: #000; border: 0; border-radius: 4px; font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; }
         .map-load-btn:hover { background: #d8b874; }
         .map-load-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
@@ -367,8 +368,8 @@
             .slide-4 { object-position: 52% 40%; }
             .slide-5 { object-position: 52% 30%; }
             .why-grid { grid-template-columns: 1fr; }
-            .hero-eyebrow { letter-spacing: 1.5px; font-size: 0.8125rem; }
-            .btn-outline { padding: 12px 22px; font-size: 0.75rem; }
+            .hero-eyebrow { letter-spacing: 1.5px; font-size: var(--mr-fs-label); }
+            .btn-outline { padding: 12px 22px; font-size: var(--mr-fs-btn); }
         }
 
         /* Fixed Buttons */

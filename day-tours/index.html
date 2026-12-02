@@ -255,6 +255,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/typography.css?v=4">
     
     <style>
         /* Metric-matched fallback fonts: reduce layout shift while Poppins / Playfair Display load */
@@ -314,7 +315,7 @@
 
         /* --- Page Hero --- */
         .page-intro { padding: 120px 0 60px; text-align: center; }
-        .page-intro h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: 25px; }
+        .page-intro h1 { font-size: var(--mr-fs-h1); margin-bottom: 25px; line-height: var(--mr-lh-h1); text-wrap: balance; }
         .divider { width: 80px; height: 2px; background: var(--gold); margin: 30px auto; }
 
         /* --- Day Tours Grid --- */
@@ -332,25 +333,25 @@
         .tour-box:hover img { transform: scale(1.08); filter: brightness(1); }
 
         .tour-content { padding: 45px; text-align: center; }
-        .tour-content h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: 2rem; margin-bottom: 20px; }
-        .tour-content p { color: #888; font-size: 1rem; line-height: 1.8; margin-bottom: 30px; }
+        .tour-content h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 20px; line-height: var(--mr-lh-card); }
+        .tour-content p { color: #888; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 30px; }
         
         .info-btn { 
             display: inline-block; padding: 15px 35px; 
             border: 1px solid var(--gold); color: var(--gold); 
-            text-decoration: none; font-weight: 700; letter-spacing: 3px;
-            text-transform: uppercase; font-size: 0.8rem; transition: 0.4s;
+            text-decoration: none; font-weight: var(--mr-fw-btn); letter-spacing: var(--mr-ls-btn);
+            text-transform: uppercase; font-size: var(--mr-fs-btn); transition: 0.4s; line-height: var(--mr-lh-btn);
         }
         .info-btn:hover { background: var(--gold); color: #000; }
         .info-btn:focus-visible, .help-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 
         /* --- Planning Help --- */
         .tours-help { max-width: 850px; margin: 0 auto 120px; text-align: center; }
-        .tours-help h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 20px; }
-        .tours-help p { color: var(--text-gray); line-height: 1.9; margin-bottom: 30px; }
+        .tours-help h2 { font-size: var(--mr-fs-h2); margin-bottom: 20px; line-height: var(--mr-lh-h2); }
+        .tours-help p { color: var(--text-gray); line-height: var(--mr-lh-body); margin-bottom: 30px; font-size: var(--mr-fs-body); }
         .tours-help p a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
         .help-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 32px; }
-        .help-links a { color: var(--gold); text-decoration: none; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; border-bottom: 1px solid var(--gold); padding-bottom: 8px; transition: 0.3s; }
+        .help-links a { color: var(--gold); text-decoration: none; font-size: var(--mr-fs-btn); letter-spacing: var(--mr-ls-btn); text-transform: uppercase; font-weight: var(--mr-fw-btn); border-bottom: 1px solid var(--gold); padding-bottom: 8px; transition: 0.3s; line-height: var(--mr-lh-btn); }
         .help-links a:hover { color: var(--white); border-color: var(--white); }
         @media (max-width: 1100px) { .tours-help { margin-top: 80px; } }
 
@@ -381,8 +382,10 @@
         .wa-float:hover { transform: scale(1.1); }
         /* Booking assurances (shared trust pattern) */
         .tb-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 24px auto 0; padding: 0; max-width: 760px; }
-        .tb-row li { display: inline-flex; align-items: baseline; gap: 8px; color: #d8d8d8; font-size: 0.9rem; line-height: 1.5; }
+        .tb-row li { display: inline-flex; align-items: baseline; gap: 8px; color: #d8d8d8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
         .tb-row li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; }
+        /* Typography Phase 5: shared tokens for elements that had no rule of their own */
+        .page-intro p { font-size: var(--mr-fs-lead); line-height: var(--mr-lh-lead); }
     </style>
 </head>
 
