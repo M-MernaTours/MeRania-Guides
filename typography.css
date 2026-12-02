@@ -8,6 +8,8 @@
  * Phase 1: standard H1 and section H2 (critical corrections).
  * Phase 2: tour and activity detail pages (full scale below).
  * Phase 3: itinerary detail pages (adds the large H1 token).
+ * Phase 4: blog articles and information pages (no new tokens).
+ * Phase 5: homepage, hub pages and reviews (adds the statistic token).
  *
  * Fonts are still loaded by each page's existing Google Fonts link.
  * Sizes are in rem, so they follow the visitor's browser font-size setting.
@@ -66,6 +68,10 @@
   --mr-fw-btn: 600;
   --mr-ls-btn: 0.1em;
   --mr-lh-btn: 1.2;
+
+  /* Review and trust statistics (Playfair Display): 40px -> 56px */
+  --mr-fs-stat: clamp(2.5rem, 2rem + 1.5vw, 3.5rem);
+  --mr-lh-stat: 1.1;
 
   /* Reading widths: about 75-80 characters per line */
   --mr-measure: 40rem;
