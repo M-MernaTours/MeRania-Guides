@@ -101,13 +101,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPLZ6FQMWQ"></script>
+    <!-- Google Consent Mode v2: everything denied by default. The Google tag (G-JPLZ6FQMWQ) is loaded by /cookie-consent.js only after Analytics consent. -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-JPLZ6FQMWQ');
+        gtag('consent', 'default', {
+            'analytics_storage': 'denied',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+        });
+        gtag('set', 'ads_data_redaction', true);
     </script>
+    <script src="/cookie-consent.js?v=1" defer></script>
 
     <style>
         /* Metric-matched fallback fonts: reduce layout shift while Poppins / Playfair Display load */
@@ -491,6 +497,7 @@
                         <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">📞 +20 102 954 5765</a></li>
                         <li><span>📍 Cairo, Egypt</span></li>
                         <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                        <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
                     </ul>
                 </div>
                 <div>

@@ -2,13 +2,20 @@
 <html lang="en">
 <head>
     <!-- Google Tag Manager -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPLZ6FQMWQ"></script>
+    <!-- Google Consent Mode v2: everything denied by default. The Google tag (G-JPLZ6FQMWQ) is loaded by /cookie-consent.js only after Analytics consent. -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-JPLZ6FQMWQ');
+        gtag('consent', 'default', {
+            'analytics_storage': 'denied',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+        });
+        gtag('set', 'ads_data_redaction', true);
     </script>
+    <script src="/cookie-consent.js?v=1" defer></script>
+    <noscript><style>[data-click-load-ui] { display: none !important; }</style></noscript>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -236,6 +243,14 @@
         .tb-list li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; flex-shrink: 0; }
         p.tb-note { margin: 12px 0 0; color: #a8a8a8; font-size: 0.8rem; line-height: 1.6; }
         .tb-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+        .ta-consent { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 4px 16px; }
+        .ta-consent-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 18px; }
+        .ta-profile-link { color: #C5A059; text-decoration: underline; font-size: 0.95rem; }
+        .ta-profile-link:hover { color: #d8b874; }
+        .ta-load-btn { min-height: 44px; padding: 8px 18px; background: transparent; color: #C5A059; border: 1px solid #C5A059; border-radius: 4px; font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; }
+        .ta-load-btn:hover { background: rgba(197, 160, 89, 0.12); }
+        .ta-load-btn:focus-visible, .ta-profile-link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+        .ta-note { margin: 0; font-size: 0.8rem; color: #aaa; line-height: 1.5; }
     </style>
 </head>
 <body>
@@ -262,17 +277,25 @@
         </div>
     </header>
 <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
-    <div id="TA_rated839" class="TA_rated">
-        <ul id="L1Vt1yQnN" class="TA_links 33uJQXC0">
-            <li id="k73nOS" class="KAiZlkEP4kq">
-                <a target="_blank" rel="noopener noreferrer" href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html">
-                    <img src="https://www.tripadvisor.com/img/cdsi/img2/badges/ollie-11424-2.gif" alt="TripAdvisor"/>
-                </a>
-            </li>
-        </ul>
+    <div class="ta-consent" data-click-load data-script-src="https://www.jscache.com/wejs?wtype=rated&amp;uniq=839&amp;locationId=34005106&amp;lang=en_US&amp;display_version=2">
+        <div class="ta-consent-row">
+            <a class="ta-profile-link" target="_blank" rel="noopener noreferrer" href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html">View our TripAdvisor profile</a>
+            <button type="button" class="ta-load-btn" data-click-load-btn data-click-load-ui>Show TripAdvisor badge</button>
+        </div>
+        <p class="ta-note" data-click-load-ui>The badge is provided by TripAdvisor and loads only if you choose to show it.</p>
+        <template>
+            <div id="TA_rated839" class="TA_rated">
+                <ul id="L1Vt1yQnN" class="TA_links 33uJQXC0">
+                    <li id="k73nOS" class="KAiZlkEP4kq">
+                        <a target="_blank" rel="noopener noreferrer" href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html">
+                            <img src="https://www.tripadvisor.com/img/cdsi/img2/badges/ollie-11424-2.gif" alt="TripAdvisor"/>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </template>
     </div>
 </div>
-<script async src="https://www.jscache.com/wejs?wtype=rated&amp;uniq=839&amp;locationId=34005106&amp;lang=en_US&amp;display_version=2" data-loadtrk onload="this.loadtrk=true"></script>
     <main class="container">
         <section class="contact-hero">
             <h1 class="playfair gold-text">Contact Merna &amp; Rania – Private Egypt Tour Guides</h1>
@@ -388,6 +411,7 @@
                         <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Chat</a></li>
                         <li><a href="/process-policies/">Booking Process</a></li>
                         <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                        <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
                     </ul>
                 </div>
                 <div>

@@ -1,0 +1,353 @@
+/*!
+ * Cookie consent, Google Consent Mode v2 (basic implementation) and contact-link measurement
+ * for mmernaguide.info. No dependencies, no external CMP.
+ *
+ * Load order on every page:
+ *   1. An inline bootstrap in <head> defines dataLayer/gtag and sets every consent type to
+ *      "denied" (worldwide default).
+ *   2. This file (deferred) reads the stored choice. The Google tag (gtag.js) is loaded and
+ *      configured ONLY after the visitor allows Analytics. Before that, no Google tag is
+ *      requested at all (no cookieless pings), and nothing is queued for later.
+ *
+ * Stored choice (localStorage "mr_cookie_consent"): { v, ts, analytics, advertising }.
+ * No identifiers. Expires after RETENTION_DAYS or when SCHEMA_VERSION changes.
+ */
+(function () {
+  'use strict';
+
+  var GA_ID = 'G-JPLZ6FQMWQ';
+  var STORAGE_KEY = 'mr_cookie_consent';
+  var SCHEMA_VERSION = 1;        // bump to ask every visitor again (e.g. new categories or tools)
+  var RETENTION_DAYS = 182;      // about six months
+  var POLICY_HREF = '/privacy-policy/';
+
+  var w = window, d = document;
+  w.dataLayer = w.dataLayer || [];
+  if (typeof w.gtag !== 'function') { w.gtag = function () { w.dataLayer.push(arguments); }; }
+
+  var state = { analytics: false, advertising: false, decided: false };
+  var gaLoaded = false, cssPromise = null;
+  var banner = null, dialog = null, lastFocus = null;
+
+  /* ---------- storage ---------- */
+  function readChoice() {
+    try {
+      var raw = w.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var c = JSON.parse(raw);
+      var now = Date.now();
+      if (!c || c.v !== SCHEMA_VERSION || typeof c.ts !== 'number' ||
+          c.ts > now + 864e5 || now - c.ts > RETENTION_DAYS * 864e5) {
+        w.localStorage.removeItem(STORAGE_KEY);
+        return null;
+      }
+      return { analytics: c.analytics === true, advertising: c.advertising === true };
+    } catch (e) { return null; }   // blocked or unreadable storage: treat as no decision (denied)
+  }
+  function writeChoice(c) {
+    try {
+      w.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        v: SCHEMA_VERSION, ts: Date.now(), analytics: !!c.analytics, advertising: !!c.advertising
+      }));
+    } catch (e) { /* storage blocked: the choice applies to this page only */ }
+  }
+
+  /* ---------- cookies set by Google tags ---------- */
+  var GA_COOKIE = /^(_ga|_ga_[A-Za-z0-9]+|_gid|_gat(_.*)?)$/;
+  var ADS_COOKIE = /^(_gcl_[A-Za-z0-9_]+|_gac_.+)$/;
+  function deleteCookies(pattern) {
+    var host = location.hostname, parts = host.split('.'), domains = [''];
+    for (var i = 0; i < parts.length - 1; i++) {
+      var dom = parts.slice(i).join('.');
+      domains.push(';domain=' + dom, ';domain=.' + dom);
+    }
+    d.cookie.split(';').forEach(function (pair) {
+      var name = pair.split('=')[0].trim();
+      if (!name || !pattern.test(name)) return;
+      domains.forEach(function (dm) {
+        d.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + dm;
+      });
+    });
+  }
+
+  /* ---------- Google tag ---------- */
+  function consentParams(c) {
+    var ads = c.analytics && c.advertising ? 'granted' : 'denied';
+    return {
+      analytics_storage: c.analytics ? 'granted' : 'denied',
+      ad_storage: ads,
+      ad_user_data: ads,
+      ad_personalization: 'denied'   // personalized advertising is never enabled
+    };
+  }
+  function loadGoogleTag() {
+    if (gaLoaded) return;
+    gaLoaded = true;
+    w['ga-disable-' + GA_ID] = false;
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    d.head.appendChild(s);
+    w.gtag('js', new Date());
+    w.gtag('config', GA_ID);        // single config = single page_view
+  }
+  function apply(c, isChange) {
+    var prev = { analytics: state.analytics, advertising: state.advertising };
+    state.analytics = !!c.analytics;
+    state.advertising = !!c.advertising;
+
+    if (state.analytics) {
+      w.gtag('consent', 'update', consentParams(state));
+      w.gtag('set', 'ads_data_redaction', !state.advertising);
+      loadGoogleTag();
+      if (!state.advertising) deleteCookies(ADS_COOKIE);
+      return;
+    }
+    // Analytics not allowed: the Google tag stays unloaded.
+    var reload = false;
+    if (gaLoaded) {
+      // Withdrawal after tags ran on this page: stop them now, then reload once so that
+      // no tag code remains in memory. Later pages never load the tags.
+      w['ga-disable-' + GA_ID] = true;
+      w.gtag('consent', 'update', consentParams(state));
+      reload = isChange && prev.analytics;
+    }
+    // Remove cookies the Google tag may have set on this site (other storage is untouched).
+    deleteCookies(GA_COOKIE);
+    deleteCookies(ADS_COOKIE);
+    if (reload) {
+      setTimeout(function () { deleteCookies(GA_COOKIE); deleteCookies(ADS_COOKIE); location.reload(); }, 150);
+    }
+  }
+
+  function decide(c) {
+    state.decided = true;
+    writeChoice(c);
+    apply(c, true);
+    hideBanner();
+  }
+
+  /* ---------- UI ---------- */
+  // Styles are injected only when the banner or dialog is needed (no extra request).
+  var CSS = ".mrcc-banner,.mrcc-dialog{--mrcc-gold:#C5A059;--mrcc-bg:#0b0b0b;--mrcc-text:#e8e8e8;font-family:'Poppins',Arial,sans-serif;color:var(--mrcc-text);box-sizing:border-box}.mrcc-banner *,.mrcc-dialog *{box-sizing:border-box}.mrcc-banner[hidden]{display:none !important}.mrcc-banner{position:fixed;right:24px;bottom:24px;z-index:4000;width:420px;max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);overflow-y:auto;background:var(--mrcc-bg);border:1px solid var(--mrcc-gold);border-radius:8px;padding:22px 22px 20px;box-shadow:0 10px 30px rgba(0,0,0,0.55)}.mrcc-title{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--mrcc-gold);font-size:1.3rem;line-height:1.3;margin:0 0 10px;letter-spacing:0;text-transform:none;text-align:left}.mrcc-text{margin:0 0 12px;font-size:0.92rem;line-height:1.6;color:var(--mrcc-text);text-align:left}.mrcc-small{font-size:0.85rem}.mrcc-banner a,.mrcc-dialog a{color:var(--mrcc-gold);text-decoration:underline}.mrcc-banner a:hover,.mrcc-dialog a:hover{color:#e3c47e}.mrcc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.mrcc-btn{flex:1 1 140px;min-height:44px;padding:10px 14px;border-radius:4px;border:2px solid var(--mrcc-gold);font-family:'Poppins',Arial,sans-serif;font-size:0.92rem;font-weight:600;line-height:1.2;cursor:pointer;text-transform:none;letter-spacing:0}.mrcc-btn-main{background:var(--mrcc-gold);color:#000}.mrcc-btn-main:hover{background:#d8b874;border-color:#d8b874}.mrcc-btn-alt{background:transparent;color:var(--mrcc-gold);flex-basis:100%}.mrcc-btn-alt:hover{background:rgba(197,160,89,0.12)}.mrcc-btn:focus-visible,.mrcc-close:focus-visible,.mrcc-switch:focus-visible,.mrcc-banner a:focus-visible,.mrcc-dialog a:focus-visible{outline:3px solid #fff;outline-offset:2px}.mrcc-dialog{position:fixed;inset:0;margin:auto;height:fit-content;width:560px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);padding:0;background:var(--mrcc-bg);border:1px solid var(--mrcc-gold);border-radius:8px;overflow-y:auto}.mrcc-dialog::backdrop{background:rgba(0,0,0,0.7)}.mrcc-dialog-inner{position:relative;padding:26px 24px 20px}.mrcc-dialog .mrcc-title{padding-right:44px}.mrcc-close{position:absolute;top:12px;right:12px;width:44px;height:44px;background:transparent;border:1px solid #555;border-radius:50%;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}.mrcc-close:hover{border-color:var(--mrcc-gold);color:var(--mrcc-gold)}.mrcc-cat{border-top:1px solid #2a2a2a;padding:14px 0 4px}.mrcc-cat-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}.mrcc-cat-title{font-weight:600;color:#fff;font-size:1rem;cursor:pointer}.mrcc-always{color:var(--mrcc-gold);font-size:0.85rem;font-weight:600;white-space:nowrap}.mrcc-cat-desc{margin:0 0 8px;font-size:0.86rem;line-height:1.6;color:#cfcfcf}.mrcc-note{min-height:0;margin:6px 0 10px;font-size:0.86rem;color:#f0d48a}.mrcc-note:empty{margin:0}.mrcc-switch{-webkit-appearance:none;appearance:none;flex:0 0 auto;position:relative;width:52px;height:28px;margin:0;border-radius:28px;background:#444;border:2px solid #8a8a8a;cursor:pointer;transition:background 0.2s}.mrcc-switch::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform 0.2s}.mrcc-switch:checked{background:var(--mrcc-gold);border-color:var(--mrcc-gold)}.mrcc-switch:checked::after{transform:translateX(24px);background:#000}@media (max-width:767px){.mrcc-banner{left:10px;right:10px;width:auto;max-width:none;bottom:calc(112px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 132px);padding:16px 16px 14px}.mrcc-title{font-size:1.15rem;margin-bottom:6px}.mrcc-text{font-size:0.86rem;line-height:1.5;margin-bottom:8px}.mrcc-actions{gap:8px}.mrcc-btn{flex-basis:120px;min-height:44px;padding:8px 10px;font-size:0.88rem}.mrcc-dialog-inner{padding:20px 16px 16px}}@media (max-height:500px) and (min-width:600px){.mrcc-banner{left:auto;right:12px;bottom:12px;width:min(460px,calc(100vw - 130px));max-height:calc(100vh - 24px)}}@media (prefers-reduced-motion:reduce){.mrcc-switch,.mrcc-switch::after{transition:none}}";
+  function loadCss() {
+    if (!cssPromise) {
+      var st = d.createElement('style');
+      st.id = 'mrcc-style';
+      st.textContent = CSS;
+      d.head.appendChild(st);
+      cssPromise = Promise.resolve();
+    }
+    return cssPromise;
+  }
+  function el(tag, attrs, html) {
+    var e = d.createElement(tag);
+    for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]); }
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  function buildBanner() {
+    banner = el('section', { 'class': 'mrcc-banner', 'aria-labelledby': 'mrcc-banner-title', hidden: '' },
+      '<h2 id="mrcc-banner-title" class="mrcc-title">Your privacy matters</h2>' +
+      '<p class="mrcc-text">We use optional cookies and similar technologies to understand website usage and measure advertising performance. You can accept, reject or manage your preferences.</p>' +
+      '<p class="mrcc-text mrcc-small"><a href="' + POLICY_HREF + '">Read our Privacy Policy</a></p>' +
+      '<div class="mrcc-actions">' +
+        '<button type="button" class="mrcc-btn mrcc-btn-main" data-mrcc="accept">Accept all</button>' +
+        '<button type="button" class="mrcc-btn mrcc-btn-main" data-mrcc="reject">Reject all</button>' +
+        '<button type="button" class="mrcc-btn mrcc-btn-alt" data-mrcc="manage">Manage preferences</button>' +
+      '</div>');
+    banner.addEventListener('click', onAction);
+    d.body.insertBefore(banner, d.body.firstChild);
+  }
+
+  function category(id, title, desc) {
+    return '<div class="mrcc-cat">' +
+      '<div class="mrcc-cat-head">' +
+        '<label class="mrcc-cat-title" for="mrcc-' + id + '">' + title + '</label>' +
+        '<input type="checkbox" class="mrcc-switch" id="mrcc-' + id + '" aria-describedby="mrcc-' + id + '-desc">' +
+      '</div>' +
+      '<p class="mrcc-cat-desc" id="mrcc-' + id + '-desc">' + desc + '</p></div>';
+  }
+
+  function buildDialog() {
+    dialog = el('dialog', { 'class': 'mrcc-dialog', 'aria-labelledby': 'mrcc-dialog-title' },
+      '<div class="mrcc-dialog-inner">' +
+      '<button type="button" class="mrcc-close" data-mrcc="close" aria-label="Close cookie preferences">&times;</button>' +
+      '<h2 id="mrcc-dialog-title" class="mrcc-title">Cookie preferences</h2>' +
+      '<p class="mrcc-text">Choose which optional technologies we may use. Optional categories are off unless you switch them on. You can change or withdraw your choice at any time using “Cookie Settings” in the website footer.</p>' +
+      '<div class="mrcc-cat">' +
+        '<div class="mrcc-cat-head"><span class="mrcc-cat-title" id="mrcc-essential">Essential</span><span class="mrcc-always">Always active</span></div>' +
+        '<p class="mrcc-cat-desc">Needed for the website to work and to remember your cookie choice. Your choice is saved in your browser’s local storage and contains no personal identifiers.</p>' +
+      '</div>' +
+      category('analytics', 'Analytics',
+        'Lets us use Google Analytics to understand how visitors use our website, including clicks on WhatsApp, telephone and email links. For these clicks we record only the type of contact link and where it appears on the page, not the phone number or email address. Google may set cookies such as _ga.') +
+      category('advertising', 'Advertising Measurement',
+        'Lets us measure whether our Google Ads lead to website visits or contact-link clicks. This measurement works through Google Analytics, so it only takes effect when Analytics is also allowed. Personalized advertising is always off.') +
+      '<p class="mrcc-note" id="mrcc-dep-note" aria-live="polite"></p>' +
+      '<div class="mrcc-actions">' +
+        '<button type="button" class="mrcc-btn mrcc-btn-main" data-mrcc="accept">Accept all</button>' +
+        '<button type="button" class="mrcc-btn mrcc-btn-main" data-mrcc="reject">Reject all</button>' +
+        '<button type="button" class="mrcc-btn mrcc-btn-alt" data-mrcc="save">Save preferences</button>' +
+      '</div>' +
+      '<p class="mrcc-text mrcc-small">More details: <a href="' + POLICY_HREF + '#section-14">Privacy Policy, Cookie Choices</a></p>' +
+      '</div>');
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) { closeDialog(); return; }   // click on backdrop
+      onAction(e);
+    });
+    dialog.addEventListener('cancel', function (e) { e.preventDefault(); closeDialog(); });
+    dialog.addEventListener('change', updateDepNote);
+    d.body.appendChild(dialog);
+  }
+
+  function updateDepNote() {
+    var a = d.getElementById('mrcc-analytics'), ad = d.getElementById('mrcc-advertising');
+    d.getElementById('mrcc-dep-note').textContent = (ad.checked && !a.checked)
+      ? 'Advertising Measurement has no effect while Analytics is off. Nothing will be measured unless you also allow Analytics.'
+      : '';
+  }
+
+  function showBanner() {
+    loadCss().then(function () {
+      if (state.decided) return;
+      if (!banner) buildBanner();
+      banner.hidden = false;
+    });
+  }
+  function hideBanner() { if (banner) banner.hidden = true; }
+
+  function openDialog() {
+    lastFocus = d.activeElement;
+    loadCss().then(function () {
+      if (!dialog) buildDialog();
+      d.getElementById('mrcc-analytics').checked = state.decided && state.analytics;
+      d.getElementById('mrcc-advertising').checked = state.decided && state.advertising;
+      updateDepNote();
+      if (banner) banner.hidden = true;
+      if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); }
+      else { dialog.setAttribute('open', ''); }
+      d.getElementById('mrcc-analytics').focus();
+    });
+  }
+  function closeDialog() {
+    if (!dialog) return;
+    if (typeof dialog.close === 'function' && dialog.open) dialog.close(); else dialog.removeAttribute('open');
+    if (!state.decided) { if (banner) banner.hidden = false; else showBanner(); }
+    var target = lastFocus && d.contains(lastFocus) && lastFocus !== d.body ? lastFocus : null;
+    if (!target && banner && !banner.hidden) target = banner.querySelector('[data-mrcc="manage"]');
+    if (target) target.focus();
+  }
+
+  function onAction(e) {
+    var b = e.target.closest ? e.target.closest('[data-mrcc]') : null;
+    if (!b) return;
+    var act = b.getAttribute('data-mrcc');
+    if (act === 'manage') { openDialog(); return; }
+    if (act === 'close') { closeDialog(); return; }
+    var c = act === 'accept' ? { analytics: true, advertising: true }
+          : act === 'reject' ? { analytics: false, advertising: false }
+          : { analytics: d.getElementById('mrcc-analytics').checked,
+              advertising: d.getElementById('mrcc-advertising').checked };
+    decide(c);
+    if (dialog && dialog.open) closeDialog();
+  }
+
+  /* ---------- footer "Cookie Settings" controls ---------- */
+  function isSettingsControl(t) { return t && t.closest ? t.closest('[data-cookie-settings]') : null; }
+  d.addEventListener('click', function (e) {
+    if (isSettingsControl(e.target)) { e.preventDefault(); openDialog(); }
+  });
+  d.addEventListener('keydown', function (e) {
+    var c = isSettingsControl(e.target);
+    if (c && (e.key === ' ' || e.key === 'Spacebar')) { e.preventDefault(); openDialog(); }
+  });
+
+  /* ---------- click-to-load embeds (e.g. Google Maps) ---------- */
+  d.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-embed-load]') : null;
+    if (!btn) return;
+    var box = btn.closest('[data-embed-src]');
+    if (!box) return;
+    var f = d.createElement('iframe');
+    f.src = box.getAttribute('data-embed-src');
+    f.title = box.getAttribute('data-embed-title') || '';
+    f.setAttribute('loading', 'lazy');
+    f.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+    f.setAttribute('allowfullscreen', '');
+    box.parentNode.replaceChild(f, box);
+    f.setAttribute('tabindex', '0');
+    f.focus();
+  });
+
+  /* ---------- click-to-load TripAdvisor badge ---------- */
+  // The original badge markup sits in an inert <template>; nothing is requested from
+  // TripAdvisor until the visitor presses the button. Without JS only the profile link shows
+  // (the button and note are hidden by a <noscript> style in the page head).
+  d.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-click-load-btn]') : null;
+    if (!btn) return;
+    var box = btn.closest('[data-click-load]');
+    var tpl = box && box.querySelector('template');
+    if (!tpl) return;
+    var frag = d.importNode(tpl.content, true);
+    var focusTarget = frag.querySelector('a[href]');
+    box.innerHTML = '';
+    box.appendChild(frag);
+    var src = box.getAttribute('data-script-src');
+    if (src) {
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = src;
+      s.setAttribute('data-loadtrk', '');
+      s.onload = function () { this.loadtrk = true; };
+      box.appendChild(s);
+    }
+    if (focusTarget) focusTarget.focus();
+  });
+
+  /* ---------- phone / email link measurement ---------- */
+  // GA4 enhanced measurement only records outbound http(s) links (e.g. WhatsApp via the
+  // existing "whatsapp_click" setup). tel: and mailto: links need explicit events.
+  // Sent only when Analytics is allowed and the Google tag is loaded. No number or address
+  // is sent; the link is never delayed or blocked.
+  function pageType() {
+    var p = location.pathname;
+    if (p === '/' || p === '/index.html') return 'home';
+    if (/^\/post-/.test(p)) return 'blog_article';
+    if (/^\/itinerary-/.test(p)) return 'itinerary';
+    if (/^\/(tours|day-tours|itineraries|blogs)\//.test(p)) return 'hub';
+    if (/^\/(about|contact|egypt-tour-reviews|process-policies|privacy-policy)\//.test(p)) return 'company';
+    if (/^\/(transportation|female-tour-guides-egypt|family-private-tours-egypt)\//.test(p)) return 'service';
+    return 'tour';
+  }
+  var lastContact = { el: null, t: 0 };
+  d.addEventListener('click', function (e) {
+    if (!state.analytics || !gaLoaded) return;
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '', method = null;
+    if (/^tel:/i.test(href)) method = 'phone';
+    else if (/^mailto:/i.test(href) || href.indexOf('/cdn-cgi/l/email-protection') !== -1) method = 'email';
+    if (!method) return;
+    var now = Date.now();
+    if (lastContact.el === a && now - lastContact.t < 1000) return;   // one event per click
+    lastContact = { el: a, t: now };
+    var loc = a.closest('header, nav') ? 'header' : a.closest('footer') ? 'footer' : 'content';
+    w.gtag('event', method === 'phone' ? 'phone_click' : 'email_click', {
+      contact_method: method, cta_location: loc, page_type: pageType()
+    });
+  }, true);
+
+  /* ---------- start ---------- */
+  var saved = readChoice();
+  if (saved) {
+    state.decided = true;
+    apply(saved, false);
+  } else {
+    showBanner();
+  }
+  if (location.hash === '#cookie-settings') openDialog();
+
+  w.mrCookieConsent = { open: openDialog };
+})();
