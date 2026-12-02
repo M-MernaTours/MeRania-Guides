@@ -99,6 +99,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/typography.css?v=3">
 
     <style>
         /* Metric-matched fallback fonts: reduce layout shift while Poppins / Playfair Display load */
@@ -154,7 +155,7 @@
         }
 
         /* Breadcrumbs & Hero */
-        .breadcrumbs { padding: 26px 0 12px; font-size: 0.76rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+        .breadcrumbs { padding: 26px 0 12px; font-size: var(--mr-fs-crumb); color: #888; text-transform: uppercase; letter-spacing: var(--mr-ls-crumb); }
         .breadcrumbs a { color: #b8b8b8; text-decoration: underline; text-underline-offset: 3px; }
         .breadcrumbs a:hover { color: var(--gold); }
 
@@ -315,28 +316,28 @@
         .tb-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
         /* Privacy policy page */
         .pp-hero { padding: 14px 0 34px; border-bottom: 1px solid rgba(197, 160, 89, 0.16); max-width: 880px; }
-        .pp-hero h1 { color: var(--gold); font-size: clamp(2rem, 4.4vw, 3.15rem); line-height: 1.18; margin-bottom: 14px; }
-        .pp-operator { color: #d6d6d6; font-size: 1.02rem; line-height: 1.7; margin-bottom: 14px; }
-        .pp-dates { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; color: var(--text-muted); font-size: 0.92rem; }
+        .pp-hero h1 { color: var(--gold); font-size: var(--mr-fs-h1); line-height: var(--mr-lh-h1); margin-bottom: 14px; text-wrap: balance; }
+        .pp-operator { color: #d6d6d6; font-size: var(--mr-fs-lead); line-height: var(--mr-lh-lead); margin-bottom: 14px; }
+        .pp-dates { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; color: var(--text-muted); font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
         .pp-dates strong { color: var(--gold); font-weight: 600; }
-        .pp-wrap { max-width: 880px; margin: 40px 0 70px; }
+        .pp-wrap { max-width: var(--mr-measure-faq); margin: 40px 0 70px; }
         .pp-toc { background: var(--surface); border: 1px solid #242424; border-left: 3px solid var(--gold); border-radius: 4px; padding: 26px 28px; margin-bottom: 44px; }
-        .pp-toc h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: 1.4rem; margin-bottom: 14px; }
+        .pp-toc h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 14px; line-height: var(--mr-lh-card); }
         .pp-toc ol { columns: 2; column-gap: 36px; padding-left: 22px; color: var(--text-muted); }
-        .pp-toc li { margin-bottom: 8px; font-size: 0.92rem; line-height: 1.5; break-inside: avoid; }
+        .pp-toc li { margin-bottom: 8px; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-list); break-inside: avoid; }
         .pp-toc a { color: #d6d6d6; text-decoration: underline; text-underline-offset: 3px; }
         .pp-toc a:hover { color: var(--gold); }
         .pp-section { margin-bottom: 40px; scroll-margin-top: 110px; }
-        .pp-section h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: clamp(1.4rem, 2.6vw, 1.8rem); line-height: 1.3; margin-bottom: 16px; }
-        .pp-section h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: 1.2rem; line-height: 1.35; margin: 24px 0 10px; }
-        .pp-section p { color: #cfcfcf; font-size: 0.98rem; line-height: 1.85; margin-bottom: 14px; }
+        .pp-section h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); margin-bottom: 16px; }
+        .pp-section h3 { font-family: 'Poppins', 'Poppins Fallback', sans-serif; color: var(--gold); font-size: var(--mr-fs-h3); line-height: var(--mr-lh-h3); margin: 24px 0 10px; font-weight: 600; }
+        .pp-section p { color: #cfcfcf; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin-bottom: 14px; }
         .pp-section ul { margin: 0 0 16px 22px; color: #cfcfcf; }
-        .pp-section li { font-size: 0.97rem; line-height: 1.8; margin-bottom: 6px; }
+        .pp-section li { font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); margin-bottom: 6px; }
         .pp-section strong { color: #e8e8e8; }
         .pp-section a, .pp-contact a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
         .pp-section a:hover, .pp-contact a:hover { color: var(--white); }
-        .pp-contact { font-style: normal; color: #cfcfcf; font-size: 0.98rem; line-height: 1.9; background: var(--surface); border: 1px solid #242424; border-radius: 4px; padding: 20px 22px; }
-        .pp-top { display: inline-block; margin-top: 4px; font-size: 0.85rem; color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
+        .pp-contact { font-style: normal; color: #cfcfcf; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); background: var(--surface); border: 1px solid #242424; border-radius: 4px; padding: 20px 22px; }
+        .pp-top { display: inline-block; margin-top: 4px; font-size: var(--mr-fs-small); color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; line-height: var(--mr-lh-small); }
         @media (max-width: 768px) { .pp-toc ol { columns: 1; } .pp-toc { padding: 22px 20px; } }
     </style>
 </head>

@@ -109,6 +109,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/typography.css?v=3">
     
     <style>
         /* Metric-matched fallback fonts: reduce layout shift while Poppins / Playfair Display load */
@@ -165,10 +166,10 @@
 
         /* --- Article Layout --- */
         .post-header { padding: 100px 0 50px; text-align: center; }
-        .post-header h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: 20px; line-height: 1.2; }
+        .post-header h1 { font-size: var(--mr-fs-h1); margin-bottom: 20px; line-height: var(--mr-lh-h1); text-wrap: balance; }
         .content-body { padding-bottom: 100px; }
-        .content-body h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: 2.2rem; margin: 50px 0 25px; }
-        .content-body p { margin-bottom: 20px; font-size: 1.05rem; color: #ddd; }
+        .content-body h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); margin: 50px 0 25px; line-height: var(--mr-lh-h2); }
+        .content-body p { margin-bottom: 20px; font-size: var(--mr-fs-body); color: #ddd; line-height: var(--mr-lh-body); }
         
         .internal-link { color: var(--gold); text-decoration: none; border-bottom: 1px dashed var(--gold); font-weight: 500; transition: 0.3s; }
         .internal-link:hover { color: var(--white); border-bottom-color: var(--white); }
@@ -225,8 +226,8 @@
             letter-spacing: 0.5px;
         }
         .feature-card p {
-            font-size: 0.95rem !important;
-            line-height: 1.6 !important;
+            font-size: var(--mr-fs-card-text) !important;
+            line-height: var(--mr-lh-card-text) !important;
             margin-bottom: 0 !important;
             color: var(--text-gray) !important;
         }
@@ -238,9 +239,9 @@
         .cta-button { 
             display: inline-block; padding: 18px 40px; 
             background: var(--gold); color: #000; 
-            text-decoration: none; font-weight: 700; letter-spacing: 2px;
-            text-transform: uppercase; font-size: 0.85rem; border-radius: 4px;
-            transition: var(--transition); margin-top: 20px;
+            text-decoration: none; font-weight: var(--mr-fw-btn); letter-spacing: var(--mr-ls-btn);
+            text-transform: uppercase; font-size: var(--mr-fs-btn); border-radius: 4px;
+            transition: var(--transition); margin-top: 20px; line-height: var(--mr-lh-btn);
         }
         .cta-button:hover { background: var(--white); transform: translateY(-3px); }
 
@@ -264,8 +265,11 @@
         .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
         .wa-float:hover { transform: scale(1.1); }
         /* Booking assurances (shared trust pattern) */
-        p.tb-scope { margin: 12px auto 0; max-width: 760px; color: #a8a8a8; font-size: 0.82rem; line-height: 1.6; text-align: center; }
+        p.tb-scope { margin: 12px auto 0; max-width: 760px; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); text-align: center; }
         .tb-scope a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+        /* Typography Phase 4: shared tokens for elements that had no rule of their own */
+        .post-header p { font-size: var(--mr-fs-lead); line-height: var(--mr-lh-lead); }
+        .content-body > p, .content-body > h2, .content-body > h3 { max-width: var(--mr-measure); margin-left: auto; margin-right: auto; }
     </style>
 </head>
 

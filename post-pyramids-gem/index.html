@@ -108,6 +108,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/typography.css?v=3">
     
     <style>
         /* Metric-matched fallback fonts: reduce layout shift while Poppins / Playfair Display load */
@@ -164,10 +165,10 @@
 
         /* --- Article Layout --- */
         .post-header { padding: 100px 0 50px; text-align: center; }
-        .post-header h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: 20px; line-height: 1.2; }
+        .post-header h1 { font-size: var(--mr-fs-h1); margin-bottom: 20px; line-height: var(--mr-lh-h1); text-wrap: balance; }
         .content-body { padding-bottom: 100px; }
-        .content-body h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: 2.2rem; margin: 50px 0 25px; }
-        .content-body p { margin-bottom: 20px; font-size: 1.05rem; color: #ddd; }
+        .content-body h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); margin: 50px 0 25px; line-height: var(--mr-lh-h2); }
+        .content-body p { margin-bottom: 20px; font-size: var(--mr-fs-body); color: #ddd; line-height: var(--mr-lh-body); }
         
         .internal-link { color: var(--gold); text-decoration: none; border-bottom: 1px dashed var(--gold); font-weight: 500; transition: 0.3s; }
         .internal-link:hover { color: var(--white); border-bottom-color: var(--white); }
@@ -208,15 +209,15 @@
         }
         .warning-note h3 { color: #ff4d4d; margin-bottom: 20px; font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
         .warning-note ul { list-style: none; }
-        .warning-note li { margin-bottom: 15px; padding-left: 25px; position: relative; color: #eee; font-size: 0.95rem; }
+        .warning-note li { margin-bottom: 15px; padding-left: 25px; position: relative; color: #eee; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); }
         .warning-note li::before { content: "✕"; position: absolute; left: 0; color: #ff4d4d; font-weight: bold; }
 
         .cta-button { 
             display: inline-block; padding: 18px 40px; 
             background: var(--gold); color: #000; 
-            text-decoration: none; font-weight: 700; letter-spacing: 2px;
-            text-transform: uppercase; font-size: 0.85rem; border-radius: 4px;
-            transition: var(--transition); margin-top: 20px;
+            text-decoration: none; font-weight: var(--mr-fw-btn); letter-spacing: var(--mr-ls-btn);
+            text-transform: uppercase; font-size: var(--mr-fs-btn); border-radius: 4px;
+            transition: var(--transition); margin-top: 20px; line-height: var(--mr-lh-btn);
         }
         .cta-button:hover { background: var(--white); transform: translateY(-3px); }
 
@@ -244,8 +245,11 @@
         .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
         .wa-float:hover { transform: scale(1.1); }
         /* Booking assurances (shared trust pattern) */
-        p.tb-scope { margin: 12px auto 0; max-width: 760px; color: #a8a8a8; font-size: 0.82rem; line-height: 1.6; text-align: center; }
+        p.tb-scope { margin: 12px auto 0; max-width: 760px; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); text-align: center; }
         .tb-scope a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+        /* Typography Phase 4: shared tokens for elements that had no rule of their own */
+        .post-header p { font-size: var(--mr-fs-lead); line-height: var(--mr-lh-lead); }
+        .content-body > p, .content-body > h2, .content-body > h3 { max-width: var(--mr-measure); margin-left: auto; margin-right: auto; }
     </style>
 </head>
 
@@ -289,7 +293,7 @@
 
         <!-- Pyramids Ticket Card -->
         <div class="price-card">
-            <h3 class="gold-text playfair" style="margin-bottom:20px; font-size: 1.5rem;">Giza Plateau Tickets</h3>
+            <h3 class="gold-text playfair" style="margin-bottom:20px; font-size: var(--mr-fs-card);">Giza Plateau Tickets</h3>
             <p>Entrance fees for the Giza Plateau can change, and separate official tickets apply to optional special entries, such as the inside of the Great Pyramid. Please check current prices and ticket categories through the official booking channels before you visit.</p>
             <p style="margin-top:20px; font-size: 0.85rem; color: var(--text-gray); font-style: italic;">* Discounted ticket categories, such as student tickets, may require valid ID.</p>
         </div>
@@ -309,7 +313,7 @@
 
         <!-- GEM Ticket Card -->
         <div class="price-card">
-            <h3 class="gold-text playfair" style="margin-bottom:20px; font-size: 1.5rem;">Grand Egyptian Museum Tickets</h3>
+            <h3 class="gold-text playfair" style="margin-bottom:20px; font-size: var(--mr-fs-card);">Grand Egyptian Museum Tickets</h3>
             <p>The Grand Egyptian Museum sets its own ticket prices and categories, which can change. Please check current fees and booking options through the museum's official booking channels before you visit.</p>
         </div>
 
@@ -325,7 +329,7 @@
 
         <!-- CTA Section -->
         <div style="text-align: center; margin-top: 60px; padding: 50px 40px; background: rgba(197, 160, 89, 0.05); border-radius: 12px; border: 1px solid rgba(197, 160, 89, 0.1);">
-            <h3 class="playfair gold-text" style="font-size: 2rem;">Ready to explore with Merna & Rania?</h3>
+            <h3 class="playfair gold-text" style="font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2);">Ready to explore with Merna & Rania?</h3>
             <p style="margin: 15px 0 25px;">Don't miss out on our specialized full-day itinerary that combines both world-class landmarks!</p>
             <a href="https://mmernaguide.info/giza-gem/" class="cta-button">Book Your Giza & GEM Private Tour</a>
             <p class="tb-scope">Our private tours need no deposit and can be cancelled free of charge. <a href="/process-policies/">How booking works</a></p>
