@@ -157,6 +157,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/typography.css?v=1">
     
     <style>
         /* Metric-matched fallback fonts: reduce layout shift while Poppins / Playfair Display load */
@@ -208,7 +209,9 @@
         .gallery-grid img:hover { border-color: var(--gold); transform: scale(1.02); }
 
         .tour-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 60px; margin: 80px 0; }
-        .info-block h1 { color: var(--gold); font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 20px; }
+        /* Typography Phase 1: the H1 sits in .hero-banner (the old .info-block h1 selector never matched). */
+        .hero-banner h1 { font-size: var(--mr-fs-h1); line-height: var(--mr-lh-h1); text-wrap: balance; }
+        .faq-wrap h2 { font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); }
         .info-block p { line-height: 1.9; color: #ccc; margin-bottom: 25px; font-size: 1.05rem; }
         .internal-link { color: var(--gold); text-decoration: underline; font-weight: 600; }
 
@@ -237,7 +240,7 @@
         .sidebar-title { font-size: 1.5rem; margin-bottom: 15px; }
         .sidebar-note { color: #999; font-size: 0.9rem; margin-bottom: 25px; line-height: 1.7; }
         .sidebar-links { margin-top: 20px; font-size: 0.85rem; }
-        .info-block h2 { color: var(--gold); font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 20px; }
+        .info-block h2 { color: var(--gold); font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); margin-bottom: 20px; }
         a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
         .faq-item p { color: #888; font-size: 0.95rem; line-height: 1.8; }
 
