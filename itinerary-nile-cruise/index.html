@@ -133,6 +133,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/typography.css?v=3">
     
     <style>
         /* Metric-matched fallback fonts: reduce layout shift while Poppins / Playfair Display load */
@@ -177,38 +178,38 @@
         }
 
         /* Hero */
-        .breadcrumbs { padding: 30px 0 10px; font-size: 0.75rem; color: #7d7d7d; text-transform: uppercase; letter-spacing: 1px; }
+        .breadcrumbs { padding: 30px 0 10px; font-size: var(--mr-fs-crumb); color: #7d7d7d; text-transform: uppercase; letter-spacing: var(--mr-ls-crumb); }
         .breadcrumbs a { text-decoration: underline; text-underline-offset: 3px; }
         .hero-banner { text-align: center; padding-bottom: 40px; }
-        .hero-banner h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: 20px; color: var(--gold); line-height: 1.1; }
-        .hero-banner p { color: #888; font-size: 1.1rem; max-width: 850px; margin: 0 auto; }
+        .hero-banner h1 { font-size: var(--mr-fs-h1-large); margin-bottom: 20px; color: var(--gold); line-height: var(--mr-lh-h1-large); text-wrap: balance; }
+        .hero-banner p { color: #888; font-size: var(--mr-fs-lead-hero); max-width: 850px; margin: 0 auto; line-height: var(--mr-lh-lead); }
 
         /* Itinerary Grid */
         .tour-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 60px; margin: 60px 0; }
         .day-box { background: #151515; border-left: 4px solid var(--gold); padding: 35px; margin-bottom: 25px; border-radius: 4px; transition: var(--transition); }
         .day-box:hover { background: #1a1a1a; }
-        .day-box h3 { color: var(--gold); font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: 1.6rem; margin-bottom: 15px; }
-        .day-box p { line-height: 1.8; color: #ccc; }
+        .day-box h3 { color: var(--gold); font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: var(--mr-fs-card); margin-bottom: 15px; line-height: var(--mr-lh-card); }
+        .day-box p { line-height: var(--mr-lh-body); color: #ccc; font-size: var(--mr-fs-body); }
 
         /* Lists */
         .details-flex { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin: 40px 0; }
         .list-box { background: #151515; padding: 35px; border-radius: 4px; border-left: 3px solid var(--gold); }
-        .list-box h4 { color: var(--gold); margin-bottom: 20px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px; }
+        .list-box h4 { color: var(--gold); margin-bottom: 20px; font-size: var(--mr-fs-h3); text-transform: uppercase; letter-spacing: 2px; line-height: var(--mr-lh-h3); }
         .list-style { list-style: none; }
-        .list-style li { margin-bottom: 12px; display: flex; align-items: center; gap: 15px; color: #aaa; font-size: 0.95rem; }
+        .list-style li { margin-bottom: 12px; display: flex; align-items: center; gap: 15px; color: #aaa; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-list); }
         .inc li::before { content: "✔"; color: var(--gold); font-weight: bold; }
         .exc li::before { content: "✕"; color: #777; font-weight: bold; }
 
         /* Sidebar Box */
         .booking-sidebar { background: var(--card-bg); border: 1px solid var(--gold); padding: 45px; position: sticky; top: 120px; text-align: center; }
-        .book-btn { display: block; width: 100%; padding: 20px; background: var(--gold); color: #000; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+        .book-btn { display: block; width: 100%; padding: 20px; background: var(--gold); color: #000; font-weight: var(--mr-fw-btn); text-transform: uppercase; letter-spacing: var(--mr-ls-btn); font-size: var(--mr-fs-btn); line-height: var(--mr-lh-btn); }
 
         /* FAQ */
         .faq-wrap { padding: 80px 0; border-top: 1px solid #222; margin-top: 50px; }
-        .faq-wrap h2 { margin-bottom: 30px; }
-        .faq-item { border-bottom: 1px solid #222; padding: 25px 0; }
-        .faq-item strong { color: var(--gold); display: block; margin-bottom: 10px; font-size: 1.1rem; }
-        .faq-item p { color: #888; font-size: 0.95rem; line-height: 1.8; }
+        .faq-wrap h2 { margin-bottom: 30px; font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); }
+        .faq-item { border-bottom: 1px solid #222; padding: 25px 0; max-width: var(--mr-measure-faq); margin-left: auto; margin-right: auto; }
+        .faq-item strong { color: var(--gold); display: block; margin-bottom: 10px; font-size: var(--mr-fs-h3); line-height: var(--mr-lh-h3); }
+        .faq-item p { color: #888; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
 
         /* Footer & Copyright Center */
         .master-footer { background: #050505; padding: 100px 0 40px; border-top: 1px solid var(--gold); }
@@ -237,13 +238,18 @@
             .itin-photos img:first-child { grid-column: 1 / -1; }
         }
         /* Booking assurances (shared trust pattern) */
-        p.tb-note { margin: 12px 0 0; color: #a8a8a8; font-size: 0.8rem; line-height: 1.6; }
+        p.tb-note { margin: 12px 0 0; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
         .tb-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
         .tb-split { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); text-align: left; }
-        p.tb-head { color: var(--gold); font-size: 0.8125rem; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; line-height: 1.5; margin: 0 0 8px; }
+        p.tb-head { color: var(--gold); font-size: var(--mr-fs-label); font-weight: 600; letter-spacing: var(--mr-ls-label); text-transform: uppercase; line-height: 1.5; margin: 0 0 8px; }
         .tb-terms { list-style: none; margin: 0; padding: 0; }
-        .tb-terms li { position: relative; padding-left: 16px; color: #c8c8c8; font-size: 0.84rem; line-height: 1.6; margin: 0 0 8px; }
+        .tb-terms li { position: relative; padding-left: 16px; color: #c8c8c8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin: 0 0 8px; }
         .tb-terms li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+        /* Typography Phase 3: shared tokens for elements that had no rule of their own */
+        .booking-sidebar h2 { font-size: var(--mr-fs-card); line-height: var(--mr-lh-card); }
+        .option-heading + p { font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); max-width: var(--mr-measure); }
+        .booking-sidebar > p:not([class]) { font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); }
+        .option-heading { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); }
     </style>
 </head>
 <body>
@@ -334,7 +340,7 @@
         <aside>
             <div class="booking-sidebar">
                 <h2 class="playfair gold-text">Plan Your Nile Cruise</h2>
-                <p style="color: #888; font-size: 0.9rem; margin-top: 15px;">We match your cruise embarkation day to your flights, reserve your cabin, and handle all private shore guiding from Luxor through Aswan.</p>
+                <p style="color: #888; margin-top: 15px;">We match your cruise embarkation day to your flights, reserve your cabin, and handle all private shore guiding from Luxor through Aswan.</p>
                 <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20a%20private%20Nile%20Cruise%20Package." target="_blank" rel="noopener noreferrer" class="book-btn" style="margin-top: 30px;">Request Quote</a>
                 <div class="tb-split">
                     <p class="tb-head">Nile cruise booking (supplier terms)</p>
@@ -351,7 +357,7 @@
 
     <section>
         <h2 class="option-heading">Explore More Egypt Itineraries</h2>
-        <p style="color:#ccc; line-height:1.9;">Want to combine Upper Egypt with Cairo? Compare our <a href="/itinerary-8-days/" class="internal-link">8-Day Cairo, Luxor & Aswan Route</a>, the steadier <a href="/itinerary-10-days/" class="internal-link">10-Day Egypt Itinerary</a>, or our <a href="/itinerary-12-days/" class="internal-link">12-Day Complete Egypt Route</a>.</p>
+        <p style="color:#ccc;">Want to combine Upper Egypt with Cairo? Compare our <a href="/itinerary-8-days/" class="internal-link">8-Day Cairo, Luxor & Aswan Route</a>, the steadier <a href="/itinerary-10-days/" class="internal-link">10-Day Egypt Itinerary</a>, or our <a href="/itinerary-12-days/" class="internal-link">12-Day Complete Egypt Route</a>.</p>
     </section>
 
     <section class="faq-wrap">
