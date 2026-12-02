@@ -282,12 +282,8 @@
 
   /* ---------- click-to-load TripAdvisor badge ---------- */
   // The original badge markup sits in an inert <template>; nothing is requested from
-  // TripAdvisor until the visitor presses the button. Without JS only the profile link shows.
-  function initClickLoad() {
-    [].forEach.call(d.querySelectorAll('[data-click-load] [hidden][data-click-load-ui]'), function (n) {
-      n.hidden = false;
-    });
-  }
+  // TripAdvisor until the visitor presses the button. Without JS only the profile link shows
+  // (the button and note are hidden by a <noscript> style in the page head).
   d.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('[data-click-load-btn]') : null;
     if (!btn) return;
@@ -344,7 +340,6 @@
   }, true);
 
   /* ---------- start ---------- */
-  initClickLoad();
   var saved = readChoice();
   if (saved) {
     state.decided = true;
