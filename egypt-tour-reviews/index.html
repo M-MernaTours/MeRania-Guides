@@ -240,9 +240,9 @@
 
         <section class="kpi-section">
             <div class="kpi-card text-center">
-                <div class="kpi-item"><div class="kpi-num" data-target="5" data-format="decimal">0</div><p>Average Guest Rating</p></div>
-                <div class="kpi-item"><div class="kpi-num" data-target="84" data-format="integer">0</div><p>Guest Reviews</p></div>
-                <div class="kpi-item"><div class="kpi-num" data-target="300" data-format="plus">0</div><p>Private Tours Completed</p></div>
+                <div class="kpi-item"><div class="kpi-num">5.0</div><p>Average Guest Rating</p></div>
+                <div class="kpi-item"><div class="kpi-num">84</div><p>Guest Reviews</p></div>
+                <div class="kpi-item"><div class="kpi-num">300+</div><p>Private Tours Completed</p></div>
             </div>
         </section>
 
@@ -386,44 +386,6 @@
                 document.body.style.overflow = 'auto';
             });
         });
-
-        // KPI Counter Animation
-        const counters = document.querySelectorAll('.kpi-num');
-        const options = { threshold: 1, rootMargin: "0px" };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const target = +entry.target.getAttribute('data-target');
-                    const format = entry.target.getAttribute('data-format');
-                    let count = 0;
-                    const update = () => {
-                        const speed = target / 50;
-                        if (count < target) {
-                            count += speed;
-                            if (format === 'plus') {
-                                entry.target.innerText = Math.ceil(count) + "+";
-                            } else if (format === 'decimal') {
-                                entry.target.innerText = count.toFixed(1);
-                            } else {
-                                entry.target.innerText = Math.ceil(count);
-                            }
-                            setTimeout(update, 20);
-                        } else {
-                            if (format === 'plus') {
-                                entry.target.innerText = target + "+";
-                            } else if (format === 'decimal') {
-                                entry.target.innerText = target.toFixed(1);
-                            } else {
-                                entry.target.innerText = target;
-                            }
-                        }
-                    };
-                    update();
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, options);
-        counters.forEach(c => observer.observe(c));
     </script>
     <script>
         // Mobile menu keyboard support: move focus into the menu when it opens,
