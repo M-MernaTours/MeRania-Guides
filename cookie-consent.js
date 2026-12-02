@@ -20,17 +20,13 @@
   var SCHEMA_VERSION = 1;        // bump to ask every visitor again (e.g. new categories or tools)
   var RETENTION_DAYS = 182;      // about six months
   var POLICY_HREF = '/privacy-policy/';
-  // Optional consent-gated Cloudflare Web Analytics. Leave empty while Cloudflare injects the
-  // beacon automatically at the edge (otherwise it would be counted twice). Only set a token
-  // after automatic injection has been disabled in the Cloudflare dashboard.
-  var CF_BEACON_TOKEN = '';
 
   var w = window, d = document;
   w.dataLayer = w.dataLayer || [];
   if (typeof w.gtag !== 'function') { w.gtag = function () { w.dataLayer.push(arguments); }; }
 
   var state = { analytics: false, advertising: false, decided: false };
-  var gaLoaded = false, cfLoaded = false, cssPromise = null;
+  var gaLoaded = false, cssPromise = null;
   var banner = null, dialog = null, lastFocus = null;
 
   /* ---------- storage ---------- */
@@ -95,16 +91,6 @@
     w.gtag('js', new Date());
     w.gtag('config', GA_ID);        // single config = single page_view
   }
-  function loadCloudflareBeacon() {
-    if (cfLoaded || !CF_BEACON_TOKEN) return;
-    cfLoaded = true;
-    var s = d.createElement('script');
-    s.defer = true;
-    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-    s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_BEACON_TOKEN }));
-    d.body.appendChild(s);
-  }
-
   function apply(c, isChange) {
     var prev = { analytics: state.analytics, advertising: state.advertising };
     state.analytics = !!c.analytics;
@@ -114,13 +100,12 @@
       w.gtag('consent', 'update', consentParams(state));
       w.gtag('set', 'ads_data_redaction', !state.advertising);
       loadGoogleTag();
-      loadCloudflareBeacon();
       if (!state.advertising) deleteCookies(ADS_COOKIE);
       return;
     }
     // Analytics not allowed: the Google tag stays unloaded.
     var reload = false;
-    if (gaLoaded || cfLoaded) {
+    if (gaLoaded) {
       // Withdrawal after tags ran on this page: stop them now, then reload once so that
       // no tag code remains in memory. Later pages never load the tags.
       w['ga-disable-' + GA_ID] = true;
@@ -295,6 +280,36 @@
     f.focus();
   });
 
+  /* ---------- click-to-load TripAdvisor badge ---------- */
+  // The original badge markup sits in an inert <template>; nothing is requested from
+  // TripAdvisor until the visitor presses the button. Without JS only the profile link shows.
+  function initClickLoad() {
+    [].forEach.call(d.querySelectorAll('[data-click-load] [hidden][data-click-load-ui]'), function (n) {
+      n.hidden = false;
+    });
+  }
+  d.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-click-load-btn]') : null;
+    if (!btn) return;
+    var box = btn.closest('[data-click-load]');
+    var tpl = box && box.querySelector('template');
+    if (!tpl) return;
+    var frag = d.importNode(tpl.content, true);
+    var focusTarget = frag.querySelector('a[href]');
+    box.innerHTML = '';
+    box.appendChild(frag);
+    var src = box.getAttribute('data-script-src');
+    if (src) {
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = src;
+      s.setAttribute('data-loadtrk', '');
+      s.onload = function () { this.loadtrk = true; };
+      box.appendChild(s);
+    }
+    if (focusTarget) focusTarget.focus();
+  });
+
   /* ---------- phone / email link measurement ---------- */
   // GA4 enhanced measurement only records outbound http(s) links (e.g. WhatsApp via the
   // existing "whatsapp_click" setup). tel: and mailto: links need explicit events.
@@ -329,6 +344,7 @@
   }, true);
 
   /* ---------- start ---------- */
+  initClickLoad();
   var saved = readChoice();
   if (saved) {
     state.decided = true;

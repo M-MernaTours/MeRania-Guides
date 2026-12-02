@@ -244,6 +244,14 @@
 
         /* --- TripAdvisor Strip --- */
         .tripadvisor-strip { display: flex; justify-content: center; align-items: center; width: 100%; padding: 18px 0 6px; }
+        .ta-consent { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 4px 16px; }
+        .ta-consent-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 18px; }
+        .ta-profile-link { color: #C5A059; text-decoration: underline; font-size: 0.95rem; }
+        .ta-profile-link:hover { color: #d8b874; }
+        .ta-load-btn { min-height: 44px; padding: 8px 18px; background: transparent; color: #C5A059; border: 1px solid #C5A059; border-radius: 4px; font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; }
+        .ta-load-btn:hover { background: rgba(197, 160, 89, 0.12); }
+        .ta-load-btn:focus-visible, .ta-profile-link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+        .ta-note { margin: 0; font-size: 0.8rem; color: #aaa; line-height: 1.5; }
 
         /* --- Meet Merna & Rania Intro --- */
         .intro-section { padding: 72px 0; border-bottom: 1px solid rgba(197, 160, 89, 0.1); }
@@ -449,17 +457,25 @@
         </section>
 
         <div class="tripadvisor-strip">
-            <div id="TA_rated839" class="TA_rated">
-                <ul id="L1Vt1yQnN" class="TA_links 33uJQXC0">
-                    <li id="k73nOS" class="KAiZlkEP4kq">
-                        <a target="_blank" rel="noopener noreferrer" href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html">
-                            <img src="https://www.tripadvisor.com/img/cdsi/img2/badges/ollie-11424-2.gif" alt="TripAdvisor Rating"/>
-                        </a>
-                    </li>
-                </ul>
+            <div class="ta-consent" data-click-load data-script-src="https://www.jscache.com/wejs?wtype=rated&amp;uniq=839&amp;locationId=34005106&amp;lang=en_US&amp;display_version=2">
+                <div class="ta-consent-row">
+                    <a class="ta-profile-link" target="_blank" rel="noopener noreferrer" href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html">View our TripAdvisor profile</a>
+                    <button type="button" class="ta-load-btn" data-click-load-btn data-click-load-ui hidden>Show TripAdvisor badge</button>
+                </div>
+                <p class="ta-note" data-click-load-ui hidden>The badge is provided by TripAdvisor and loads only if you choose to show it.</p>
+                <template>
+                    <div id="TA_rated839" class="TA_rated">
+                        <ul id="L1Vt1yQnN" class="TA_links 33uJQXC0">
+                            <li id="k73nOS" class="KAiZlkEP4kq">
+                                <a target="_blank" rel="noopener noreferrer" href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html">
+                                    <img src="https://www.tripadvisor.com/img/cdsi/img2/badges/ollie-11424-2.gif" alt="TripAdvisor Rating"/>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </template>
             </div>
         </div>
-        <script async src="https://www.jscache.com/wejs?wtype=rated&amp;uniq=839&amp;locationId=34005106&amp;lang=en_US&amp;display_version=2" data-loadtrk onload="this.loadtrk=true"></script>
 
         <section class="intro-section">
             <div class="container">
