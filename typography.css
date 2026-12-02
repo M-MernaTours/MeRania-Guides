@@ -7,6 +7,7 @@
  *
  * Phase 1: standard H1 and section H2 (critical corrections).
  * Phase 2: tour and activity detail pages (full scale below).
+ * Phase 3: itinerary detail pages (adds the large H1 token).
  *
  * Fonts are still loaded by each page's existing Google Fonts link.
  * Sizes are in rem, so they follow the visitor's browser font-size setting.
@@ -15,6 +16,10 @@
   /* Standard page H1 (Playfair Display): 32px on small screens -> 50px maximum */
   --mr-fs-h1: clamp(2rem, 1.5rem + 1.9vw, 3.125rem);
   --mr-lh-h1: 1.18;
+
+  /* Large H1 for longer image-led programs (Playfair Display): 36px -> 60px maximum */
+  --mr-fs-h1-large: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  --mr-lh-h1-large: 1.15;
 
   /* Section H2 (Playfair Display, also large card titles): 24px -> 34px */
   --mr-fs-h2: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
