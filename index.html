@@ -185,12 +185,13 @@
 
         .hero-overlay {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            /* Top band 0.77: minimum that keeps the gold eyebrow at 4.5:1 or more on every slide (was 0.45) */
-            background: linear-gradient(180deg, rgba(0,0,0,0.77) 0%, rgba(0,0,0,0.77) 30%, rgba(0,0,0,0.58) 55%, rgba(0,0,0,0.72) 100%);
+            background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.58) 55%, rgba(0,0,0,0.72) 100%);
             display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
             padding: 0 24px; z-index: 2;
         }
-        .hero-eyebrow { color: var(--gold); letter-spacing: var(--mr-ls-kicker); text-transform: uppercase; font-weight: 600; font-size: var(--mr-fs-label); margin-bottom: 12px; }
+        .hero-eyebrow { color: var(--gold); letter-spacing: var(--mr-ls-kicker); text-transform: uppercase; font-weight: 600; font-size: var(--mr-fs-label); margin-bottom: 12px; position: relative; isolation: isolate; }
+        /* Soft dark halo behind the eyebrow text only: keeps the gold at 4.5:1 or more on every slide without darkening the photo */
+        .hero-eyebrow::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 6px; background: rgba(0,0,0,0.6); box-shadow: 0 0 14px 10px rgba(0,0,0,0.6); pointer-events: none; }
         .hero-overlay h1 { font-size: var(--mr-fs-h1-large); color: var(--white); margin: 0 0 16px; max-width: 920px; line-height: var(--mr-lh-h1-large); text-shadow: 2px 2px 12px rgba(0,0,0,0.65); text-wrap: balance; }
         .hero-subtitle { color: #F0F0F0; max-width: 680px; font-size: var(--mr-fs-lead-hero); line-height: var(--mr-lh-lead); margin-bottom: 28px; text-shadow: 1px 1px 8px rgba(0,0,0,0.65); }
         /* Booking assurances (shared trust pattern) */
