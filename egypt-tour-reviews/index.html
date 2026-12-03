@@ -80,7 +80,8 @@
 
     <link rel="preload" href="/fonts/poppins-400-latin-v24.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/typography.css?v=5">
-    <link rel="preload" as="image" href="/slide1-1200w.webp">
+    <link rel="preload" as="image" href="/slide1-600w.webp" media="(max-width: 600px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/slide1-1200w.webp" media="not all and (max-width: 600px)" fetchpriority="high">
 
     <!-- Google Consent Mode v2: everything denied by default. The Google tag (G-JPLZ6FQMWQ) is loaded by /cookie-consent.js only after Analytics consent. -->
     <script>
@@ -94,7 +95,7 @@
         });
         gtag('set', 'ads_data_redaction', true);
     </script>
-    <script src="/cookie-consent.js?v=1" defer></script>
+    <script src="/cookie-consent.js?v=2" defer></script>
 
     <style>
         /* Metric-matched fallback fonts: reduce layout shift while Poppins / Playfair Display load */
@@ -154,6 +155,8 @@
 
         /* --- Hero & KPI Section --- */
         .rv-hero { padding: 100px 0 60px; text-align: center; background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('/slide1-1200w.webp') center/cover no-repeat; border-bottom: 2px solid var(--gold); }
+        /* Phones: a 600px-wide copy of the same background (identical image, smaller file) */
+        @media (max-width: 600px) { .rv-hero { background-image: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('/slide1-600w.webp'); } }
         .rv-hero h1 { font-size: var(--mr-fs-h1); margin-bottom: 20px; line-height: var(--mr-lh-h1); text-wrap: balance; max-width: 18em; margin-left: auto; margin-right: auto; }
 
         .kpi-section { margin-top: -60px; margin-bottom: 80px; position: relative; z-index: 10; }
