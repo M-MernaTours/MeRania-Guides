@@ -13,7 +13,7 @@
         });
         gtag('set', 'ads_data_redaction', true);
     </script>
-    <script src="/cookie-consent.js?v=2" defer></script>
+    <script src="/cookie-consent.js?v=3" defer></script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -100,6 +100,10 @@
     <link rel="stylesheet" href="/typography.css?v=5">
 
     <style>
+        /* Accessibility: skip link (visible only when focused) and text for screen readers only */
+        .skip-link { position: fixed; left: 12px; top: -100px; z-index: 10000; padding: 10px 16px; background: #C5A059; color: #0F0F0F; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.95rem; text-decoration: none; border-radius: 4px; transition: none; }
+        .skip-link:focus { top: 12px; outline: 3px solid #fff; outline-offset: 2px; }
+        .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; text-transform: none; letter-spacing: normal; }
         /* Metric-matched fallback fonts: reduce layout shift while Poppins / Playfair Display load */
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'); font-weight: 100 500; size-adjust: 111.04%; ascent-override: 94.56%; descent-override: 31.52%; line-gap-override: 9.01%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 600 900; size-adjust: 100.50%; ascent-override: 104.48%; descent-override: 34.83%; line-gap-override: 9.95%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -342,9 +346,10 @@
 <body>
 
 <header class="main-header">
+        <a class="skip-link" href="#top">Skip to main content</a>
     <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Merna &amp; Rania Egypt Tour Guides" width="75" height="50" decoding="async"></a>
-        <nav class="nav-container" id="nav-container">
+        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="nav-container" id="nav-container" aria-label="Main">
             <ul class="nav-menu">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
@@ -577,7 +582,7 @@
                     </ul>
                 <p>Google Analytics is loaded only if you allow the Analytics category in our cookie preferences (see Section 14). When it is allowed, Google may set cookies such as <code>_ga</code>.</p>
                 <p>A recorded WhatsApp click indicates an interaction with a contact link. It does not necessarily mean that a message was sent or a booking was completed.</p>
-                <p>Google Privacy Policy:<br><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></p>
+                <p>Google Privacy Policy:<br><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy<span class="visually-hidden"> (opens in a new tab)</span></a></p>
                 <h3>Google Ads</h3>
                 <p>Our Google Analytics property is connected to Google Ads for advertising measurement and conversion reporting.</p>
                 <p>This integration may help us understand whether an advertising interaction results in a visit to our website or a click on a contact link.</p>
@@ -588,7 +593,7 @@
                 <p>Our website uses Cloudflare for website delivery, security, and performance.</p>
                 <p>As part of these hosting, security, and network services, Cloudflare processes technical information associated with website requests, for example to deliver pages, protect the website against abuse, and provide us with aggregated traffic statistics.</p>
                 <p>We do not use Cloudflare Web Analytics browser measurement on our website, so no Cloudflare analytics script runs in your browser.</p>
-                <p>Cloudflare Privacy Policy:<br><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">https://www.cloudflare.com/privacypolicy/</a></p>
+                <p>Cloudflare Privacy Policy:<br><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">https://www.cloudflare.com/privacypolicy/<span class="visually-hidden"> (opens in a new tab)</span></a></p>
                 <h3>Google Maps and External Services</h3>
                 <p>The map on our homepage is provided by Google Maps and loads only if you choose to show it.</p>
                 <p>Our homepage and contact page offer a TripAdvisor rating badge. The badge is loaded from TripAdvisor only if you choose to show it; until then, no content is requested from TripAdvisor. A direct link to our TripAdvisor profile is always available.</p>
@@ -616,7 +621,7 @@
                 <h2 id="section-15-heading">15. WhatsApp and Third-Party Communication Services</h2>
                 <p>WhatsApp is one of our primary communication channels for customer enquiries, booking arrangements, and customer assistance.</p>
                 <p>Communications through WhatsApp and other third-party platforms are also subject to the privacy policies and terms of those services.</p>
-                <p>WhatsApp Privacy Policy:<br><a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">https://www.whatsapp.com/legal/privacy-policy</a></p>
+                <p>WhatsApp Privacy Policy:<br><a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">https://www.whatsapp.com/legal/privacy-policy<span class="visually-hidden"> (opens in a new tab)</span></a></p>
                 <p>We do not control the independent data-processing practices of third-party platforms.</p>
             </section>
 
@@ -684,7 +689,7 @@
             <section class="pp-section" id="section-22" aria-labelledby="section-22-heading">
                 <h2 id="section-22-heading">22. Contact Us</h2>
                 <p>If you have questions about this Privacy Policy or wish to exercise your privacy rights, please contact us through our official channels.</p>
-                <address class="pp-contact">TourMera for Tourism services<br>Operating as Egyptian Tour Guide – Merna &amp; Rania<br>Email: <a href="mailto:mmernaguide@mmernaguide.info">mmernaguide@mmernaguide.info</a><br>WhatsApp: <a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">+20 102 954 5765</a><br>Website: <a href="https://mmernaguide.info/">https://mmernaguide.info/</a><br>Egypt.</address>
+                <address class="pp-contact">TourMera for Tourism services<br>Operating as Egyptian Tour Guide – Merna &amp; Rania<br>Email: <a href="mailto:mmernaguide@mmernaguide.info">mmernaguide@mmernaguide.info</a><br>WhatsApp: <a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">+20 102 954 5765<span class="visually-hidden"> (opens in a new tab)</span></a><br>Website: <a href="https://mmernaguide.info/">https://mmernaguide.info/</a><br>Egypt.</address>
             </section>
 
         <a href="#top" class="pp-top">Back to top</a>
@@ -695,7 +700,7 @@
     <div class="container">
         <div class="footer-grid">
             <div class="footer-brand">
-                <img src="/logo-header.webp" alt="Merna &amp; Rania" width="83" height="55" decoding="async">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" decoding="async">
                 <p>Official Licensed Private Tour Guides providing authentic archaeological and cultural experiences across Egypt.</p>
             </div>
             <div>
@@ -721,9 +726,9 @@
             <div>
                 <h2 class="footer-head">Social</h2>
                 <ul class="footer-links">
-                    <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-                    <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-                    <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+                    <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 </ul>
             </div>
         </div>
@@ -733,9 +738,9 @@
     </div>
 </footer>
 
-<a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
     <img src="/whatsapp-icon.svg" alt="" width="35" height="35" aria-hidden="true">
-</a>
+</a></aside>
 
 <script>
     const hb = document.getElementById('hamburger');

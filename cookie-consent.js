@@ -315,6 +315,23 @@
     }
     box.appendChild(p);
   }
+  // After the official badge renders: name any link TripAdvisor leaves without text, and put
+  // focus back on the badge only if it was inside the box and has since dropped to the page
+  // (the badge replaces the placeholder that had focus). Focus the visitor moved elsewhere is left alone.
+  var TA_LINK_NAME = 'Egyptian Tour Guide – Merna & Rania on Tripadvisor (opens in a new tab)';
+  function linkName(a) {
+    if ((a.getAttribute('aria-label') || '').trim() || a.textContent.trim()) return true;
+    return [].some.call(a.querySelectorAll('img'), function (i) { return (i.getAttribute('alt') || '').trim(); });
+  }
+  function enhanceBadge(box, profileHref, focusWasInBox) {
+    var links = box.querySelectorAll('a[href]');
+    [].forEach.call(links, function (a) { if (!linkName(a)) a.setAttribute('aria-label', TA_LINK_NAME); });
+    var active = d.activeElement;
+    if (focusWasInBox && (!active || active === d.body || !d.documentElement.contains(active))) {
+      var main = [].filter.call(links, function (a) { return a.href === profileHref; })[0] || links[0];
+      if (main) main.focus({ preventScroll: true });
+    }
+  }
   function loadBadge(box, src, profileHref) {
     var desc = Object.getOwnPropertyDescriptor(w, 'onload');
     var hook = !!(desc && desc.configurable && desc.get && desc.set) && pageLoaded();
@@ -335,7 +352,9 @@
       if (done || !handler || (pending > 0 && !force)) return;
       var fn = handler;
       finish();
-      try { fn.call(w); box.setAttribute('data-click-load-state', 'loaded'); } catch (err) { showBadgeFallback(box, profileHref); }
+      var focusWasInBox = box.contains(d.activeElement);
+      try { fn.call(w); box.setAttribute('data-click-load-state', 'loaded'); } catch (err) { showBadgeFallback(box, profileHref); return; }
+      enhanceBadge(box, profileHref, focusWasInBox);
     }
     function fail() { finish(); showBadgeFallback(box, profileHref); }
     function track(el) {
@@ -387,6 +406,17 @@
     } else {
       // Clicked before the page finished loading: the browser's own load event runs the badge.
       s.addEventListener('error', function () { showBadgeFallback(box, profileHref); });
+      var lastFocusInBox = false;
+      var track = function (e) { lastFocusInBox = box.contains(e.target); };
+      d.addEventListener('focusin', track);
+      w.addEventListener('load', function () {
+        // Runs after the load handlers, including TripAdvisor's.
+        setTimeout(function () {
+          d.removeEventListener('focusin', track);
+          if (box.querySelector('[data-click-load-fallback]')) return;
+          enhanceBadge(box, profileHref, lastFocusInBox || box.contains(d.activeElement));
+        }, 0);
+      });
     }
     box.appendChild(s);   // tracked by the observer when hooked
     } catch (err) {
