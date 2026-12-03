@@ -1,15 +1,17 @@
 # Builds a clean GitHub Pages artifact containing only approved public website files
 # (internal documents such as CLAUDE.md and AI_HANDOFF.md stay in the repository but are
-# not published) and verifies it.
+# not published), verifies it, and deploys it only when explicitly activated.
 #
-# SAFETY: this workflow does NOT change how the site is published today.
-# - Pull requests and pushes only build and verify the artifact.
-# - The deploy job runs only when ALL of these are true:
-#     * it was started manually (workflow_dispatch),
-#     * from the main branch,
-#     * the repository variable PAGES_DEPLOY_VIA_ACTIONS is set to "true", and
-#     * Settings > Pages > Source is "GitHub Actions" (otherwise deploy-pages fails safely).
-#   None of these is in place yet; activation is a separate, owner-approved step.
+# Activation is controlled by ONE repository variable, PAGES_DEPLOY_MODE
+# (Settings > Secrets and variables > Actions > Variables):
+#   unset / "off"  validation only: build + verify on pull requests and pushes; never deploys.
+#   "manual"       controlled deployment: deploys only when the workflow is run manually
+#                  (Actions > this workflow > Run workflow) on the main branch.
+#   "auto"         after a successful migration: also deploys every push to main whose
+#                  artifact passes verification. Manual runs on main keep working.
+# Pull requests and branches other than main never deploy, whatever the variable says.
+# Deployment also requires Settings > Pages > Source = "GitHub Actions"; while the source is
+# "Deploy from a branch", the existing publishing method stays in charge.
 name: Pages artifact (build, verify, gated deploy)
 
 on:
@@ -21,16 +23,15 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: pages-artifact-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   build:
     name: Build and verify artifact
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    concurrency:
+      group: pages-artifact-build-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -47,6 +48,12 @@ jobs:
         run: |
           comm -23 <(git ls-files | sort) <(cd _site && find . -type f | sed 's#^\./##' | sort)
 
+      - name: Report deployment decision
+        env:
+          MODE: ${{ vars.PAGES_DEPLOY_MODE }}
+        run: |
+          echo "event=${{ github.event_name }} ref=${{ github.ref }} PAGES_DEPLOY_MODE=${MODE:-unset}"
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -56,9 +63,13 @@ jobs:
     name: Deploy to GitHub Pages (gated)
     needs: build
     if: >-
-      github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/main' &&
-      vars.PAGES_DEPLOY_VIA_ACTIONS == 'true'
+      github.event_name != 'pull_request' &&
+      (
+        (github.event_name == 'workflow_dispatch' &&
+          (vars.PAGES_DEPLOY_MODE == 'manual' || vars.PAGES_DEPLOY_MODE == 'auto')) ||
+        (github.event_name == 'push' && vars.PAGES_DEPLOY_MODE == 'auto')
+      )
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -66,6 +77,10 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    # One production deployment at a time; a running deployment is never cancelled.
+    concurrency:
+      group: pages-production
+      cancel-in-progress: false
     steps:
       - name: Deploy
         id: deployment
