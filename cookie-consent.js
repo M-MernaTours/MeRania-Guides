@@ -318,14 +318,18 @@
   function loadBadge(box, src, profileHref) {
     var desc = Object.getOwnPropertyDescriptor(w, 'onload');
     var hook = !!(desc && desc.configurable && desc.get && desc.set) && pageLoaded();
-    var handler = null, pending = 0, done = false, timer = null, observer = null;
+    var original = hook ? desc.get.call(w) : null;   // any existing onload value, kept as it is
+    var handler = null, pending = 0, done = false, timer = null, observer = null, hooked = false;
 
     function finish() {
       if (done) return;
       done = true;
       clearTimeout(timer);
       if (observer) observer.disconnect();
-      if (hook) Object.defineProperty(w, 'onload', desc);   // restore the native property
+      if (hooked) {
+        // Put back the native property and the original value; assigning does not call it.
+        try { Object.defineProperty(w, 'onload', desc); desc.set.call(w, original); } catch (err) { /* keep going */ }
+      }
     }
     function render(force) {
       if (done || !handler || (pending > 0 && !force)) return;
@@ -348,16 +352,17 @@
       el.addEventListener('error', function () { settle(false); });
     }
 
+    try {
     if (hook) {
       // Page load is long over, so a handler assigned now would never run on its own.
-      // Any earlier onload value is set aside so TripAdvisor does not call it again.
-      desc.set.call(w, null);
+      // TripAdvisor only sees this temporary accessor, so it never calls the original value.
       Object.defineProperty(w, 'onload', {
         configurable: true,
         enumerable: desc.enumerable,
         get: function () { return handler; },
         set: function (v) { handler = typeof v === 'function' ? v : null; setTimeout(render, 0); }
       });
+      hooked = true;
       if (w.MutationObserver) {
         observer = new MutationObserver(function (list) {
           list.forEach(function (m) {
@@ -384,6 +389,9 @@
       s.addEventListener('error', function () { showBadgeFallback(box, profileHref); });
     }
     box.appendChild(s);   // tracked by the observer when hooked
+    } catch (err) {
+      fail();   // restores window.onload and shows the fallback
+    }
   }
   d.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('[data-click-load-btn]') : null;
