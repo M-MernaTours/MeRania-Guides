@@ -9,11 +9,12 @@
  *      - A stored choice is always respected, wherever the visitor is.
  *      - Without a stored choice, the visitor's country is read from Cloudflare's own
  *        /cdn-cgi/trace response for this site (same origin, nothing stored). In a country
- *        listed in AUTO_ANALYTICS_REGIONS (an allowlist), Analytics runs by default with no
- *        banner and the footer "Cookie Settings" link lets the visitor switch it off.
- *        Everywhere else, when the country cannot be determined, or when the browser sends
- *        a Global Privacy Control signal, the banner is shown and the Google tag is NOT
- *        loaded until the visitor allows Analytics (no cookieless pings).
+ *        listed in AUTO_ANALYTICS_REGIONS (an allowlist), Analytics runs by default and the
+ *        footer "Cookie Settings" link lets the visitor switch it off. Everywhere else, when
+ *        the country cannot be determined, or when the browser sends a Global Privacy
+ *        Control signal, the Google tag is NOT loaded (no cookieless pings) unless the
+ *        visitor allows Analytics via "Cookie Settings".
+ *      - No cookie banner is shown automatically anywhere.
  *      - Automatic activation is never stored: only an action by the visitor writes a choice.
  *   Advertising storage, ad user data and ad personalization are always denied, and Google
  *   signals are off: advertising and remarketing measurement are disabled for everyone.
@@ -32,7 +33,7 @@
   var POLICY_HREF = '/privacy-policy/';
   // ALLOWLIST of countries where Analytics may run without prior consent (notice + opt-out):
   // United States and its territories, Australia, New Zealand. Every other country, and
-  // any unknown country, gets the consent banner. Add a country (ISO 3166-1 alpha-2) only
+  // any unknown country, keeps Analytics off until the visitor opts in. Add a country (ISO 3166-1 alpha-2) only
   // after confirming that prior consent is not required there.
   var AUTO_ANALYTICS_REGIONS = 'US PR GU VI AS MP UM AU NZ'.split(' ');
   var TRACE_URL = '/cdn-cgi/trace';   // Cloudflare edge endpoint on this proxied site
@@ -43,10 +44,9 @@
   if (typeof w.gtag !== 'function') { w.gtag = function () { w.dataLayer.push(arguments); }; }
 
   var state = { analytics: false, advertising: false, decided: false };
-  var bannerNeeded = false;   // true only where consent is required or the country is unknown
   var autoActive = false;     // Analytics running by regional default (never stored as consent)
   var gaLoaded = false, cssPromise = null;
-  var banner = null, dialog = null, lastFocus = null;
+  var dialog = null, lastFocus = null;
 
   /* ---------- storage ---------- */
   function readChoice() {
@@ -143,11 +143,10 @@
     state.decided = true;
     writeChoice(c);
     apply(c, true);
-    hideBanner();
   }
 
   /* ---------- UI ---------- */
-  // Styles are injected only when the banner or dialog is needed (no extra request).
+  // Styles are injected only when the dialog is needed (no extra request).
   var CSS = ".mrcc-banner,.mrcc-dialog{--mrcc-gold:#C5A059;--mrcc-bg:#0b0b0b;--mrcc-text:#e8e8e8;font-family:'Poppins',Arial,sans-serif;color:var(--mrcc-text);box-sizing:border-box}.mrcc-banner *,.mrcc-dialog *{box-sizing:border-box}.mrcc-banner[hidden]{display:none !important}.mrcc-banner{position:fixed;right:24px;bottom:24px;z-index:4000;width:420px;max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);overflow-y:auto;background:var(--mrcc-bg);border:1px solid var(--mrcc-gold);border-radius:8px;padding:22px 22px 20px;box-shadow:0 10px 30px rgba(0,0,0,0.55)}.mrcc-title{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--mrcc-gold);font-size:1.3rem;line-height:1.3;margin:0 0 10px;letter-spacing:0;text-transform:none;text-align:left}.mrcc-text{margin:0 0 12px;font-size:0.92rem;line-height:1.6;color:var(--mrcc-text);text-align:left}.mrcc-small{font-size:0.85rem}.mrcc-banner a,.mrcc-dialog a{color:var(--mrcc-gold);text-decoration:underline}.mrcc-banner a:hover,.mrcc-dialog a:hover{color:#e3c47e}.mrcc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.mrcc-btn{flex:1 1 140px;min-height:44px;padding:10px 14px;border-radius:4px;border:2px solid var(--mrcc-gold);font-family:'Poppins',Arial,sans-serif;font-size:0.92rem;font-weight:600;line-height:1.2;cursor:pointer;text-transform:none;letter-spacing:0}.mrcc-btn-main{background:var(--mrcc-gold);color:#000}.mrcc-btn-main:hover{background:#d8b874;border-color:#d8b874}.mrcc-btn-alt{background:transparent;color:var(--mrcc-gold);flex-basis:100%}.mrcc-btn-alt:hover{background:rgba(197,160,89,0.12)}.mrcc-btn:focus-visible,.mrcc-close:focus-visible,.mrcc-switch:focus-visible,.mrcc-banner a:focus-visible,.mrcc-dialog a:focus-visible{outline:3px solid #fff;outline-offset:2px}.mrcc-dialog{position:fixed;inset:0;margin:auto;height:fit-content;width:560px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);padding:0;background:var(--mrcc-bg);border:1px solid var(--mrcc-gold);border-radius:8px;overflow-y:auto}.mrcc-dialog::backdrop{background:rgba(0,0,0,0.7)}.mrcc-dialog-inner{position:relative;padding:26px 24px 20px}.mrcc-dialog .mrcc-title{padding-right:44px}.mrcc-close{position:absolute;top:12px;right:12px;width:44px;height:44px;background:transparent;border:1px solid #555;border-radius:50%;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}.mrcc-close:hover{border-color:var(--mrcc-gold);color:var(--mrcc-gold)}.mrcc-cat{border-top:1px solid #2a2a2a;padding:14px 0 4px}.mrcc-cat-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}.mrcc-cat-title{font-weight:600;color:#fff;font-size:1rem;cursor:pointer}.mrcc-always{color:var(--mrcc-gold);font-size:0.85rem;font-weight:600;white-space:nowrap}.mrcc-cat-desc{margin:0 0 8px;font-size:0.86rem;line-height:1.6;color:#cfcfcf}.mrcc-note{min-height:0;margin:6px 0 10px;font-size:0.86rem;color:#f0d48a}.mrcc-note:empty{margin:0}.mrcc-switch{-webkit-appearance:none;appearance:none;flex:0 0 auto;position:relative;width:52px;height:28px;margin:0;border-radius:28px;background:#444;border:2px solid #8a8a8a;cursor:pointer;transition:background 0.2s}.mrcc-switch::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform 0.2s}.mrcc-switch:checked{background:var(--mrcc-gold);border-color:var(--mrcc-gold)}.mrcc-switch:checked::after{transform:translateX(24px);background:#000}@media (max-width:767px){.mrcc-banner{left:10px;right:10px;width:auto;max-width:none;bottom:calc(112px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 132px);padding:16px 16px 14px}.mrcc-title{font-size:1.15rem;margin-bottom:6px}.mrcc-text{font-size:0.86rem;line-height:1.5;margin-bottom:8px}.mrcc-actions{gap:8px}.mrcc-btn{flex-basis:120px;min-height:44px;padding:8px 10px;font-size:0.88rem}.mrcc-dialog-inner{padding:20px 16px 16px}}@media (max-height:500px) and (min-width:600px){.mrcc-banner{left:auto;right:12px;bottom:12px;width:min(460px,calc(100vw - 130px));max-height:calc(100vh - 24px)}}@media (prefers-reduced-motion:reduce){.mrcc-switch,.mrcc-switch::after{transition:none}}";
   function loadCss() {
     if (!cssPromise) {
@@ -164,20 +163,6 @@
     for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]); }
     if (html != null) e.innerHTML = html;
     return e;
-  }
-
-  function buildBanner() {
-    banner = el('section', { 'class': 'mrcc-banner', 'aria-labelledby': 'mrcc-banner-title', hidden: '' },
-      '<h2 id="mrcc-banner-title" class="mrcc-title">Your privacy matters</h2>' +
-      '<p class="mrcc-text">We would like to use Google Analytics cookies to understand how visitors use our website. Advertising and remarketing cookies are not used. You can accept, reject or manage your preferences.</p>' +
-      '<p class="mrcc-text mrcc-small"><a href="' + POLICY_HREF + '">Read our Privacy Policy</a></p>' +
-      '<div class="mrcc-actions">' +
-        '<button type="button" class="mrcc-btn mrcc-btn-main" data-mrcc="accept">Accept all</button>' +
-        '<button type="button" class="mrcc-btn mrcc-btn-main" data-mrcc="reject">Reject all</button>' +
-        '<button type="button" class="mrcc-btn mrcc-btn-alt" data-mrcc="manage">Manage preferences</button>' +
-      '</div>');
-    banner.addEventListener('click', onAction);
-    d.body.insertBefore(banner, d.body.firstChild);
   }
 
   function category(id, title, desc) {
@@ -216,21 +201,11 @@
     d.body.appendChild(dialog);
   }
 
-  function showBanner() {
-    loadCss().then(function () {
-      if (state.decided) return;
-      if (!banner) buildBanner();
-      banner.hidden = false;
-    });
-  }
-  function hideBanner() { if (banner) banner.hidden = true; }
-
   function openDialog() {
     lastFocus = d.activeElement;
     loadCss().then(function () {
       if (!dialog) buildDialog();
       d.getElementById('mrcc-analytics').checked = state.analytics;   // shows the setting in effect
-      if (banner) banner.hidden = true;
       if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); }
       else { dialog.setAttribute('open', ''); }
       d.getElementById('mrcc-analytics').focus();
@@ -239,9 +214,7 @@
   function closeDialog() {
     if (!dialog) return;
     if (typeof dialog.close === 'function' && dialog.open) dialog.close(); else dialog.removeAttribute('open');
-    if (!state.decided && bannerNeeded) { if (banner) banner.hidden = false; else showBanner(); }
     var target = lastFocus && d.contains(lastFocus) && lastFocus !== d.body ? lastFocus : null;
-    if (!target && banner && !banner.hidden) target = banner.querySelector('[data-mrcc="manage"]');
     if (target) target.focus();
   }
 
@@ -249,7 +222,6 @@
     var b = e.target.closest ? e.target.closest('[data-mrcc]') : null;
     if (!b) return;
     var act = b.getAttribute('data-mrcc');
-    if (act === 'manage') { openDialog(); return; }
     if (act === 'close') { closeDialog(); return; }
     var c = act === 'accept' ? { analytics: true, advertising: false }
           : act === 'reject' ? { analytics: false, advertising: false }
@@ -517,10 +489,9 @@
       if (cc && !gpc && AUTO_ANALYTICS_REGIONS.indexOf(cc) !== -1) {
         autoActive = true;         // consent not required here; nothing is written to storage
         apply({ analytics: true, advertising: false }, false);
-      } else {
-        bannerNeeded = true;       // consent required or uncertain, country unknown, or GPC
-        showBanner();
       }
+      // Otherwise: consent required or uncertain, country unknown, or GPC. Analytics stays
+      // off and no banner is shown; the visitor can opt in via "Cookie Settings".
     });
   }
   if (location.hash === '#cookie-settings') openDialog();
