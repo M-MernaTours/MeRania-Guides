@@ -1,5 +1,27 @@
+# robots.txt is a voluntary standard: crawlers that honour it follow these rules.
+# It is not access control and does not affect content collected earlier.
+
+# Search engines, AI search crawlers and user-requested AI assistants (for example
+# Googlebot, Bingbot, Applebot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot,
+# Claude-User, PerplexityBot and Perplexity-User), and every crawler not named
+# below, may crawl the whole site.
 User-agent: *
 Allow: /
 
-Sitemap: https://mmernaguide.info/sitemap_index.xml
+# Crawlers or control tokens that their operators document as used for AI model
+# training. These rules are not intended to restrict search crawling.
+User-agent: GPTBot
+Disallow: /
 
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+# Common Crawl's crawler. Its open web archive is widely used for AI training
+# datasets; it is not a search engine or an assistant.
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://mmernaguide.info/sitemap_index.xml
