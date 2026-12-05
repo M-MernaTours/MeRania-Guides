@@ -308,6 +308,31 @@
         p.tb-scope { margin: 12px auto 0; max-width: 760px; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); text-align: center; }
         .tb-scope a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
         p.tb-scope.tb-quote { margin-bottom: 30px; }
+        /* Batch 4: tour-choice guide, standard inclusions and FAQ (scoped) */
+        .tours-guide { max-width: 1000px; margin: -40px auto 120px; }
+        .tours-guide > h2 { text-align: center; font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); margin-bottom: 30px; }
+        .tours-guide > p { color: var(--text-gray); font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin: 0 auto 20px; max-width: 850px; }
+        .tours-guide a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+        .tg-table { width: 100%; border-collapse: collapse; }
+        .tg-table th, .tg-table td { text-align: left; vertical-align: top; padding: 18px 16px; border-bottom: 1px solid #222; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
+        .tg-table thead th { color: var(--gold); font-size: var(--mr-fs-small); text-transform: uppercase; letter-spacing: 2px; }
+        .tg-table tbody th { color: #fff; font-weight: 600; width: 30%; }
+        .tg-table td { color: var(--text-gray); }
+        .tg-table ul { list-style: none; margin: 0; padding: 0; }
+        .tg-table li { margin: 0 0 8px; }
+        .tg-list { list-style: none; margin: 0 auto; padding: 0; max-width: 850px; }
+        .tg-list li { color: var(--text-gray); font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin: 0 0 14px; }
+        .tg-list strong, .tg-faq h3 { color: #fff; }
+        .tg-faq { max-width: 850px; margin: 0 auto; }
+        .tg-faq h3 { font-size: var(--mr-fs-h3); line-height: var(--mr-lh-h3); color: var(--gold); margin: 0 0 10px; }
+        .tg-faq div { border-bottom: 1px solid #222; padding: 22px 0; }
+        .tg-faq p { color: var(--text-gray); font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
+        @media (max-width: 600px) {
+            .tg-table thead { display: none; }
+            .tg-table, .tg-table tbody, .tg-table tr, .tg-table th, .tg-table td { display: block; width: 100%; }
+            .tg-table tbody th { width: 100%; padding-bottom: 6px; border-bottom: 0; }
+            .tg-table td { padding-top: 0; }
+        }
     </style>
 </head>
 <body>
@@ -411,6 +436,70 @@
                     <span class="card-btn">Plan a Family Tour</span>
                 </div>
             </a>
+        </div>
+    </section>
+
+    <section class="tours-guide" aria-labelledby="time-heading">
+        <h2 id="time-heading" class="playfair gold-text">Choose by the Time You Have</h2>
+        <p>Typical lengths as shown on each tour page. Actual timing depends on traffic, your pickup point and your pace.</p>
+        <table class="tg-table">
+            <thead><tr><th scope="col">Time available</th><th scope="col">Private options</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Half a day</th><td><ul><li><a href="/giza-pyramids-sphinx-private-tour/">Giza Pyramids &amp; Sphinx</a>: about 4–5 hours</li><li><a href="/grand-egyptian-museum-private-tour/">Grand Egyptian Museum</a>: about 4–6 hours</li><li><a href="/garbage-city-cave-church-tour/">Garbage City &amp; Cave Church</a>: about 4–5 hours</li></ul></td></tr>
+                <tr><th scope="row">A full day in Cairo</th><td><ul><li><a href="/giza-gem/">Giza Pyramids &amp; GEM</a>: about 8 hours</li><li><a href="/memphis-saqqara-dahshur/">Memphis, Saqqara &amp; Dahshur</a>: about 7–9 hours</li><li><a href="/islamic-coptic-cairo/">Islamic &amp; Coptic Cairo</a>: about 8 hours</li><li><a href="/egyptian-museum-nmec-tour/">Egyptian Museum &amp; NMEC</a>: about 6–8 hours</li></ul></td></tr>
+                <tr><th scope="row">A long day from Cairo</th><td><ul><li><a href="/alexandria-day-tour/">Alexandria</a>: about 10–12 hours</li><li><a href="/fayoum-day-tour/">Fayoum</a>: about 10 hours</li></ul></td></tr>
+                <tr><th scope="row">Between flights</th><td><ul><li><a href="/cairo-layover-tour/">Cairo layover tour</a>: for layovers of at least 10 hours, with the return to the airport at least 3 hours before your onward flight</li></ul></td></tr>
+                <tr><th scope="row">Staying on the Red Sea</th><td><ul><li><a href="/day-trips-from-hurghada/">Day trips from Hurghada</a>: a long day with about 4–6 hours of road travel each way depending on the destination, or an overnight trip</li></ul></td></tr>
+                <tr><th scope="row">Several days</th><td><ul><li>Tour-count packages: <a href="/itinerary-2-tours/">2-Tour</a> and <a href="/itinerary-4-tours/">4-Tour</a></li><li>Fixed-length itineraries: <a href="/itinerary-3-days/">3 days</a>, <a href="/itinerary-5-days-cairo-luxor/">5 days</a>, <a href="/itinerary-8-days/">8 days</a>, <a href="/itinerary-10-days/">10 days</a>, <a href="/itinerary-12-days/">12 days</a> and the <a href="/itinerary-nile-cruise/">4-day / 3-night Nile cruise</a></li></ul></td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="tours-guide" aria-labelledby="giza-choice-heading">
+        <h2 id="giza-choice-heading" class="playfair gold-text">Pyramids, the GEM, or Both?</h2>
+        <ul class="tg-list">
+            <li><strong>Both in one day:</strong> the <a href="/giza-gem/">Giza Pyramids &amp; Grand Egyptian Museum tour</a>, a classic first day in Cairo.</li>
+            <li><strong>The pyramids at an unhurried pace:</strong> the <a href="/giza-pyramids-sphinx-private-tour/">Giza Pyramids &amp; Sphinx tour</a>, dedicated to the plateau, the Sphinx and the Valley Temple.</li>
+            <li><strong>The museum in depth:</strong> the <a href="/grand-egyptian-museum-private-tour/">Grand Egyptian Museum tour</a>, with more time for the galleries, including the Tutankhamun Galleries and the Khufu Boats Museum.</li>
+        </ul>
+    </section>
+
+    <section class="tours-guide" aria-labelledby="standard-heading">
+        <h2 id="standard-heading" class="playfair gold-text">What Our Standard Guided Tours Include</h2>
+        <p>What is included depends on the service you choose and your quotation. Our standard private guided day tours usually include:</p>
+        <ul class="tg-list">
+            <li><strong>A licensed guide</strong> from our team of 32 licensed guides, in your preferred language where available.</li>
+            <li><strong>A private air-conditioned vehicle</strong> chosen for your group size. Child seats only by prior arrangement and subject to availability.</li>
+            <li><strong>Hotel pickup and drop-off</strong> in standard Cairo and Giza locations. Other areas may carry an extra charge.</li>
+            <li><strong>Guidance on entrance tickets.</strong> Tickets follow official requirements and availability: buy them yourself, or ask us to include them in your quotation.</li>
+            <li><strong>Shopping only if you ask.</strong> No shopping stops are added without your consent.</li>
+        </ul>
+        <p>Private transportation services and some activities do not automatically include a guide. Each service page and your quotation show exactly what is included.</p>
+    </section>
+
+    <section class="tours-guide" aria-labelledby="tours-faq-heading">
+        <h2 id="tours-faq-heading" class="playfair gold-text">Private Tours FAQ</h2>
+        <div class="tg-faq">
+            <div>
+                <h3>Are your tours private?</h3>
+                <p>Yes. Our guided tours are private: only your group, your guide and your driver. We do not run shared group tours.</p>
+            </div>
+            <div>
+                <h3>Can we change the itinerary?</h3>
+                <p>Yes, within reason. Your guide can adjust the order, pace and time at each site within the agreed tour length and site opening hours. Adding sites or extending the day may change your quotation.</p>
+            </div>
+            <div>
+                <h3>Can we book a female guide?</h3>
+                <p>Yes. Merna and Rania are licensed female Egyptologists, and our team includes other licensed female guides. Requests are subject to availability. Our drivers are male.</p>
+            </div>
+            <div>
+                <h3>Which languages do your guides speak?</h3>
+                <p>Our team guides in nine languages, subject to availability: Arabic, English, Chinese, Italian, Japanese, French, German, Spanish and Greek.</p>
+            </div>
+            <div>
+                <h3>Can we book at short notice?</h3>
+                <p>Yes, subject to the availability of a guide and a vehicle and to any required permits. Day trips from Hurghada need at least 48 hours' notice.</p>
+            </div>
         </div>
     </section>
 
