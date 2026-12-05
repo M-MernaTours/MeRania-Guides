@@ -123,7 +123,7 @@
               "name": "Can Merna or Rania guide us personally?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes, you can request Merna or Rania personally, subject to availability. Otherwise, they assign a suitable licensed tour guide from their team of 32 male and female guides, with guiding available in nine languages, subject to availability."
+                "text": "Merna and Rania personally guide in Cairo, Giza, Alexandria and Fayoum. In Luxor, your tour is led by a licensed member of our team of 32 male and female guides, with guiding available in nine languages, subject to availability. Licensed female guides are available in Luxor on request, subject to availability."
               }
             },
             {
@@ -132,6 +132,30 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "No deposit is required to reserve your private tour. Payment is made in cash when meeting your guide or by bank transfer in USD, EUR, or EGP. There are no cancellation penalties and no minimum notice period."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between the West Bank and East Bank tours?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The West Bank tour visits the royal tombs of the Valley of the Kings, the Temple of Hatshepsut and the Colossi of Memnon. The East Bank tour visits the great temples of the living city, Karnak and Luxor Temple. Many guests take them on two separate days."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we add a hot-air balloon flight?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, on request. A sunrise balloon flight over the West Bank is quoted separately and subject to availability and operating conditions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is this tour suitable for children or travellers with limited mobility?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The tombs involve sloping corridors and steps, and the valley has little shade. Because the tour is private, the pace and breaks are planned around your group. Please tell us about anyone with limited mobility when you book, and we will advise you honestly about each site."
               }
             }
           ]
@@ -374,6 +398,21 @@
 
         /* Luxor page additions */
         .info-panel h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin: 20px 0 12px; line-height: var(--mr-lh-card); }
+        .inline-cta { margin-top: 22px; }
+        .inline-cta .book-btn { display: inline-block; width: auto; padding: 16px 34px; }
+        .compare-table { width: 100%; border-collapse: collapse; margin: 0 0 20px; }
+        .compare-table th, .compare-table td { border: 1px solid #2a2a2a; padding: 10px 12px; text-align: left; vertical-align: top; color: #cfcfcf; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
+        .compare-table thead th { color: var(--gold); background: var(--surface); }
+        .compare-table tbody th { color: #eee; font-weight: 600; }
+        .compare-table a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+        @media (max-width: 600px) {
+            .compare-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+            .compare-table, .compare-table tbody, .compare-table tr, .compare-table th, .compare-table td { display: block; width: 100%; }
+            .compare-table tr { margin-bottom: 12px; border: 1px solid #2a2a2a; }
+            .compare-table th, .compare-table td { border: 0; padding: 6px 12px; }
+            .compare-table tbody th { color: var(--gold); background: var(--surface); }
+            .compare-table td::before { content: attr(data-label) ": "; color: #eee; font-weight: 600; }
+        }
         .cross-list li::before { content: "✕"; color: #8a8a8a; }
         .site-media.media-wide img { aspect-ratio: auto; }
         .obj-low { object-position: center 65%; }
@@ -446,6 +485,7 @@
                 <article class="site-card">
                     <h3>Valley of the Kings — Royal Tombs of the New Kingdom</h3>
                     <p>For roughly five centuries, New Kingdom pharaohs were buried in rock-cut tombs hidden in this desert valley. Their painted corridors and burial chambers are covered with religious texts and scenes meant to guide the king safely through the afterlife.</p>
+                    <p>More than sixty tombs have been found in the valley. The most famous discovery came in 1922, when Howard Carter found the tomb of Tutankhamun with its treasures largely intact. Many of those treasures can now be seen at the <a href="/grand-egyptian-museum-private-tour/" class="internal-link">Grand Egyptian Museum</a> in Giza.</p>
                     <p>The standard Valley of the Kings ticket covers a limited number of the tombs open on the day, and the list of open tombs changes periodically for conservation. Some tombs, including Tutankhamun's tomb (KV62)—the only royal tomb in the valley discovered largely intact—require separate admission under current official rules. Your guide can help you decide which are worth adding.</p>
                     <figure class="site-media">
                         <img src="/valley-of-the-kings-luxor-private-tour-group-square.webp" alt="Private tour group holding the Egyptian Tour Guide sign on the path through the Valley of the Kings in Luxor" width="730" height="730" loading="lazy" decoding="async">
@@ -455,7 +495,7 @@
                 <article class="site-card">
                     <h3>Temple of Hatshepsut — Deir el-Bahari</h3>
                     <p>Set against the cliffs of Deir el-Bahari, the mortuary temple of Queen Hatshepsut rises in three terraces joined by long ramps. Built for one of Egypt's few female pharaohs and dedicated to the god Amun, its design is traditionally credited to her official Senenmut.</p>
-                    <p>Look for the Osiride statues of the queen on the upper terrace and the famous reliefs of her trading expedition to the land of Punt.</p>
+                    <p>Look for the Osiride statues of the queen on the upper terrace and the famous reliefs of her trading expedition to the land of Punt. The ancient Egyptians called the temple Djeser-Djeseru, &ldquo;Holy of Holies&rdquo;.</p>
                     <figure class="site-media media-wide">
                         <img src="/hatshepsut-temple-osiride-statues-tour-group.webp" alt="Private tour group beside the row of Osiride statues at the Temple of Hatshepsut in Luxor" width="1600" height="731" loading="lazy" decoding="async">
                     </figure>
@@ -464,12 +504,27 @@
                 <article class="site-card">
                     <h3>Colossi of Memnon — Amenhotep III</h3>
                     <p>Two enormous seated statues of Amenhotep III, around 18 meters tall, once guarded the entrance to his mortuary temple, which has now largely disappeared. Greek travelers later linked them with the legendary hero Memnon, and the name has stayed ever since.</p>
+                    <p>According to ancient accounts, after an earthquake in antiquity one of the statues began to make a sound at dawn, and visitors in the Roman period came to hear it. The sound stopped after the statue was later repaired.</p>
                     <figure class="site-media">
                         <img src="/colossi-of-memnon-amenhotep-iii-luxor.webp" alt="The two seated Colossi of Memnon statues of Amenhotep III standing on Luxor&#x27;s West Bank" width="1199" height="1422" loading="lazy" decoding="async" class="obj-low">
                     </figure>
                 </article>
 
                 <p class="schedule-note"><strong>Flexible Timing &amp; Route Order:</strong> Many guests prefer an early start on the West Bank to avoid the midday heat. Pickup time and the order of visits are planned around your hotel, the season, and official site hours, so you have comfortable time in the tombs and temples.</p>
+            </section>
+
+            <section class="section-block" aria-labelledby="day-heading">
+                <h2 id="day-heading">Your West Bank Day, Step by Step</h2>
+                <ul class="check-list">
+                    <li><span><strong>1. Early hotel pickup in Luxor,</strong> agreed with you in advance, to make the most of the cooler morning.</span></li>
+                    <li><span><strong>2. Valley of the Kings:</strong> the tombs open on the standard ticket that day, chosen with your guide. Add Tutankhamun's tomb or another separately ticketed tomb if you wish.</span></li>
+                    <li><span><strong>3. Temple of Hatshepsut:</strong> the three terraces, the Osiride statues and the Punt reliefs.</span></li>
+                    <li><span><strong>4. A break</strong> for lunch or rest, if you wish. Lunch is optional and not included.</span></li>
+                    <li><span><strong>5. Colossi of Memnon:</strong> a photo stop at the two statues of Amenhotep III.</span></li>
+                    <li><span><strong>6. Drop-off at your hotel.</strong></span></li>
+                </ul>
+                <p>The order can change, and the day lasts about 8 hours.</p>
+                <p><strong>What to expect:</strong> there is little shade in the valley. Inside the tombs, expect sloping corridors and steps, and the air can feel warm. Comfortable shoes, a hat and sun protection help.</p>
             </section>
 
             <section class="section-block" aria-labelledby="gallery-heading">
@@ -524,12 +579,27 @@
                         <h3>Additional Tombs</h3>
                         <p>Want to see Tutankhamun's tomb or another tomb with a separate ticket? Tell us in advance, and we will explain the official ticket options and any additional costs clearly before you decide.</p>
                     </div>
+                    <div class="optional-card">
+                        <h3>Sunrise Hot-Air Balloon Flight</h3>
+                        <p>A balloon flight over the West Bank at sunrise can be arranged on request. It is quoted separately and subject to availability and operating conditions.</p>
+                    </div>
                 </div>
+            </section>
+
+            <section class="section-block" aria-labelledby="compare-heading">
+                <h2 id="compare-heading">West Bank or East Bank? How the Two Tours Differ</h2>
+                <table class="compare-table"><caption class="visually-hidden">Comparison of the Luxor East Bank and West Bank private tours</caption><thead><tr><td></td><th scope="col">West Bank (this tour)</th><th scope="col"><a href="/luxor-east-bank-tour/">East Bank</a></th></tr></thead><tbody><tr><th scope="row">What it is</th><td data-label="West Bank">The city of the dead: royal tombs and mortuary temples</td><td data-label="East Bank">The temples of the living city, where the gods were worshipped</td></tr><tr><th scope="row">Highlights</th><td data-label="West Bank">Valley of the Kings, Temple of Hatshepsut, Colossi of Memnon</td><td data-label="East Bank">Karnak, Luxor Temple, Avenue of Sphinxes</td></tr><tr><th scope="row">Walking</th><td data-label="West Bank">Tomb corridors with slopes and steps; desert valley</td><td data-label="East Bank">Open-air temples, mostly level</td></tr><tr><th scope="row">Best light</th><td data-label="West Bank">An early start, before the midday heat</td><td data-label="East Bank">Luxor Temple in the late afternoon</td></tr></tbody></table>
+                <p><strong>Seeing both banks:</strong></p>
+                <ul class="check-list">
+                    <li><span><strong>Two separate days</strong> give each bank the time it deserves.</span></li>
+                    <li><span><strong>Only one day in Luxor?</strong> Tell us when you book, and we will suggest how to plan your time. Our <a href="/post-luxor-express/" class="internal-link">Luxor in one day guide</a> explains the options.</span></li>
+                </ul>
+                <div class="inline-cta"><a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Luxor%20West%20Bank%20Private%20Tour%20%28Valley%20of%20the%20Kings%20%26%20Hatshepsut%20Temple%29." target="_blank" rel="noopener noreferrer" class="book-btn">Plan My Luxor Days on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></div>
             </section>
 
             <section class="section-block" aria-labelledby="personal-heading">
                 <h2 id="personal-heading">A Private Experience Designed Around You</h2>
-                <p>Whether you are traveling solo, as a couple, with children, or with a larger family or private group, we arrange private transportation and a licensed guide matched to your booking. You can request Merna or Rania personally, subject to availability. Otherwise, they assign a suitable guide from their team of 32 licensed male and female guides, with guiding available in nine languages, subject to availability.</p>
+                <p>Whether you are traveling solo, as a couple, with children, or with a larger family or private group, we arrange private transportation and a licensed guide matched to your booking. Your tour in Luxor is led by a licensed member of our team of 32 licensed male and female guides, with guiding available in nine languages, subject to availability. If you would prefer a female guide, licensed female guides from our Luxor team are available on request, subject to availability. Merna and Rania personally guide in Cairo, Giza, Alexandria and Fayoum.</p>
                 <p>If anyone in your group has limited mobility, please tell us when you book. Your guide can adapt the walking pace and advise you honestly about steps, uneven ground, and distances at each site, as accessibility varies across ancient monuments.</p>
                 <p>Complete your time in Luxor with our <a href="/luxor-east-bank-tour/" class="internal-link">Luxor East Bank private tour</a> of Karnak and Luxor Temple, sail between Luxor and Aswan on our <a href="/itinerary-nile-cruise/" class="internal-link">4-day private Nile cruise</a>, or combine Luxor with Cairo on our <a href="/itinerary-5-days-cairo-luxor/" class="internal-link">five-day Cairo and Luxor itinerary</a> or our <a href="/itinerary-8-days/" class="internal-link">8-day</a> and <a href="/itinerary-12-days/" class="internal-link">12-day Egypt itineraries</a>. You can also browse all <a href="/day-tours/" class="internal-link">private day tours</a>. If you only have one day in Luxor, our <a href="/post-luxor-express/" class="internal-link">Luxor in one day guide</a> explains how to see highlights of both banks.</p>
                 <p>Staying in Hurghada or a nearby Red Sea resort? See our <a href="/day-trips-from-hurghada/" class="internal-link">private day trips from Hurghada</a> to the Valley of the Kings and the rest of Luxor.</p>
@@ -590,11 +660,23 @@
             </div>
             <div class="faq-item">
                 <h3>Can Merna or Rania guide us personally?</h3>
-                <p>Yes, you can request Merna or Rania personally, subject to availability. Otherwise, they assign a suitable licensed tour guide from their team of 32 male and female guides, with guiding available in nine languages, subject to availability.</p>
+                <p>Merna and Rania personally guide in Cairo, Giza, Alexandria and Fayoum. In Luxor, your tour is led by a licensed member of our team of 32 male and female guides, with guiding available in nine languages, subject to availability. Licensed female guides are available in Luxor on request, subject to availability.</p>
             </div>
             <div class="faq-item">
                 <h3>Do I need to pay a deposit to reserve this tour?</h3>
                 <p>No deposit is required to reserve your private tour. Payment is made in cash when meeting your guide or by bank transfer in USD, EUR, or EGP. There are no cancellation penalties and no minimum notice period.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What is the difference between the West Bank and East Bank tours?</h3>
+                <p>The West Bank tour visits the royal tombs of the Valley of the Kings, the Temple of Hatshepsut and the Colossi of Memnon. The East Bank tour visits the great temples of the living city, Karnak and Luxor Temple. Many guests take them on two separate days.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can we add a hot-air balloon flight?</h3>
+                <p>Yes, on request. A sunrise balloon flight over the West Bank is quoted separately and subject to availability and operating conditions.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Is this tour suitable for children or travellers with limited mobility?</h3>
+                <p>The tombs involve sloping corridors and steps, and the valley has little shade. Because the tour is private, the pace and breaks are planned around your group. Please tell us about anyone with limited mobility when you book, and we will advise you honestly about each site.</p>
             </div>
         </div>
     </section>
