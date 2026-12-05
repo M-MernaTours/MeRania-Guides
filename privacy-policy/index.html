@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google Consent Mode v2: everything denied by default. The Google tag (G-JPLZ6FQMWQ) is loaded by /cookie-consent.js only after Analytics consent. -->
+    <!-- Google Consent Mode v2: everything denied by default. The Google tag (G-JPLZ6FQMWQ) is loaded by /cookie-consent.js only when Analytics is allowed: by the visitor, or by regional default (see AUTO_ANALYTICS_REGIONS). -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -13,7 +13,7 @@
         });
         gtag('set', 'ads_data_redaction', true);
     </script>
-    <script src="/cookie-consent.js?v=3" defer></script>
+    <script src="/cookie-consent.js?v=4" defer></script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -607,7 +607,7 @@
                 <p>Whether Google Analytics runs by default depends on the country you are browsing from:</p>
                 <ul>
                     <li><strong>United States (including its territories), Australia and New Zealand:</strong> Google Analytics runs when you visit, as described in Section 13. You can switch it off at any time using the “Cookie Settings” link in the footer of every page. If your browser sends a Global Privacy Control signal, Google Analytics is not loaded unless you allow it.</li>
-                    <li><strong>All other countries, including the European Economic Area, the United Kingdom and Switzerland, and whenever your country cannot be determined:</strong> Google Analytics is not loaded and clicks on WhatsApp, telephone and email links are not measured unless you allow Google Analytics using the “Cookie Settings” link in the footer of every page.</li>
+                    <li><strong>All other countries, including the European Economic Area, the United Kingdom and Switzerland, and whenever your country cannot be determined:</strong> Google Analytics is not loaded and clicks on WhatsApp, telephone and email links are not measured unless you allow Google Analytics, either in the cookie notice shown when you visit or using the “Cookie Settings” link in the footer of every page. If your browser sends a Global Privacy Control signal, the cookie notice is not shown and Google Analytics stays off unless you allow it using “Cookie Settings”.</li>
                 </ul>
                 <p>To make this decision, your browser requests a small technical response from our own website, provided by Cloudflare, that indicates the country associated with your internet connection. The country is used only for this decision in your browser and is not stored.</p>
                 <p>Our cookie preferences have two categories:</p>
@@ -617,7 +617,8 @@
                 </ul>
                 <p>Advertising measurement and remarketing are turned off for all visitors. If you previously allowed the former “Advertising Measurement” category, that permission is no longer used.</p>
                 <p>If you have already made a choice, we respect it in every country. The website remains fully usable whether or not Google Analytics is allowed.</p>
-                <p>We do not show a cookie banner. Where Google Analytics runs by default, nothing is saved and this is not treated as your consent; only a choice you make yourself in “Cookie Settings” is saved. When you make a choice, it is saved in your browser’s local storage. It contains only your selection, a version number and the date, and no personal identifiers. Your choice is kept for about six months, or until our use of these technologies changes; after that, the default for your country applies again. If your browser blocks this storage, your choice applies only to the current page.</p>
+                <p>If your browser starts sending a Global Privacy Control signal after you allowed Google Analytics, we no longer use that earlier permission: Google Analytics stays off while the signal is on. Your saved choice is kept and applies again if the signal is turned off. If you allow Google Analytics again in “Cookie Settings” while the signal is on, we treat that as your own choice for this website; the Cookie Settings window tells you about the signal before you decide.</p>
+                <p>Where Google Analytics runs by default, no cookie notice is shown, nothing is saved and this is not treated as your consent; only a choice you make yourself, in the cookie notice or in “Cookie Settings”, is saved. When you make a choice, it is saved in your browser’s local storage. It contains only your selection, whether a Global Privacy Control signal was present when you made it, a version number and the date, and no personal identifiers. Your choice is kept for about six months, or until our use of these technologies changes; after that, the default for your country applies again. If your browser blocks this storage, your choice applies only to the current page.</p>
                 <p>You can change or withdraw your choice at any time using the “Cookie Settings” link in the footer of every page. If you switch Google Analytics off or withdraw consent, measurement stops and we remove Google Analytics cookies from our website where technically possible. This does not delete data collected before you switched it off.</p>
                 <p>Cloudflare Web Analytics (see Section 13) does not use cookies or local storage, so it is not one of these optional categories.</p>
                 <p>You may also block or delete cookies through your browser settings. Blocking certain technologies may affect some website features or third-party content.</p>
