@@ -86,7 +86,39 @@
               "name": "Will Merna or Rania guide us for all 8 days?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "You can request Merna or Rania personally, subject to availability. Otherwise, they assign the most suitable guides from their team of 32 licensed male and female guides, and guiding is available in nine languages, subject to availability."
+                "text": "Merna and Rania personally guide in Cairo and Giza, and you can request either of them for those days, subject to availability. In Luxor and Aswan, you are guided by other licensed members of our team of 32 licensed male and female guides. Guiding is available in nine languages, subject to availability."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where do we stay each night?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In Cairo from your arrival until Day 3, in Luxor on the nights of Days 3, 4 and 5, and in Aswan on the nights of Days 6 and 7. You can choose your own hotels, or ask us to arrange them in your quotation."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are airport transfers included?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. All airport transfers your itinerary requires are included: your arrival pickup in Cairo, the transfers for your flight to Luxor, and your departure transfer in Aswan. Flight tickets are not included; we can book them in your quotation, or you can book them yourself."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the 8-day itinerary too rushed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is the most compact of our long itineraries. Most days start early, and Day 8 combines Abu Simbel with your departure flight. If you prefer a slower pace, the 10-day itinerary adds more time in Aswan and a free departure morning."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are entrance tickets included?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "They are not included automatically. For each site, from the Giza Plateau to Abu Simbel, you can buy official tickets yourself where permitted, or have them added to your agreed quotation, which will list exactly which tickets are covered."
               }
             }
           ]
@@ -250,6 +282,31 @@
         .option-heading + p { font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); max-width: var(--mr-measure); }
         .booking-sidebar > p:not([class]) { font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); }
         .itinerary-timeline > h2 { font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); }
+        .day-box li em { color: #aaa; }
+        .itin-info { margin: 50px 0 10px; text-align: left; }
+        .itin-info h2 { font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); margin-bottom: 20px; }
+        .itin-info p, .itin-info li { color: #ccc; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
+        .itin-info p { margin: 0 0 15px; }
+        .itin-info ul { list-style: disc; padding-left: 22px; margin: 0 0 15px; }
+        .itin-info ul ul { list-style: circle; margin: 8px 0 0; }
+        .itin-info li { margin-bottom: 8px; }
+        .itin-info li::marker { color: var(--gold); }
+        .itin-info strong { color: #eee; }
+        .itin-info a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+        .route-table-wrap { overflow-x: auto; margin: 0 0 12px; }
+        .route-table { width: 100%; border-collapse: collapse; }
+        .route-table th, .route-table td { border: 1px solid #2a2a2a; padding: 10px 12px; text-align: left; vertical-align: top; color: #ccc; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
+        .route-table thead th { color: var(--gold); background: #151515; }
+        .route-table tbody th { color: #eee; font-weight: 600; }
+        @media (max-width: 600px) {
+            .route-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+            .route-table, .route-table tbody, .route-table tr, .route-table th, .route-table td { display: block; width: 100%; }
+            .route-table tr { margin-bottom: 12px; border: 1px solid #2a2a2a; }
+            .route-table th, .route-table td { border: 0; padding: 6px 12px; }
+            .route-table tbody th { color: var(--gold); background: #151515; }
+            .route-table td::before { content: attr(data-label) ": "; color: #eee; font-weight: 600; }
+        }
+        .itin-info p.route-note { color: #aaa; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
     </style>
 </head>
 <body>
@@ -296,30 +353,62 @@
             <div class="day-box">
                 <h3>Days 1–3: Giza, Saqqara & Historic Cairo</h3>
                 <ul>
-                    <li>Day 1 covers the Giza Plateau, the Great Sphinx, and the Grand Egyptian Museum (GEM) while everything is close together on the Nile's west bank at Giza.</li>
-                    <li><span>Day 2 explores <a href="/memphis-saqqara-dahshur/" style="color:var(--gold); text-decoration:underline;">Memphis, Saqqara &amp; Dahshur</a>—ancient Memphis and the colossal statue of Ramses II, Djoser's Step Pyramid at Saqqara, and the Bent and Red Pyramids at Dahshur.</span></li>
-                    <li>Day 3 focuses on medieval and Coptic Cairo—Saladin's Citadel, historic mosques and churches, and Old Cairo's lanes—before an evening flight to Luxor.</li>
+                    <li><span><strong>Arrival:</strong> we pick you up at Cairo airport and take you to your hotel.</span></li>
+                    <li><span><strong>Day 1: Giza Pyramids &amp; the Grand Egyptian Museum.</strong> The pyramids of Khufu, Khafre and Menkaure, the panoramic viewpoint, the Great Sphinx and the Valley Temple, then the Grand Egyptian Museum (GEM), with the galleries paced around your interests. <em>Overnight: Cairo.</em></span></li>
+                    <li><span><strong>Day 2: <a href="/memphis-saqqara-dahshur/" style="color:var(--gold); text-decoration:underline;">Memphis, Saqqara &amp; Dahshur</a>.</strong> The colossal statue of Ramses II at ancient Memphis, Djoser's Step Pyramid at Saqqara, and the Bent and Red Pyramids at Dahshur: the story of how pyramid building developed. <em>Overnight: Cairo.</em></span></li>
+                    <li><span><strong>Day 3: Islamic &amp; Coptic Cairo, then fly to Luxor.</strong> Saladin's Citadel, historic mosques and churches, and the lanes of Old Cairo, then your transfer to the airport for the evening flight to Luxor, and from Luxor airport to your hotel. <em>Overnight: Luxor.</em></span></li>
                 </ul>
             </div>
 
             <div class="day-box">
                 <h3>Days 4–6: Luxor East & West Banks</h3>
                 <ul>
-                    <li>Explore the East Bank's monumental Karnak Temple complex and Luxor Temple, timed for late afternoon light when the heat eases.</li>
-                    <li>Cross to the West Bank early for the Valley of the Kings, the Temple of Hatshepsut, and the Colossi of Memnon before peak tour-bus hours.</li>
-                    <li>Optional sunrise hot-air balloon flight over the West Bank, plus overland transfer south to Aswan on Day 6.</li>
+                    <li><span><strong>Day 4: Karnak and Luxor Temple.</strong> The Karnak temple complex, with its great hypostyle hall, and Luxor Temple, timed for the late-afternoon light when the heat eases. <em>Overnight: Luxor.</em></span></li>
+                    <li><span><strong>Day 5: The West Bank.</strong> An early start for the Valley of the Kings, the Temple of Hatshepsut and the Colossi of Memnon, before the busiest hours. <em>Overnight: Luxor.</em></span></li>
+                    <li><span><strong>Day 6: Optional sunrise balloon flight, then by road to Aswan via Edfu and Kom Ombo.</strong> For those who want it, a hot-air balloon flight over the West Bank at sunrise. Then drive south in your private vehicle, stopping at the Temple of Horus at Edfu and the riverside double temple of Sobek and Haroeris at Kom Ombo. <em>Overnight: Aswan.</em></span></li>
                 </ul>
             </div>
 
             <div class="day-box">
                 <h3>Days 7–8: Aswan, Abu Simbel & Departure</h3>
                 <ul>
-                    <li>Visit Philae Temple by motorboat on Agilkia Island and see the Aswan High Dam, followed by a quiet afternoon felucca sail on the Nile.</li>
-                    <li>Early-morning private drive to Abu Simbel to walk the twin rock-cut temples of Ramses II and Nefertari with your guide.</li>
-                    <li>Return to Aswan for your departure flight back to Cairo or your onward connection.</li>
+                    <li><span><strong>Day 7: Philae, the High Dam and a felucca sail.</strong> A motorboat to Philae Temple on Agilkia Island and a stop at the Aswan High Dam, followed by a quiet afternoon sail on the Nile by felucca. <em>Overnight: Aswan.</em></span></li>
+                    <li><span><strong>Day 8: Abu Simbel and departure.</strong> An early-morning private drive to Abu Simbel to walk through the rock-cut temples of Ramses II and Nefertari, then back to Aswan and your transfer to the airport for your flight to Cairo or your onward connection.</span></li>
                 </ul>
             </div>
 
+            <section class="itin-info">
+                <h2 class="playfair gold-text">Your Route at a Glance</h2>
+                <div class="route-table-wrap"><table class="route-table"><caption class="visually-hidden">8-day route summary: days, overnights and transport by city</caption><thead><tr><td></td><th scope="col">Cairo</th><th scope="col">Luxor</th><th scope="col">Aswan</th></tr></thead><tbody><tr><th scope="row">Days</th><td data-label="Cairo">Arrival – Day 3</td><td data-label="Luxor">Days 3–6</td><td data-label="Aswan">Days 6–8</td></tr><tr><th scope="row">Overnights</th><td data-label="Cairo">From arrival until Day 3</td><td data-label="Luxor">Nights of Days 3, 4 and 5</td><td data-label="Aswan">Nights of Days 6 and 7</td></tr><tr><th scope="row">Arriving</th><td data-label="Cairo">Airport pickup and hotel transfer</td><td data-label="Luxor">Flight on the evening of Day 3, with airport transfers</td><td data-label="Aswan">By road via Edfu and Kom Ombo on Day 6</td></tr><tr><th scope="row">Leaving</th><td data-label="Cairo">—</td><td data-label="Luxor">—</td><td data-label="Aswan">Airport transfer and flight on Day 8</td></tr></tbody></table></div>
+                <p class="route-note">Airport transfers are included. Flight tickets are quoted separately.</p>
+            </section>
+            <section class="itin-info">
+                <h2 class="playfair gold-text">Is 8 Days the Right Length?</h2>
+                <p>This is our fastest way to see the classic route in one week: Cairo, Luxor, the temples of Edfu and Kom Ombo, Aswan and Abu Simbel. The days are full, and Abu Simbel shares a day with your departure flight.</p>
+                <ul>
+                    <li>For a slower Aswan stay with a Nubian village visit and a free departure morning, the <a href="/itinerary-10-days/">10-day itinerary</a> adds two days.</li>
+                    <li>To add a day in Alexandria, see the <a href="/itinerary-12-days/">12-day itinerary</a>.</li>
+                </ul>
+                <p><strong>Best suited to:</strong></p>
+                <ul><li>travellers with one week who are comfortable with early starts;</li><li>first-time visitors who want the essential highlights;</li><li>active couples and families with older children.</li></ul>
+            </section>
+            <section class="itin-info">
+                <h2 class="playfair gold-text">Optional Experiences</h2>
+                <p>These are not part of the standard route. They are arranged only on request, quoted separately, and subject to availability and operating conditions:</p>
+                <ul>
+                    <li><strong>Sunrise hot-air balloon flight</strong> over Luxor's West Bank (Day 6).</li>
+                    <li><strong>A Nile cruise for part of the Upper Egypt section,</strong> instead of the road journey. The day plan is then adjusted to the ship's sailing schedule.</li>
+                    <li><strong>A Red Sea alternative:</strong> Hurghada can be offered in a customised itinerary. The days are adjusted, and it is quoted separately.</li>
+                </ul>
+            </section>
+            <section class="itin-info">
+                <h2 class="playfair gold-text">What Is Private, and What We Can Arrange</h2>
+                <ul>
+                    <li><strong>Private to your group:</strong><ul><li>your licensed guide;</li><li>your air-conditioned vehicle and driver, including the road journey from Luxor to Aswan;</li><li>all airport transfers on your itinerary.</li></ul></li>
+                    <li><strong>Arranged on request and quoted separately:</strong><ul><li>hotels;</li><li>domestic flight tickets;</li><li>an optional Nile cruise (the ship is shared with other passengers).</li></ul><p>If we book them, they follow the separate terms shown in the booking box. You can also book them yourself.</p></li>
+                    <li><strong>Your guides:</strong> Merna and Rania personally guide in Cairo and Giza. In Luxor and Aswan, you are guided by other licensed members of our team.</li>
+                </ul>
+            </section>
             <div class="details-grid">
                 <div class="info-card">
                     <h4>What Is Included</h4>
@@ -327,7 +416,7 @@
                         <li>8 Days of Private Guiding (Merna, Rania, or a Licensed Team Guide)</li>
                         <li>Licensed Egyptologist Guides</li>
                         <li>Private Modern AC Vehicle & Driver</li>
-                        <li>Door-to-Door Hotel & Airport Coordination</li>
+                        <li>Door-to-Door Hotel & Airport Transfers</li>
                         <li>Chilled Bottled Water</li>
                     </ul>
                 </div>
@@ -385,7 +474,23 @@
         </div>
         <div class="faq-item">
             <strong>Will Merna or Rania guide us for all 8 days?</strong>
-            <p>You can request Merna or Rania personally, subject to availability. Otherwise, they assign the most suitable guides from their team of 32 licensed male and female guides, and guiding is available in nine languages, subject to availability.</p>
+            <p>Merna and Rania personally guide in Cairo and Giza, and you can request either of them for those days, subject to availability. In Luxor and Aswan, you are guided by other licensed members of our team of 32 licensed male and female guides. Guiding is available in nine languages, subject to availability.</p>
+        </div>
+        <div class="faq-item">
+            <strong>Where do we stay each night?</strong>
+            <p>In Cairo from your arrival until Day 3, in Luxor on the nights of Days 3, 4 and 5, and in Aswan on the nights of Days 6 and 7. You can choose your own hotels, or ask us to arrange them in your quotation.</p>
+        </div>
+        <div class="faq-item">
+            <strong>Are airport transfers included?</strong>
+            <p>Yes. All airport transfers your itinerary requires are included: your arrival pickup in Cairo, the transfers for your flight to Luxor, and your departure transfer in Aswan. Flight tickets are not included; we can book them in your quotation, or you can book them yourself.</p>
+        </div>
+        <div class="faq-item">
+            <strong>Is the 8-day itinerary too rushed?</strong>
+            <p>It is the most compact of our long itineraries. Most days start early, and Day 8 combines Abu Simbel with your departure flight. If you prefer a slower pace, the 10-day itinerary adds more time in Aswan and a free departure morning.</p>
+        </div>
+        <div class="faq-item">
+            <strong>Are entrance tickets included?</strong>
+            <p>They are not included automatically. For each site, from the Giza Plateau to Abu Simbel, you can buy official tickets yourself where permitted, or have them added to your agreed quotation, which will list exactly which tickets are covered.</p>
         </div>
     </section>
 </main>
