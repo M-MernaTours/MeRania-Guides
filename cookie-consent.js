@@ -9,10 +9,12 @@
  *      - A stored choice is always respected, wherever the visitor is.
  *      - Without a stored choice, the visitor's country is read from Cloudflare's own
  *        /cdn-cgi/trace response for this site (same origin, nothing stored). In a country
- *        listed in CONSENT_REGIONS, or when the country cannot be determined, the banner is
- *        shown and the Google tag is NOT loaded until the visitor allows Analytics (no
- *        cookieless pings). Elsewhere, Analytics runs by default with no banner; the footer
- *        "Cookie Settings" link lets the visitor switch it off.
+ *        listed in AUTO_ANALYTICS_REGIONS (an allowlist), Analytics runs by default with no
+ *        banner and the footer "Cookie Settings" link lets the visitor switch it off.
+ *        Everywhere else, when the country cannot be determined, or when the browser sends
+ *        a Global Privacy Control signal, the banner is shown and the Google tag is NOT
+ *        loaded until the visitor allows Analytics (no cookieless pings).
+ *      - Automatic activation is never stored: only an action by the visitor writes a choice.
  *   Advertising storage, ad user data and ad personalization are always denied, and Google
  *   signals are off: advertising and remarketing measurement are disabled for everyone.
  *
@@ -28,11 +30,11 @@
   var SCHEMA_VERSION = 1;        // bump to ask every visitor again (e.g. new categories or tools)
   var RETENTION_DAYS = 182;      // about six months
   var POLICY_HREF = '/privacy-policy/';
-  // Countries where Analytics needs prior consent: EEA (EU 27 incl. outermost regions,
-  // Iceland, Liechtenstein, Norway), United Kingdom, Switzerland, and the Crown
-  // Dependencies and Gibraltar. Any country can be added here (ISO 3166-1 alpha-2).
-  var CONSENT_REGIONS = ('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO ' +
-    'SK SI ES SE IS LI NO GB CH GF GP MQ RE YT MF AX GI IM JE GG').split(' ');
+  // ALLOWLIST of countries where Analytics may run without prior consent (notice + opt-out):
+  // United States and its territories, Australia, New Zealand. Every other country, and
+  // any unknown country, gets the consent banner. Add a country (ISO 3166-1 alpha-2) only
+  // after confirming that prior consent is not required there.
+  var AUTO_ANALYTICS_REGIONS = 'US PR GU VI AS MP UM AU NZ'.split(' ');
   var TRACE_URL = '/cdn-cgi/trace';   // Cloudflare edge endpoint on this proxied site
   var TRACE_TIMEOUT_MS = 2500;
 
@@ -42,6 +44,7 @@
 
   var state = { analytics: false, advertising: false, decided: false };
   var bannerNeeded = false;   // true only where consent is required or the country is unknown
+  var autoActive = false;     // Analytics running by regional default (never stored as consent)
   var gaLoaded = false, cssPromise = null;
   var banner = null, dialog = null, lastFocus = null;
 
@@ -251,6 +254,13 @@
     var c = act === 'accept' ? { analytics: true, advertising: false }
           : act === 'reject' ? { analytics: false, advertising: false }
           : { analytics: d.getElementById('mrcc-analytics').checked, advertising: false };
+    if (act === 'save' && autoActive && c.analytics) {
+      // Saving the pre-selected default is not an explicit choice: store nothing and keep
+      // the regional default, so it is never treated as consent elsewhere later.
+      closeDialog();
+      return;
+    }
+    autoActive = false;
     decide(c);
     if (dialog && dialog.open) closeDialog();
   }
@@ -503,10 +513,12 @@
   } else {
     detectCountry().then(function (cc) {
       if (state.decided) return;   // the visitor chose in the meantime
-      if (cc && CONSENT_REGIONS.indexOf(cc) === -1) {
-        apply({ analytics: true, advertising: false }, false);   // consent not required here
+      var gpc = navigator.globalPrivacyControl === true;
+      if (cc && !gpc && AUTO_ANALYTICS_REGIONS.indexOf(cc) !== -1) {
+        autoActive = true;         // consent not required here; nothing is written to storage
+        apply({ analytics: true, advertising: false }, false);
       } else {
-        bannerNeeded = true;       // consent required, or country unknown
+        bannerNeeded = true;       // consent required or uncertain, country unknown, or GPC
         showBanner();
       }
     });
