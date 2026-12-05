@@ -74,6 +74,51 @@ private messages. This exception does not authorize other guest photographs,
 other pages (including `female-tour-guides-egypt/`) or other uses; additional
 guest photographs or placements require separate authorization.
 
+### Owner Confirmation — Existing Guest Photographs and Review Names (5 December 2026)
+Recorded from the owner's BUSINESS_FACTS.md (revision 2, confirmed 5 December
+2026). This records the owner's confirmation; signed consent forms were not
+inspected. It widens the per-page exceptions above for existing photographs only.
+
+- **Existing guest photographs:** the owner confirms that the guest photographs
+  already in this repository may be used on appropriate pages throughout the
+  website, including the homepage, tour pages and share (og/twitter) images.
+- **Children:** the owner confirms that existing photographs of children have
+  publication permission from their parents or guardians.
+- **Six photographs that also show third parties:** these are explicitly authorized
+  for use on the website:
+  - `Camel1.webp`
+  - `Camel4.webp`
+  - `Khan-1.webp`
+  - `nile-felucca-deck-mast-rigging.webp`
+  - `facebook-review-egypt-tour-3.webp`
+  - `things-to-do-in-cairo-activities.webp`
+- **Review names:** guest review cards may show:
+  - the reviewer's name as displayed on the review platform;
+  - the reviewer's photo, where it matches the review;
+  - the location the reviewer states on their profile;
+  - the original review text, rating, source and source link.
+  Permission to use a review screenshot does not establish that a person shown
+  in it is the reviewer.
+
+Conditions (in addition to the general conditions in the exceptions above):
+- Use only genuine, correctly matched material. Never guess a nationality,
+  identity or relationship from a name or appearance.
+- Omit any field that cannot be verified.
+- Keep quotations verbatim and label translations.
+- Do not publish contact details, booking records, private messages, passport
+  images, licence numbers or licence images.
+- Do not delete or replace an existing photograph solely because its authorization
+  was not previously documented here. Flag a specific image only if a restriction,
+  revocation or uncertainty arises.
+- **Not covered:**
+  - future photographs or new material, which need separate confirmation of their
+    permitted use;
+  - other third-party images;
+  - unidentified or incidental people beyond those described above;
+  - new marketing channels.
+- The private, dated record of consents stays with the owner, outside this public
+  repository.
+
 ## 1. Project identity
 - Business: Egyptian Tour Guide – Merna & Rania (private guided tours in Egypt).
 - Website: https://mmernaguide.info/
