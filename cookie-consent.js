@@ -6,21 +6,30 @@
  *   1. An inline bootstrap in <head> defines dataLayer/gtag and sets every consent type to
  *      "denied" (worldwide default).
  *   2. This file (deferred):
- *      - A stored choice is always respected, wherever the visitor is.
+ *      - A stored choice is respected wherever the visitor is, with one exception: if the
+ *        browser now sends a Global Privacy Control signal, a stored acceptance that was
+ *        made without that signal is not applied (Analytics stays off; the stored choice is
+ *        kept, not deleted). An acceptance made while the signal was on is respected.
  *      - Without a stored choice, the visitor's country is read from Cloudflare's own
- *        /cdn-cgi/trace response for this site (same origin, nothing stored). In a country
- *        listed in AUTO_ANALYTICS_REGIONS (an allowlist), Analytics runs by default and the
- *        footer "Cookie Settings" link lets the visitor switch it off. Everywhere else, when
- *        the country cannot be determined, or when the browser sends a Global Privacy
- *        Control signal, the Google tag is NOT loaded (no cookieless pings) unless the
- *        visitor allows Analytics via "Cookie Settings".
- *      - No cookie banner is shown automatically anywhere.
+ *        /cdn-cgi/trace response for this site (same origin, nothing stored).
+ *        - Country in AUTO_ANALYTICS_REGIONS (an allowlist of countries assessed as not
+ *          requiring prior consent): Analytics runs by default (notice + opt-out via the
+ *          footer "Cookie Settings" link). No banner.
+ *        - Any other country (consent required or not yet assessed), or country unknown: the
+ *          Google tag is NOT loaded (no cookieless pings). If SHOW_BANNER_FOR_CONSENT is
+ *          true a consent banner is shown; otherwise the visitor can opt in via
+ *          "Cookie Settings".
+ *        - A Global Privacy Control signal: the Google tag is not loaded and no banner is
+ *          shown, unless the visitor opts in via "Cookie Settings".
  *      - Automatic activation is never stored: only an action by the visitor writes a choice.
+ *      - The allowlist is a starting point for legal review, not a legal determination.
  *   Advertising storage, ad user data and ad personalization are always denied, and Google
  *   signals are off: advertising and remarketing measurement are disabled for everyone.
  *
- * Stored choice (localStorage "mr_cookie_consent"): { v, ts, analytics, advertising }.
+ * Stored choice (localStorage "mr_cookie_consent"): { v, ts, analytics, advertising, gpc }.
  * "advertising" is kept for compatibility with earlier choices and is ignored (always off).
+ * "gpc" records whether a Global Privacy Control signal was present when the choice was made
+ * (missing in choices saved before it was added: treated as false).
  * No identifiers. Expires after RETENTION_DAYS or when SCHEMA_VERSION changes.
  */
 (function () {
@@ -31,11 +40,18 @@
   var SCHEMA_VERSION = 1;        // bump to ask every visitor again (e.g. new categories or tools)
   var RETENTION_DAYS = 182;      // about six months
   var POLICY_HREF = '/privacy-policy/';
-  // ALLOWLIST of countries where Analytics may run without prior consent (notice + opt-out):
-  // United States and its territories, Australia, New Zealand. Every other country, and
-  // any unknown country, keeps Analytics off until the visitor opts in. Add a country (ISO 3166-1 alpha-2) only
-  // after confirming that prior consent is not required there.
+  // Countries where Analytics runs by default with an opt-out (ISO 3166-1 alpha-2): United
+  // States and its territories, Australia, New Zealand. Every other country is treated as
+  // requiring prior consent until assessed. Extend only after review by the owner's legal
+  // adviser.
   var AUTO_ANALYTICS_REGIONS = 'US PR GU VI AS MP UM AU NZ'.split(' ');
+  // true: show the consent banner outside AUTO_ANALYTICS_REGIONS and when the country is
+  // unknown (not when the browser sends GPC).
+  // false: never show a banner (visitors there can still opt in via "Cookie Settings").
+  var SHOW_BANNER_FOR_CONSENT = true;
+  // Explicit whatsapp_click event. Turn on only after the GA4 Admin rule that creates
+  // "whatsapp_click" (if any) is removed at the same time, to avoid counting clicks twice.
+  var SEND_WHATSAPP_EVENT = false;
   var TRACE_URL = '/cdn-cgi/trace';   // Cloudflare edge endpoint on this proxied site
   var TRACE_TIMEOUT_MS = 2500;
 
@@ -45,8 +61,11 @@
 
   var state = { analytics: false, advertising: false, decided: false };
   var autoActive = false;     // Analytics running by regional default (never stored as consent)
+  var GPC = navigator.globalPrivacyControl === true;   // Global Privacy Control signal
+  var gpcOverride = false;    // a stored acceptance is not applied because of GPC
+  var bannerNeeded = false;   // true only outside the allowlist or when the country is unknown
   var gaLoaded = false, cssPromise = null;
-  var dialog = null, lastFocus = null;
+  var banner = null, dialog = null, lastFocus = null;
 
   /* ---------- storage ---------- */
   function readChoice() {
@@ -60,13 +79,13 @@
         w.localStorage.removeItem(STORAGE_KEY);
         return null;
       }
-      return { analytics: c.analytics === true, advertising: false };   // advertising is disabled
+      return { analytics: c.analytics === true, advertising: false, gpc: c.gpc === true };   // advertising is disabled
     } catch (e) { return null; }   // blocked or unreadable storage: treat as no decision (denied)
   }
   function writeChoice(c) {
     try {
       w.localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        v: SCHEMA_VERSION, ts: Date.now(), analytics: !!c.analytics, advertising: false
+        v: SCHEMA_VERSION, ts: Date.now(), analytics: !!c.analytics, advertising: false, gpc: GPC
       }));
     } catch (e) { /* storage blocked: the choice applies to this page only */ }
   }
@@ -143,10 +162,11 @@
     state.decided = true;
     writeChoice(c);
     apply(c, true);
+    hideBanner();
   }
 
   /* ---------- UI ---------- */
-  // Styles are injected only when the dialog is needed (no extra request).
+  // Styles are injected only when the banner or dialog is needed (no extra request).
   var CSS = ".mrcc-banner,.mrcc-dialog{--mrcc-gold:#C5A059;--mrcc-bg:#0b0b0b;--mrcc-text:#e8e8e8;font-family:'Poppins',Arial,sans-serif;color:var(--mrcc-text);box-sizing:border-box}.mrcc-banner *,.mrcc-dialog *{box-sizing:border-box}.mrcc-banner[hidden]{display:none !important}.mrcc-banner{position:fixed;right:24px;bottom:24px;z-index:4000;width:420px;max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);overflow-y:auto;background:var(--mrcc-bg);border:1px solid var(--mrcc-gold);border-radius:8px;padding:22px 22px 20px;box-shadow:0 10px 30px rgba(0,0,0,0.55)}.mrcc-title{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--mrcc-gold);font-size:1.3rem;line-height:1.3;margin:0 0 10px;letter-spacing:0;text-transform:none;text-align:left}.mrcc-text{margin:0 0 12px;font-size:0.92rem;line-height:1.6;color:var(--mrcc-text);text-align:left}.mrcc-small{font-size:0.85rem}.mrcc-banner a,.mrcc-dialog a{color:var(--mrcc-gold);text-decoration:underline}.mrcc-banner a:hover,.mrcc-dialog a:hover{color:#e3c47e}.mrcc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.mrcc-btn{flex:1 1 140px;min-height:44px;padding:10px 14px;border-radius:4px;border:2px solid var(--mrcc-gold);font-family:'Poppins',Arial,sans-serif;font-size:0.92rem;font-weight:600;line-height:1.2;cursor:pointer;text-transform:none;letter-spacing:0}.mrcc-btn-main{background:var(--mrcc-gold);color:#000}.mrcc-btn-main:hover{background:#d8b874;border-color:#d8b874}.mrcc-btn-alt{background:transparent;color:var(--mrcc-gold);flex-basis:100%}.mrcc-btn-alt:hover{background:rgba(197,160,89,0.12)}.mrcc-btn:focus-visible,.mrcc-close:focus-visible,.mrcc-switch:focus-visible,.mrcc-banner a:focus-visible,.mrcc-dialog a:focus-visible{outline:3px solid #fff;outline-offset:2px}.mrcc-dialog{position:fixed;inset:0;margin:auto;height:fit-content;width:560px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);padding:0;background:var(--mrcc-bg);border:1px solid var(--mrcc-gold);border-radius:8px;overflow-y:auto}.mrcc-dialog::backdrop{background:rgba(0,0,0,0.7)}.mrcc-dialog-inner{position:relative;padding:26px 24px 20px}.mrcc-dialog .mrcc-title{padding-right:44px}.mrcc-close{position:absolute;top:12px;right:12px;width:44px;height:44px;background:transparent;border:1px solid #555;border-radius:50%;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}.mrcc-close:hover{border-color:var(--mrcc-gold);color:var(--mrcc-gold)}.mrcc-cat{border-top:1px solid #2a2a2a;padding:14px 0 4px}.mrcc-cat-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}.mrcc-cat-title{font-weight:600;color:#fff;font-size:1rem;cursor:pointer}.mrcc-always{color:var(--mrcc-gold);font-size:0.85rem;font-weight:600;white-space:nowrap}.mrcc-cat-desc{margin:0 0 8px;font-size:0.86rem;line-height:1.6;color:#cfcfcf}.mrcc-note{min-height:0;margin:6px 0 10px;font-size:0.86rem;color:#f0d48a}.mrcc-note:empty{margin:0}.mrcc-switch{-webkit-appearance:none;appearance:none;flex:0 0 auto;position:relative;width:52px;height:28px;margin:0;border-radius:28px;background:#444;border:2px solid #8a8a8a;cursor:pointer;transition:background 0.2s}.mrcc-switch::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform 0.2s}.mrcc-switch:checked{background:var(--mrcc-gold);border-color:var(--mrcc-gold)}.mrcc-switch:checked::after{transform:translateX(24px);background:#000}@media (max-width:767px){.mrcc-banner{left:10px;right:10px;width:auto;max-width:none;bottom:calc(112px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 132px);padding:16px 16px 14px}.mrcc-title{font-size:1.15rem;margin-bottom:6px}.mrcc-text{font-size:0.86rem;line-height:1.5;margin-bottom:8px}.mrcc-actions{gap:8px}.mrcc-btn{flex-basis:120px;min-height:44px;padding:8px 10px;font-size:0.88rem}.mrcc-dialog-inner{padding:20px 16px 16px}}@media (max-height:500px) and (min-width:600px){.mrcc-banner{left:auto;right:12px;bottom:12px;width:min(460px,calc(100vw - 130px));max-height:calc(100vh - 24px)}}@media (prefers-reduced-motion:reduce){.mrcc-switch,.mrcc-switch::after{transition:none}}";
   function loadCss() {
     if (!cssPromise) {
@@ -164,6 +184,28 @@
     if (html != null) e.innerHTML = html;
     return e;
   }
+
+  function buildBanner() {
+    banner = el('section', { 'class': 'mrcc-banner', 'aria-labelledby': 'mrcc-banner-title', hidden: '' },
+      '<h2 id="mrcc-banner-title" class="mrcc-title">Your privacy matters</h2>' +
+      '<p class="mrcc-text">We would like to use Google Analytics cookies to understand how visitors use our website. Advertising and remarketing cookies are not used. You can accept, reject or manage your preferences.</p>' +
+      '<p class="mrcc-text mrcc-small"><a href="' + POLICY_HREF + '">Read our Privacy Policy</a></p>' +
+      '<div class="mrcc-actions">' +
+        '<button type="button" class="mrcc-btn mrcc-btn-main" data-mrcc="accept">Accept all</button>' +
+        '<button type="button" class="mrcc-btn mrcc-btn-main" data-mrcc="reject">Reject all</button>' +
+        '<button type="button" class="mrcc-btn mrcc-btn-alt" data-mrcc="manage">Manage preferences</button>' +
+      '</div>');
+    banner.addEventListener('click', onAction);
+    d.body.insertBefore(banner, d.body.firstChild);
+  }
+  function showBanner() {
+    loadCss().then(function () {
+      if (state.decided) return;
+      if (!banner) buildBanner();
+      banner.hidden = false;
+    });
+  }
+  function hideBanner() { if (banner) banner.hidden = true; }
 
   function category(id, title, desc) {
     return '<div class="mrcc-cat">' +
@@ -186,6 +228,7 @@
       '</div>' +
       category('analytics', 'Analytics',
         'Lets us use Google Analytics to understand how visitors use our website, including clicks on WhatsApp, telephone and email links. For these clicks we record only the type of contact link and where it appears on the page, not the phone number or email address. Google may set cookies such as _ga.') +
+      '<p class="mrcc-note" id="mrcc-gpc-note" role="status"></p>' +
       '<div class="mrcc-actions">' +
         '<button type="button" class="mrcc-btn mrcc-btn-main" data-mrcc="accept">Accept all</button>' +
         '<button type="button" class="mrcc-btn mrcc-btn-main" data-mrcc="reject">Reject all</button>' +
@@ -206,6 +249,11 @@
     loadCss().then(function () {
       if (!dialog) buildDialog();
       d.getElementById('mrcc-analytics').checked = state.analytics;   // shows the setting in effect
+      d.getElementById('mrcc-gpc-note').textContent = (GPC && !state.analytics) ?
+        'Your browser is sending a Global Privacy Control signal, so Google Analytics is off' +
+        (gpcOverride ? ', including the permission you gave earlier' : '') +
+        '. If you turn Analytics on and save, or select “Accept all”, we will treat that as your own choice for this website while the signal is on.' : '';
+      if (banner) banner.hidden = true;
       if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); }
       else { dialog.setAttribute('open', ''); }
       d.getElementById('mrcc-analytics').focus();
@@ -214,7 +262,9 @@
   function closeDialog() {
     if (!dialog) return;
     if (typeof dialog.close === 'function' && dialog.open) dialog.close(); else dialog.removeAttribute('open');
+    if (!state.decided && bannerNeeded) { if (banner) banner.hidden = false; else showBanner(); }
     var target = lastFocus && d.contains(lastFocus) && lastFocus !== d.body ? lastFocus : null;
+    if (!target && banner && !banner.hidden) target = banner.querySelector('[data-mrcc="manage"]');
     if (target) target.focus();
   }
 
@@ -222,6 +272,7 @@
     var b = e.target.closest ? e.target.closest('[data-mrcc]') : null;
     if (!b) return;
     var act = b.getAttribute('data-mrcc');
+    if (act === 'manage') { openDialog(); return; }
     if (act === 'close') { closeDialog(); return; }
     var c = act === 'accept' ? { analytics: true, advertising: false }
           : act === 'reject' ? { analytics: false, advertising: false }
@@ -426,9 +477,10 @@
     if (focusTarget) focusTarget.focus();
   });
 
-  /* ---------- phone / email link measurement ---------- */
-  // GA4 enhanced measurement only records outbound http(s) links (e.g. WhatsApp via the
-  // existing "whatsapp_click" setup). tel: and mailto: links need explicit events.
+  /* ---------- WhatsApp / phone / email link measurement ---------- */
+  // GA4 enhanced measurement records outbound http(s) links, including WhatsApp links, as
+  // "click" events. tel: and mailto: links need explicit events. An explicit
+  // "whatsapp_click" is sent only when SEND_WHATSAPP_EVENT is true.
   // Sent only when Analytics is allowed and the Google tag is loaded. No number or address
   // is sent; the link is never delayed or blocked.
   function pageType() {
@@ -448,13 +500,14 @@
     if (!a) return;
     var href = a.getAttribute('href') || '', method = null;
     if (/^tel:/i.test(href)) method = 'phone';
+    else if (SEND_WHATSAPP_EVENT && /^(https?:\/\/(wa\.me|api\.whatsapp\.com)\/|whatsapp:)/i.test(href)) method = 'whatsapp';
     else if (/^mailto:/i.test(href) || href.indexOf('/cdn-cgi/l/email-protection') !== -1) method = 'email';
     if (!method) return;
     var now = Date.now();
     if (lastContact.el === a && now - lastContact.t < 1000) return;   // one event per click
     lastContact = { el: a, t: now };
-    var loc = a.closest('header, nav') ? 'header' : a.closest('footer') ? 'footer' : 'content';
-    w.gtag('event', method === 'phone' ? 'phone_click' : 'email_click', {
+    var loc = a.closest('.wa-float') ? 'floating_button' : a.closest('header, nav') ? 'header' : a.closest('footer') ? 'footer' : 'content';
+    w.gtag('event', method + '_click', {
       contact_method: method, cta_location: loc, page_type: pageType()
     });
   }, true);
@@ -479,19 +532,27 @@
 
   /* ---------- start ---------- */
   var saved = readChoice();
-  if (saved) {
+  if (saved && GPC && saved.analytics && !saved.gpc) {
+    // GPC is now on, but the stored acceptance was given without it: do not apply it.
+    // Analytics stays off and no banner is shown; the stored choice is kept unchanged, so it
+    // applies again if the signal is turned off. The visitor can opt in via Cookie Settings.
+    state.decided = true;
+    gpcOverride = true;
+  } else if (saved) {
     state.decided = true;          // an earlier choice is respected in every country
     apply(saved, false);
   } else {
     detectCountry().then(function (cc) {
       if (state.decided) return;   // the visitor chose in the meantime
-      var gpc = navigator.globalPrivacyControl === true;
-      if (cc && !gpc && AUTO_ANALYTICS_REGIONS.indexOf(cc) !== -1) {
-        autoActive = true;         // consent not required here; nothing is written to storage
+      if (GPC) return;             // GPC: Analytics stays off, no banner; opt-in via Cookie Settings
+      if (cc && AUTO_ANALYTICS_REGIONS.indexOf(cc) !== -1) {
+        autoActive = true;         // prior consent not required here; nothing is written to storage
         apply({ analytics: true, advertising: false }, false);
+      } else if (SHOW_BANNER_FOR_CONSENT) {
+        bannerNeeded = true;       // consent required or not yet assessed, or country unknown
+        showBanner();
       }
-      // Otherwise: consent required or uncertain, country unknown, or GPC. Analytics stays
-      // off and no banner is shown; the visitor can opt in via "Cookie Settings".
+      // Otherwise Analytics stays off; the visitor can opt in via "Cookie Settings".
     });
   }
   if (location.hash === '#cookie-settings') openDialog();
