@@ -166,6 +166,16 @@
         .kpi-section { margin-top: -60px; margin-bottom: 80px; position: relative; z-index: 10; }
         .kpi-card { background: var(--card-bg); border: 1px solid var(--gold); padding: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
         .kpi-num { font-size: var(--mr-fs-stat); color: var(--gold); font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-weight: 700; line-height: var(--mr-lh-stat); }
+        .kpi-note { grid-column: 1 / -1; margin: 0; color: #aaa; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
+        .rq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 25px; align-items: stretch; }
+        .rq-card { background: var(--card-bg); border: 1px solid rgba(197, 160, 89, 0.25); padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+        .rq-rating { margin: 0; color: var(--gold); font-size: var(--mr-fs-label); letter-spacing: var(--mr-ls-label); text-transform: uppercase; }
+        .rq-card blockquote { margin: 0; }
+        .rq-card blockquote p { margin: 0; color: #ddd; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
+        .rq-note { margin: 0; color: #aaa; font-size: var(--mr-fs-small); font-style: italic; }
+        .rq-meta { margin: auto 0 0; color: #aaa; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
+        .rq-meta strong { color: #fff; }
+        .rq-meta a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
         .kpi-item p { text-transform: uppercase; letter-spacing: var(--mr-ls-label); font-size: var(--mr-fs-label); color: #888; }
 
         /* --- Platform CTAs --- */
@@ -249,9 +259,10 @@
 
         <section class="kpi-section">
             <div class="kpi-card text-center">
-                <div class="kpi-item"><div class="kpi-num">5.0</div><p>Average Guest Rating</p></div>
-                <div class="kpi-item"><div class="kpi-num">84</div><p>Guest Reviews</p></div>
+                <div class="kpi-item"><div class="kpi-num">5.0</div><p>Rating on Google &amp; Tripadvisor</p></div>
+                <div class="kpi-item"><div class="kpi-num">84</div><p>Reviews &amp; Recommendations</p></div>
                 <div class="kpi-item"><div class="kpi-num">300+</div><p>Private Tours Completed</p></div>
+                <p class="kpi-note">As of December 2026: 84 reviews and recommendations across Google, Tripadvisor and Facebook, all five-star or recommended. Tour count as of November 2026.</p>
             </div>
         </section>
 
@@ -260,8 +271,61 @@
             <p class="rv-lead">The reviews below are screenshots of public reviews and recommendations shared on Google, Tripadvisor and Facebook. Select any review to open the full-size screenshot, or visit our profiles to read more.</p>
             <div class="platform-ctas">
                 <a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer" class="btn-platform">Tripadvisor Profile<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <a href="https://www.google.com/maps?cid=0x145839715e259693:0x4fb96052d7da875b" target="_blank" rel="noopener noreferrer" class="btn-platform">Google Reviews<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://www.google.com/maps?cid=5744728708612786011" target="_blank" rel="noopener noreferrer" class="btn-platform">Google Reviews<span class="visually-hidden"> (opens in a new tab)</span></a>
                 <a href="https://www.facebook.com/mmernaguide/reviews/" target="_blank" rel="noopener noreferrer" class="btn-platform">Facebook Page<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+        </section>
+
+        <section class="rv-section" aria-labelledby="quotes-heading">
+            <h2 id="quotes-heading" class="playfair gold-text rv-h2">In Our Guests' Words</h2>
+            <p class="rv-lead">Short excerpts copied word for word from public reviews and recommendations. Names are shown as they appear on each platform, locations only where the reviewer's profile states one, and "…" marks shortened text. Facebook uses recommendations rather than star ratings.</p>
+            <div class="rq-grid">
+                <article class="rq-card">
+                    <p class="rq-rating"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">Rated 5 out of 5</span> Tripadvisor review</p>
+                    <blockquote><p>“… we were really excited to take the day trip to Dahshur, Saqqara and Memphis to see where it all began. … She is a wonderful story teller and completely immerses you in the historical stories she unfolds in gradual layers. …”</p></blockquote>
+                    <p class="rq-meta"><strong>Anwesha R</strong> · Bengaluru, India (Tripadvisor profile)<br>Written 20 Dec 2025 · <a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer">View on Tripadvisor<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </article>
+                <article class="rq-card">
+                    <p class="rq-rating"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">Rated 5 out of 5</span> Tripadvisor review</p>
+                    <blockquote><p>“Travelling to Cairo as a solo female traveler felt a little intimidating at first, but Merna and Mostafa immediately put me at ease. … The logistics of the entire trip were seamless, with just the right balance of structure and flexibility. …”</p></blockquote>
+                    <p class="rq-meta"><strong>Levina</strong> · Doha, Qatar (Tripadvisor profile)<br>Written 7 Dec 2025 · <a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer">View on Tripadvisor<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </article>
+                <article class="rq-card">
+                    <p class="rq-rating"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">Rated 5 out of 5</span> Tripadvisor review</p>
+                    <blockquote><p>“… Merna is a fantastic guide, speaks fluent English and feels good about what you expect as a tourist in Cairo. Also took beautiful pictures of us with the monuments in the background. …”</p></blockquote>
+                    <p class="rq-note">Automatically translated by Tripadvisor</p>
+                    <p class="rq-meta"><strong>karolien_desmet</strong> · Leuven, Belgium (Tripadvisor profile)<br>Written 22 Nov 2025 · <a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer">View on Tripadvisor<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </article>
+                <article class="rq-card">
+                    <p class="rq-rating"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">Rated 5 out of 5</span> Tripadvisor review</p>
+                    <blockquote><p>“… Merna is wonderful and has a lot of very interesting information. Egypt is beautiful and all the monuments are wonderful.”</p></blockquote>
+                    <p class="rq-meta"><strong>Emma K</strong><br>Written 5 Jan 2026 · <a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer">View on Tripadvisor<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </article>
+                <article class="rq-card">
+                    <p class="rq-rating"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">Rated 5 out of 5</span> Google review</p>
+                    <blockquote><p>“… At the pyramids, she took the time to explain everything I wanted to know and shared so many fascinating details. … Thanks to her, the entire day felt smooth, relaxed, and very special. …”</p></blockquote>
+                    <p class="rq-meta"><strong>Leontien Reijmers</strong><br><a href="https://www.google.com/maps?cid=5744728708612786011" target="_blank" rel="noopener noreferrer">View on Google<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </article>
+                <article class="rq-card">
+                    <p class="rq-rating"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">Rated 5 out of 5</span> Google review</p>
+                    <blockquote><p>“We had a wonderful experience with our guide Merna. She spoke very good English and did everything she could to meet our needs and adapt to our pace. … Communication and organization via WhatsApp were pleasant, clear, and well organized, with great advice throughout. …”</p></blockquote>
+                    <p class="rq-meta"><strong>Amandine rs</strong><br><a href="https://www.google.com/maps?cid=5744728708612786011" target="_blank" rel="noopener noreferrer">View on Google<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </article>
+                <article class="rq-card">
+                    <p class="rq-rating"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">Rated 5 out of 5</span> Google review</p>
+                    <blockquote><p>“Merna was extremely thoughtful, introducing us many local cultural facts and historical details that were previously unknown to us. …”</p></blockquote>
+                    <p class="rq-meta"><strong><span lang="zh">崔以达</span></strong><br><a href="https://www.google.com/maps?cid=5744728708612786011" target="_blank" rel="noopener noreferrer">View on Google<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </article>
+                <article class="rq-card">
+                    <p class="rq-rating">Facebook recommendation</p>
+                    <blockquote><p>“One of most enjoyable and informative times of my life with Merna as my tour guide”</p></blockquote>
+                    <p class="rq-meta"><strong>Luke Kittell</strong><br>16 Aug 2025 · <a href="https://www.facebook.com/mmernaguide/reviews/" target="_blank" rel="noopener noreferrer">View on Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </article>
+                <article class="rq-card">
+                    <p class="rq-rating">Facebook recommendation</p>
+                    <blockquote><p>“Merna is absolutely amazing. My second time booking with her. She is so personable, very charming, very knowledgeable of the hystory. She genuinely loves what she does. …”</p></blockquote>
+                    <p class="rq-meta"><strong>Ceita Walker</strong><br>16 Aug 2025 · <a href="https://www.facebook.com/mmernaguide/reviews/" target="_blank" rel="noopener noreferrer">View on Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </article>
             </div>
         </section>
 
