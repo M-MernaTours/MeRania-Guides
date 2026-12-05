@@ -177,13 +177,9 @@
         .rv-section { margin-bottom: 80px; }
         .rv-h2 { font-size: var(--mr-fs-h2); text-align: center; margin-bottom: 20px; line-height: var(--mr-lh-h2); }
         .rv-lead { color: #aaa; max-width: var(--mr-measure); margin: 0 auto 35px; line-height: var(--mr-lh-body); text-align: center; font-size: var(--mr-fs-body); }
-        .rv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; align-items: start; }
-        .rv-grid-wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
-        .rv-item { margin: 0; }
         .rv-shot { display: block; background: #fff; border: 1px solid rgba(197, 160, 89, 0.25); padding: 8px; transition: var(--transition); }
         .rv-shot:hover, .rv-shot:focus-visible { border-color: var(--gold); }
         .rv-shot img { display: block; max-width: 100%; width: auto; height: auto; margin: 0 auto; }
-        .rv-item figcaption { margin-top: 10px; font-size: var(--mr-fs-label); letter-spacing: var(--mr-ls-label); text-transform: uppercase; color: var(--gold); text-align: center; }
         .rv-cta { text-align: center; padding: 60px 0 100px; border-top: 1px solid rgba(197, 160, 89, 0.15); }
 
         /* --- Footer (Unified) --- */
@@ -218,8 +214,41 @@
         }
         /* Typography Phase 5: shared tokens for elements that had no rule of their own */
         .rv-hero > p { font-size: var(--mr-fs-lead); line-height: var(--mr-lh-lead); }
+
+        /* Reviews as text */
+        .rv-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 25px; align-items: start; }
+        .rv-cards-single { max-width: 760px; margin: 0 auto; grid-template-columns: 1fr; }
+        .rv-card { background: var(--card-bg); border: 1px solid rgba(197, 160, 89, 0.25); border-top: 3px solid var(--gold); padding: 28px 26px 22px; }
+        .rv-card[hidden] { display: none; }
+        .rv-card-head { margin-bottom: 14px; }
+        .rv-name { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--white); font-size: 1.3rem; line-height: 1.3; margin: 0 0 6px; }
+        .rv-meta { color: #b5b5b5; font-size: 0.85rem; line-height: 1.6; margin: 0 0 8px; }
+        .rv-src { color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.78rem; }
+        .rv-stars { color: var(--gold); font-size: 1.15rem; letter-spacing: 3px; margin: 0; }
+        .rv-rec { color: var(--gold); font-size: 0.85rem; margin: 0; }
+        .rv-title { color: var(--white); font-weight: 600; margin: 0 0 10px; }
+        .rv-text { margin: 0; color: #dcdcdc; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
+        .rv-text p { margin: 0 0 12px; }
+        .rv-text[lang="ar"] { font-family: Tahoma, Arial, sans-serif; font-size: 1.05rem; text-align: right; }
+        .rv-note { color: #a8a8a8; font-size: 0.82rem; font-style: normal; }
+        .rv-translation { border-left: 2px solid rgba(197, 160, 89, 0.4); padding-left: 14px; margin: 4px 0 12px; color: #c8c8c8; }
+        .rv-translation p { margin: 0 0 8px; line-height: var(--mr-lh-body); }
+        .rv-card-foot { border-top: 1px solid #2a2a2a; margin-top: 10px; padding-top: 12px; font-size: 0.85rem; color: #a8a8a8; }
+        .rv-card-foot p { margin: 0 0 6px; }
+        .rv-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+        .rv-links a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; min-height: 24px; display: inline-block; }
+        .rv-links a:hover, .rv-links a:focus-visible { color: #e3c47e; }
+        .rv-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: -40px 0 35px; }
+        .rv-filters[hidden] { display: none; }
+        .rv-filters button { min-height: 44px; padding: 8px 18px; background: transparent; color: var(--gold); border: 1px solid var(--gold); font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-size: 0.85rem; letter-spacing: 1px; cursor: pointer; }
+        .rv-filters button[aria-pressed="true"] { background: var(--gold); color: #000; }
+        .rv-filters button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+        .rv-shot-box { margin-top: 10px; }
+        .rv-shot-box summary { cursor: pointer; color: var(--gold); min-height: 24px; text-decoration: underline; text-underline-offset: 3px; }
+        .rv-shot-box summary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+        .rv-shot-box .rv-shot { margin-top: 12px; }
+        @media (max-width: 600px) { .rv-card { padding: 22px 18px 18px; } .rv-filters { margin-top: -50px; } }
     </style>
-</head>
 <body>
 
     <header class="main-header">
@@ -257,95 +286,157 @@
 
         <section class="rv-section" aria-labelledby="experiences-heading">
             <h2 id="experiences-heading" class="playfair gold-text rv-h2">Guest Experiences</h2>
-            <p class="rv-lead">The reviews below are screenshots of public reviews and recommendations shared on Google, Tripadvisor and Facebook. Select any review to open the full-size screenshot, or visit our profiles to read more.</p>
+            <p class="rv-lead">Reviews from travelers who toured Egypt with us, quoted word for word from their public reviews on Tripadvisor, Google and Facebook. Names are shortened to protect guests’ privacy. Each review links to our profile on that site, and most include a screenshot of the original review.</p>
             <div class="platform-ctas">
-                <a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer" class="btn-platform">Tripadvisor Profile<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <a href="https://www.google.com/maps?cid=0x145839715e259693:0x4fb96052d7da875b" target="_blank" rel="noopener noreferrer" class="btn-platform">Google Reviews<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <a href="https://www.facebook.com/mmernaguide/reviews/" target="_blank" rel="noopener noreferrer" class="btn-platform">Facebook Page<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer" class="btn-platform">Tripadvisor Profile <span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://www.google.com/maps?cid=0x145839715e259693:0x4fb96052d7da875b" target="_blank" rel="noopener noreferrer" class="btn-platform">Google Reviews <span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://www.facebook.com/mmernaguide/reviews/" target="_blank" rel="noopener noreferrer" class="btn-platform">Facebook Page <span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+            <div class="rv-filters" role="group" aria-label="Show reviews from" hidden>
+                <button type="button" data-filter="all" aria-pressed="true">All (10)</button><button type="button" data-filter="tripadvisor" aria-pressed="false">Tripadvisor (4)</button><button type="button" data-filter="google" aria-pressed="false">Google (3)</button><button type="button" data-filter="facebook" aria-pressed="false">Facebook (3)</button>
+            </div>
+            <p class="visually-hidden" id="rv-status" role="status" aria-live="polite"></p>
+            <!-- To add a review: copy one <article class="rv-card"> block, paste it, and fill in only verified details (no invented dates, locations or ratings). -->
+            <div class="rv-cards">
+                <article class="rv-card" data-source="tripadvisor" aria-labelledby="rv-T1">
+                    <!-- T1 -->
+                    <header class="rv-card-head">
+                        <h3 id="rv-T1" class="rv-name">Anwesha R</h3>
+                        <p class="rv-meta"><span class="rv-src rv-src-tripadvisor">Tripadvisor</span> · <span>Bengaluru, India <span class="rv-note">(Tripadvisor profile)</span></span> · <span>Written <time datetime="2025-12-20">December 20, 2025</time></span></p>
+                        <p class="rv-stars" role="img" aria-label="Rated 5 out of 5 on Tripadvisor">★★★★★</p>
+                    </header>
+                    <p class="rv-title">Where it all Started with Merna ❤️</p>
+                    <blockquote class="rv-text"><p>Having visited the Great Pyramid the day before with no guide, we were really excited to take the day trip to Dahshur, Saqqara and Memphis to see where it all began. I got to know about Merna from another fellow traveller and I’m so glad I decided to look no further. Merna brought with her the cutest smile and vivacious energy that kept us upbeat throughout the duration of the day trip. She is a wonderful story teller and completely immerses you in the historical stories she unfolds in gradual layers. You’ll realise how knowledgeable she is.</p><p>Thank you, Merna for the wonderful enjoyable experience. The arrangement was equally comfortable.</p><p>I urge everyone to contact Merna if you want a great English-speaking guide who will make you feel like a friend and not just another customer.</p></blockquote>
+                    
+                    <footer class="rv-card-foot"><p>Visited December 2025 · Couples</p><p class="rv-links"><a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer">See our Tripadvisor reviews <span class="visually-hidden"> (opens in a new tab)</span></a></p><details class="rv-shot-box"><summary>View the original review screenshot</summary><a class="rv-shot" href="/tripadvisor-review-egypt-tour-1.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot (opens in a new tab)"><img src="/tripadvisor-review-egypt-tour-1.webp" alt="Five-star Tripadvisor review of a day trip to Dahshur, Saqqara and Memphis with guide Merna" width="646" height="451" loading="lazy" decoding="async"></a></details></footer>
+                </article>
+                <article class="rv-card" data-source="tripadvisor" aria-labelledby="rv-T5">
+                    <!-- T5 -->
+                    <header class="rv-card-head">
+                        <h3 id="rv-T5" class="rv-name">Levina</h3>
+                        <p class="rv-meta"><span class="rv-src rv-src-tripadvisor">Tripadvisor</span> · <span>Doha, Qatar <span class="rv-note">(Tripadvisor profile)</span></span> · <span>Written <time datetime="2025-12-07">December 7, 2025</time></span></p>
+                        <p class="rv-stars" role="img" aria-label="Rated 5 out of 5 on Tripadvisor">★★★★★</p>
+                    </header>
+                    <p class="rv-title">Great experience for sole female travelers</p>
+                    <blockquote class="rv-text"><p>Travelling to Cairo as a solo female traveler felt a little intimidating at first, but Merna and Mostafa immediately put me at ease. Merna’s passion for Egyptian culture and history is truly infectious—her storytelling is captivating and brought every place to life.</p><p>The logistics of the entire trip were seamless, with just the right balance of structure and flexibility.</p><p>Thank you, Merna and Mostafa, for an unforgettable experience!</p></blockquote>
+                    
+                    <footer class="rv-card-foot"><p>Visited December 2025 · Solo</p><p class="rv-links"><a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer">See our Tripadvisor reviews <span class="visually-hidden"> (opens in a new tab)</span></a></p><details class="rv-shot-box"><summary>View the original review screenshot</summary><a class="rv-shot" href="/tripadvisor-review-egypt-tour-5.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot (opens in a new tab)"><img src="/tripadvisor-review-egypt-tour-5.webp" alt="Five-star Tripadvisor review titled 'Great experience for sole female travelers'" width="639" height="372" loading="lazy" decoding="async"></a></details></footer>
+                </article>
+                <article class="rv-card" data-source="tripadvisor" aria-labelledby="rv-T4">
+                    <!-- T4 -->
+                    <header class="rv-card-head">
+                        <h3 id="rv-T4" class="rv-name">Karolien D.</h3>
+                        <p class="rv-meta"><span class="rv-src rv-src-tripadvisor">Tripadvisor</span> · <span>Leuven, Belgium <span class="rv-note">(Tripadvisor profile)</span></span> · <span>Written <time datetime="2025-11-22">November 22, 2025</time></span></p>
+                        <p class="rv-stars" role="img" aria-label="Rated 5 out of 5 on Tripadvisor">★★★★★</p>
+                    </header>
+                    <p class="rv-title">Fantastic guide in Cairo!</p>
+                    <blockquote class="rv-text"><p>Small in stature but great in her knowledge and enthusiasm. Merna is a fantastic guide, speaks fluent English and feels good about what you expect as a tourist in Cairo. Also took beautiful pictures of us with the monuments in the background.</p><p>Absolutely recommended!</p></blockquote>
+                    <p class="rv-note">Translated automatically by Tripadvisor.</p>
+                    <footer class="rv-card-foot"><p>Visited November 2025 · Couples</p><p class="rv-links"><a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer">See our Tripadvisor reviews <span class="visually-hidden"> (opens in a new tab)</span></a></p><details class="rv-shot-box"><summary>View the original review screenshot</summary><a class="rv-shot" href="/tripadvisor-review-egypt-tour-4.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot (opens in a new tab)"><img src="/tripadvisor-review-egypt-tour-4.webp" alt="Five-star Tripadvisor review titled 'Fantastic guide in Cairo!'" width="643" height="304" loading="lazy" decoding="async"></a></details></footer>
+                </article>
+                <article class="rv-card" data-source="tripadvisor" aria-labelledby="rv-T3">
+                    <!-- T3 -->
+                    <header class="rv-card-head">
+                        <h3 id="rv-T3" class="rv-name">Emma K</h3>
+                        <p class="rv-meta"><span class="rv-src rv-src-tripadvisor">Tripadvisor</span> · <span>Written <time datetime="2026-01-05">January 5, 2026</time></span></p>
+                        <p class="rv-stars" role="img" aria-label="Rated 5 out of 5 on Tripadvisor">★★★★★</p>
+                    </header>
+                    <p class="rv-title">Merna is wonderful</p>
+                    <blockquote class="rv-text"><p>Very good 👍 Merna is wonderful and has a lot of very interesting information. Egypt is beautiful and all the monuments are wonderful.</p></blockquote>
+                    
+                    <footer class="rv-card-foot"><p>Visited December 2025 · Friends</p><p class="rv-links"><a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer">See our Tripadvisor reviews <span class="visually-hidden"> (opens in a new tab)</span></a></p><details class="rv-shot-box"><summary>View the original review screenshot</summary><a class="rv-shot" href="/tripadvisor-review-egypt-tour-3.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot (opens in a new tab)"><img src="/tripadvisor-review-egypt-tour-3.webp" alt="Five-star Tripadvisor review titled 'Merna is wonderful', with the company's reply" width="636" height="307" loading="lazy" decoding="async"></a></details></footer>
+                </article>
+                <article class="rv-card" data-source="google" aria-labelledby="rv-G1">
+                    <!-- G1 -->
+                    <header class="rv-card-head">
+                        <h3 id="rv-G1" class="rv-name">Leontien R.</h3>
+                        <p class="rv-meta"><span class="rv-src rv-src-google">Google</span></p>
+                        <p class="rv-stars" role="img" aria-label="Rated 5 out of 5 on Google">★★★★★</p>
+                    </header>
+                    
+                    <blockquote class="rv-text"><p>Amazing Cairo Experience with a fantastic Guide!</p><p>I recently joined an excursion to Cairo and had an unforgettable day. My guide Mira was absolutely wonderful, friendly, knowledgeable, and incredibly passionate about Egypt’s history. At the pyramids, she took the time to explain everything I wanted to know and shared so many fascinating details.</p><p>Afterwards, we visited the new Egyptian Museum, which I had been looking forward to for a long time. She gave me a beautiful tour there as well, highlighting all the important pieces.</p><p>Thanks to her, the entire day felt smooth, relaxed, and very special. I learned so much and felt truly taken care of from start to finish.</p><p>Highly recommended for anyone visiting Cairo! Mirna made my trip unforgettable and she took a lot of funny pictures too as a nice memory!</p></blockquote>
+                    
+                    <footer class="rv-card-foot"><p class="rv-links"><a href="https://www.google.com/maps?cid=0x145839715e259693:0x4fb96052d7da875b" target="_blank" rel="noopener noreferrer">See our Google reviews <span class="visually-hidden"> (opens in a new tab)</span></a></p><details class="rv-shot-box"><summary>View the original review screenshot</summary><a class="rv-shot" href="/google-review-egypt-tour-guide-1.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot (opens in a new tab)"><img src="/google-review-egypt-tour-guide-1.webp" alt="Five-star Google review praising guide Merna on a Cairo day trip to the pyramids and the new Egyptian Museum" width="364" height="476" loading="lazy" decoding="async"></a></details></footer>
+                </article>
+                <article class="rv-card" data-source="google" aria-labelledby="rv-G2">
+                    <!-- G2 -->
+                    <header class="rv-card-head">
+                        <h3 id="rv-G2" class="rv-name">Amandine R.</h3>
+                        <p class="rv-meta"><span class="rv-src rv-src-google">Google</span></p>
+                        <p class="rv-stars" role="img" aria-label="Rated 5 out of 5 on Google">★★★★★</p>
+                    </header>
+                    
+                    <blockquote class="rv-text"><p>We had a wonderful experience with our guide Merna. She spoke very good English and did everything she could to meet our needs and adapt to our pace. The driver was also very smooth and professional. Communication and organization via WhatsApp were pleasant, clear, and well organized, with great advice throughout. I highly recommend this tour guide !</p></blockquote>
+                    
+                    <footer class="rv-card-foot"><p class="rv-links"><a href="https://www.google.com/maps?cid=0x145839715e259693:0x4fb96052d7da875b" target="_blank" rel="noopener noreferrer">See our Google reviews <span class="visually-hidden"> (opens in a new tab)</span></a></p><details class="rv-shot-box"><summary>View the original review screenshot</summary><a class="rv-shot" href="/google-review-egypt-tour-guide-2.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot (opens in a new tab)"><img src="/google-review-egypt-tour-guide-2.webp" alt="Five-star Google review praising guide Merna's English, flexibility and WhatsApp communication" width="338" height="388" loading="lazy" decoding="async"></a></details></footer>
+                </article>
+                <article class="rv-card" data-source="google" aria-labelledby="rv-G3">
+                    <!-- G3 -->
+                    <header class="rv-card-head">
+                        <h3 id="rv-G3" class="rv-name">Google reviewer</h3>
+                        <p class="rv-meta"><span class="rv-src rv-src-google">Google</span></p>
+                        <p class="rv-stars" role="img" aria-label="Rated 5 out of 5 on Google">★★★★★</p>
+                    </header>
+                    
+                    <blockquote class="rv-text"><p>Merna was extremely thoughtful, introducing us many local cultural facts and historical details that were previously unknown to us. We are truly grateful for her company. She bears a striking resemblance to a renowned Chinese singer named G.E.M. Tang.</p><p>Hope to see her again soon in the near future!</p></blockquote>
+                    
+                    <footer class="rv-card-foot"><p class="rv-links"><a href="https://www.google.com/maps?cid=0x145839715e259693:0x4fb96052d7da875b" target="_blank" rel="noopener noreferrer">See our Google reviews <span class="visually-hidden"> (opens in a new tab)</span></a></p><details class="rv-shot-box"><summary>View the original review screenshot</summary><a class="rv-shot" href="/google-review-egypt-tour-guide-3.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot (opens in a new tab)"><img src="/google-review-egypt-tour-guide-3.webp" alt="Five-star Google review thanking Merna for sharing local culture and historical details, with two trip photos" width="370" height="488" loading="lazy" decoding="async"></a></details></footer>
+                </article>
+                <article class="rv-card" data-source="facebook" aria-labelledby="rv-F1">
+                    <!-- F1 -->
+                    <header class="rv-card-head">
+                        <h3 id="rv-F1" class="rv-name">Benan Z.</h3>
+                        <p class="rv-meta"><span class="rv-src rv-src-facebook">Facebook</span> · <span>Posted <time datetime="2025-10-31">October 31, 2025</time></span></p>
+                        <p class="rv-rec">Recommends on Facebook</p>
+                    </header>
+                    
+                    <blockquote class="rv-text" lang="ar" dir="rtl"><p>كانت رحلتنا في مصر رائعة بفضل المرشدة ميرنا. تتميز بمعرفة واسعة بتاريخ مصر وأماكنها السياحية، وكانت دائمًا متعاونة، مبتسمة، وتهتم بجميع تفاصيل الرحلة لتضمن راحتنا واستمتاعنا. أنصح بشدة بالتعامل معها لأي شخص يرغب في زيارة مصر</p><p>عسولة تدخل القلب بسرعة الصاروخ 🚀</p></blockquote>
+                    <div class="rv-translation"><p class="rv-note">Our translation from Arabic:</p><p>Our trip in Egypt was wonderful thanks to our guide Merna. She has a wide knowledge of Egypt’s history and tourist sites, and she was always helpful and smiling, and took care of every detail of the trip to make sure we were comfortable and enjoyed ourselves. I highly recommend her to anyone who wants to visit Egypt.</p><p>So sweet, she wins your heart at rocket speed 🚀</p></div>
+                    <footer class="rv-card-foot"><p class="rv-links"><a href="https://www.facebook.com/mmernaguide/reviews/" target="_blank" rel="noopener noreferrer">See our Facebook reviews <span class="visually-hidden"> (opens in a new tab)</span></a></p><details class="rv-shot-box"><summary>View the original review screenshot</summary><a class="rv-shot" href="/facebook-review-egypt-tour-1.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot (opens in a new tab)"><img src="/facebook-review-egypt-tour-1.webp" alt="Facebook recommendation written in Arabic praising guide Merna, with a group photo of travelers" width="478" height="495" loading="lazy" decoding="async"></a></details></footer>
+                </article>
+                <article class="rv-card" data-source="facebook" aria-labelledby="rv-F3">
+                    <!-- F3 -->
+                    <header class="rv-card-head">
+                        <h3 id="rv-F3" class="rv-name">Ceita W.</h3>
+                        <p class="rv-meta"><span class="rv-src rv-src-facebook">Facebook</span> · <span>Posted <time datetime="2025-08-16">August 16, 2025</time></span></p>
+                        <p class="rv-rec">Recommends on Facebook</p>
+                    </header>
+                    
+                    <blockquote class="rv-text"><p>Merna is absolutely amazing. My second time booking with her. She is so personable, very charming, very knowledgeable of the hystory. She genuinely loves what she does. I have had the most amazing experience with her EVERYTIME. She is reliable affordable.and  I plan to keep coming back and booking with her. We did trains, we went to Cairo marketplace. She knows all of the vendors she will show you where all the secret spots are to get good deals and bargains like she is a sweetheart... book with her you will not be disappointed.</p></blockquote>
+                    
+                    <footer class="rv-card-foot"><p class="rv-links"><a href="https://www.facebook.com/mmernaguide/reviews/" target="_blank" rel="noopener noreferrer">See our Facebook reviews <span class="visually-hidden"> (opens in a new tab)</span></a></p></footer>
+                </article>
+                <article class="rv-card" data-source="facebook" aria-labelledby="rv-F2">
+                    <!-- F2 -->
+                    <header class="rv-card-head">
+                        <h3 id="rv-F2" class="rv-name">Luke K.</h3>
+                        <p class="rv-meta"><span class="rv-src rv-src-facebook">Facebook</span> · <span>Posted <time datetime="2025-08-16">August 16, 2025</time></span></p>
+                        <p class="rv-rec">Recommends on Facebook</p>
+                    </header>
+                    
+                    <blockquote class="rv-text"><p>One of most enjoyable and informative times of my life with Merna as my tour guide</p></blockquote>
+                    
+                    <footer class="rv-card-foot"><p class="rv-links"><a href="https://www.facebook.com/mmernaguide/reviews/" target="_blank" rel="noopener noreferrer">See our Facebook reviews <span class="visually-hidden"> (opens in a new tab)</span></a></p></footer>
+                </article>
             </div>
         </section>
 
-        <section class="rv-section" aria-labelledby="google-heading">
-            <h2 id="google-heading" class="playfair gold-text rv-h2">Google Reviews</h2>
-            <div class="rv-grid">
-                <figure class="rv-item">
-                    <a class="rv-shot" href="/google-review-egypt-tour-guide-1.png" target="_blank" rel="noopener" aria-label="Google review (opens the full-size screenshot) (opens in a new tab)">
-                        <img src="/google-review-egypt-tour-guide-1.webp" alt="Five-star Google review praising guide Merna on a Cairo day trip to the pyramids and the new Egyptian Museum" width="364" height="476" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Google review</figcaption>
-                </figure>
-                <figure class="rv-item">
-                    <a class="rv-shot" href="/google-review-egypt-tour-guide-2.png" target="_blank" rel="noopener" aria-label="Google review (opens the full-size screenshot) (opens in a new tab)">
-                        <img src="/google-review-egypt-tour-guide-2.webp" alt="Five-star Google review praising guide Merna's English, flexibility and WhatsApp communication" width="338" height="388" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Google review</figcaption>
-                </figure>
-                <figure class="rv-item">
-                    <a class="rv-shot" href="/google-review-egypt-tour-guide-3.png" target="_blank" rel="noopener" aria-label="Google review (opens the full-size screenshot) (opens in a new tab)">
-                        <img src="/google-review-egypt-tour-guide-3.webp" alt="Five-star Google review thanking Merna for sharing local culture and historical details, with two trip photos" width="370" height="488" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Google review</figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <section class="rv-section" aria-labelledby="tripadvisor-heading">
-            <h2 id="tripadvisor-heading" class="playfair gold-text rv-h2">Tripadvisor Reviews</h2>
-            <div class="rv-grid rv-grid-wide">
-                <figure class="rv-item">
-                    <a class="rv-shot" href="/tripadvisor-review-egypt-tour-1.png" target="_blank" rel="noopener" aria-label="Tripadvisor review (opens the full-size screenshot) (opens in a new tab)">
-                        <img src="/tripadvisor-review-egypt-tour-1.webp" alt="Five-star Tripadvisor review of a day trip to Dahshur, Saqqara and Memphis with guide Merna" width="646" height="451" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Tripadvisor review</figcaption>
-                </figure>
-                <figure class="rv-item">
-                    <a class="rv-shot" href="/tripadvisor-review-egypt-tour-2.png" target="_blank" rel="noopener" aria-label="Tripadvisor review (opens the full-size screenshot) (opens in a new tab)">
-                        <img src="/tripadvisor-review-egypt-tour-2.webp" alt="Five-star Tripadvisor review titled 'Thank you, Mirna, for your professionalism.'" width="622" height="387" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Tripadvisor review</figcaption>
-                </figure>
-                <figure class="rv-item">
-                    <a class="rv-shot" href="/tripadvisor-review-egypt-tour-3.png" target="_blank" rel="noopener" aria-label="Tripadvisor review (opens the full-size screenshot) (opens in a new tab)">
-                        <img src="/tripadvisor-review-egypt-tour-3.webp" alt="Five-star Tripadvisor review titled 'Merna is wonderful', with the company's reply" width="636" height="307" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Tripadvisor review</figcaption>
-                </figure>
-                <figure class="rv-item">
-                    <a class="rv-shot" href="/tripadvisor-review-egypt-tour-4.png" target="_blank" rel="noopener" aria-label="Tripadvisor review (opens the full-size screenshot) (opens in a new tab)">
-                        <img src="/tripadvisor-review-egypt-tour-4.webp" alt="Five-star Tripadvisor review titled 'Fantastic guide in Cairo!'" width="643" height="304" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Tripadvisor review</figcaption>
-                </figure>
-                <figure class="rv-item">
-                    <a class="rv-shot" href="/tripadvisor-review-egypt-tour-5.png" target="_blank" rel="noopener" aria-label="Tripadvisor review (opens the full-size screenshot) (opens in a new tab)">
-                        <img src="/tripadvisor-review-egypt-tour-5.webp" alt="Five-star Tripadvisor review titled 'Great experience for sole female travelers'" width="639" height="372" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Tripadvisor review</figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <section class="rv-section" aria-labelledby="facebook-heading">
-            <h2 id="facebook-heading" class="playfair gold-text rv-h2">Facebook Recommendations</h2>
-            <div class="rv-grid">
-                <figure class="rv-item">
-                    <a class="rv-shot" href="/facebook-review-egypt-tour-1.png" target="_blank" rel="noopener" aria-label="Facebook recommendation (opens the full-size screenshot) (opens in a new tab)">
-                        <img src="/facebook-review-egypt-tour-1.webp" alt="Facebook recommendation written in Arabic praising guide Merna, with a group photo of travelers" width="478" height="495" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Facebook recommendation</figcaption>
-                </figure>
-                <figure class="rv-item">
-                    <a class="rv-shot" href="/facebook-review-egypt-tour-2.png" target="_blank" rel="noopener" aria-label="Facebook recommendation (opens the full-size screenshot) (opens in a new tab)">
-                        <img src="/facebook-review-egypt-tour-2.webp" alt="Facebook recommendation describing a tour with Merna as one of the most enjoyable and informative experiences" width="456" height="345" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Facebook recommendation</figcaption>
-                </figure>
-                <figure class="rv-item">
-                    <a class="rv-shot" href="/facebook-review-egypt-tour-3.png" target="_blank" rel="noopener" aria-label="Facebook recommendation (opens the full-size screenshot) (opens in a new tab)">
-                        <img src="/facebook-review-egypt-tour-3.webp" alt="Facebook recommendation from a returning guest praising Merna, with a photo of a musician playing the guitar" width="472" height="440" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Facebook recommendation</figcaption>
-                </figure>
+        <section class="rv-section" aria-labelledby="business-heading">
+            <h2 id="business-heading" class="playfair gold-text rv-h2">From a Business Client</h2>
+            <p class="rv-lead">This testimonial was written by a client who arranged guiding services for an organization, not by a tourist guest.</p>
+            <div class="rv-cards rv-cards-single">
+                <article class="rv-card" data-source="tripadvisor" aria-labelledby="rv-T2">
+                    <!-- T2 -->
+                    <header class="rv-card-head">
+                        <h3 id="rv-T2" class="rv-name">Hany M.</h3>
+                        <p class="rv-meta"><span class="rv-src rv-src-tripadvisor">Tripadvisor</span> · <span>Egypt <span class="rv-note">(Tripadvisor profile)</span></span> · <span>Written <time datetime="2025-12-21">December 21, 2025</time></span></p>
+                        <p class="rv-stars" role="img" aria-label="Rated 5 out of 5 on Tripadvisor">★★★★★</p>
+                    </header>
+                    <p class="rv-title">Thank you, Mirna, for your professionalism.</p>
+                    <blockquote class="rv-text"><p>As the person who assigned the guiding duties to Mirna, I can confidently vouch for her exceptional professionalism. She handled the project with great dedication and exceeded our expectations. Mirna is not just a guide; she is a reliable professional who knows how to represent an organization with excellence. I am extremely satisfied with her performance and would definitely work with her again.&quot;</p></blockquote>
+                    
+                    <footer class="rv-card-foot"><p>Visited December 2025 · Business</p><p class="rv-links"><a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer">See our Tripadvisor reviews <span class="visually-hidden"> (opens in a new tab)</span></a></p><details class="rv-shot-box"><summary>View the original review screenshot</summary><a class="rv-shot" href="/tripadvisor-review-egypt-tour-2.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot (opens in a new tab)"><img src="/tripadvisor-review-egypt-tour-2.webp" alt="Five-star Tripadvisor review titled 'Thank you, Mirna, for your professionalism.'" width="622" height="387" loading="lazy" decoding="async"></a></details></footer>
+                </article>
             </div>
         </section>
 
@@ -424,5 +515,22 @@
         })();
     </script>
 <script src="/copyright-year.js" defer></script>
+
+    <script>
+        /* Reviews filter: progressive enhancement; without JavaScript every review stays visible. */
+        (function () {
+            var bar = document.querySelector('.rv-filters'); if (!bar) return;
+            var cards = [].slice.call(document.querySelectorAll('.rv-cards:not(.rv-cards-single) .rv-card'));
+            var status = document.getElementById('rv-status');
+            bar.hidden = false;
+            bar.addEventListener('click', function (e) {
+                var b = e.target.closest('button[data-filter]'); if (!b) return;
+                var f = b.getAttribute('data-filter'), n = 0;
+                [].forEach.call(bar.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+                cards.forEach(function (c) { var show = f === 'all' || c.getAttribute('data-source') === f; c.hidden = !show; if (show) n++; });
+                status.textContent = 'Showing ' + n + ' review' + (n === 1 ? '' : 's') + '.';
+            });
+        })();
+    </script>
 </body>
 </html>
