@@ -140,8 +140,10 @@
 }
 
 /* ---------- 7. Floating WhatsApp button ---------- */
-.mr-ds .mr-wa-float { position: fixed; left: 30px; bottom: 30px; width: 62px; height: 62px; z-index: 3900; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #25D366; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4); transition: transform 0.3s ease; }
+.mr-ds .mr-wa-float { position: fixed; left: 30px; bottom: 30px; width: 62px; height: 62px; z-index: 3900; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #25D366; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4); transition: transform 0.3s ease, opacity 0.2s ease, visibility 0.2s; }
 .mr-ds .mr-wa-float:hover { transform: scale(1.08); }
+/* Set by a page script on small screens while the button would cover another control. */
+.mr-ds .mr-wa-float.mr-wa-yield { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (max-width: 768px) {
     .mr-ds .mr-wa-float { left: 20px; bottom: 20px; width: 56px; height: 56px; }
 }
@@ -153,4 +155,115 @@
 
 @media (prefers-reduced-motion: reduce) {
     .mr-ds .mr-nav, .mr-ds .mr-burger span, .mr-ds .mr-btn, .mr-ds .mr-wa-float { transition: none; }
+}
+
+/* =====================================================================
+ * 9. Day-tour template (Phase 4C pilot). Reusable on any tour page that
+ *    opts in with body.mr-ds. Every block is optional: use only the
+ *    blocks a page has real content for.
+ * ===================================================================== */
+
+/* Breadcrumbs */
+.mr-ds .mr-breadcrumbs { padding: 26px 0 12px; color: #8A8A8A; font-size: var(--mr-fs-crumb); letter-spacing: var(--mr-ls-crumb); text-transform: uppercase; }
+.mr-ds .mr-breadcrumbs a { color: var(--mr-text-muted); text-decoration: underline; text-underline-offset: 3px; }
+.mr-ds .mr-breadcrumbs a:hover { color: var(--mr-gold); }
+.mr-ds .mr-breadcrumbs a:focus-visible { outline: 2px solid var(--mr-gold); outline-offset: 3px; }
+
+/* Hero: text + quick facts + booking button beside the main photo */
+.mr-ds .mr-tour-hero { padding: 14px 0 36px; border-bottom: 1px solid rgba(197, 160, 89, 0.16); }
+.mr-ds .mr-hero-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 42px; align-items: center; }
+.mr-ds .mr-kicker { color: var(--mr-gold); font-size: var(--mr-fs-label); font-weight: 600; letter-spacing: var(--mr-ls-kicker); text-transform: uppercase; margin: 0 0 12px; }
+.mr-ds .mr-hero-title { color: var(--mr-gold); font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: var(--mr-fs-h1); line-height: var(--mr-lh-h1); text-wrap: balance; margin: 0 0 18px; }
+.mr-ds .mr-hero-lead { color: #D6D6D6; font-size: var(--mr-fs-lead-hero); line-height: var(--mr-lh-lead); margin: 0 0 24px; max-width: var(--mr-measure); }
+.mr-ds .mr-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.mr-ds .mr-fact { background: var(--mr-surface); border: 1px solid rgba(197, 160, 89, 0.2); border-radius: var(--mr-radius); padding: 14px; min-width: 0; }
+.mr-ds .mr-fact-label { display: block; color: var(--mr-gold); font-size: var(--mr-fs-label); font-weight: 600; letter-spacing: var(--mr-ls-label); text-transform: uppercase; margin-bottom: 5px; }
+.mr-ds .mr-fact-value { display: block; color: var(--mr-text); font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
+.mr-ds .mr-hero-cta { margin-top: 24px; }
+.mr-ds .mr-hero-media { margin: 0; }
+.mr-ds .mr-hero-media img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; border: 1px solid rgba(197, 160, 89, 0.25); border-radius: var(--mr-radius); }
+
+/* Photo strip / gallery */
+.mr-ds .mr-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mr-grid-gap); margin: 36px 0 0; padding: 0; list-style: none; }
+.mr-ds .mr-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--mr-border); border-radius: var(--mr-radius); }
+.mr-ds .mr-pos-45 { object-position: 50% 45%; }
+.mr-ds .mr-pos-70 { object-position: 50% 70%; }
+
+/* Two-column body: content + sticky booking sidebar */
+.mr-ds .mr-tour-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 52px; align-items: start; margin: 56px 0 64px; }
+.mr-ds .mr-tour-content { min-width: 0; }
+.mr-ds .mr-tour-section { margin: 0 0 var(--mr-block-gap); }
+.mr-ds .mr-tour-section:last-child { margin-bottom: 0; }
+.mr-ds .mr-tour-section h2 { color: var(--mr-gold); font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); margin: 0 0 20px; }
+.mr-ds .mr-tour-section p { color: #CFCFCF; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); max-width: var(--mr-measure); margin: 0 0 16px; }
+.mr-ds .mr-tour-section p:last-child { margin-bottom: 0; }
+.mr-ds .mr-tour-section strong { color: #EEEEEE; }
+
+/* Step-by-step itinerary (ordered list inside a card) */
+.mr-ds .mr-steps { list-style: none; margin: 0; padding: 0; }
+.mr-ds .mr-steps li { color: #D0D0D0; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.mr-ds .mr-steps li:first-child { padding-top: 0; }
+.mr-ds .mr-steps li:last-child { padding-bottom: 0; border-bottom: 0; }
+.mr-ds .mr-steps strong { color: var(--mr-gold); }
+
+/* Option / attraction cards */
+.mr-ds .mr-option-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mr-grid-gap); margin-top: 20px; }
+.mr-ds .mr-card-title { color: var(--mr-gold); font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: var(--mr-fs-card); line-height: var(--mr-lh-card); margin: 0 0 10px; }
+.mr-ds .mr-tour-section .mr-card-text, .mr-ds .mr-card-text { color: #C4C4C4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin: 0; }
+
+/* Included / excluded */
+.mr-ds .mr-incl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mr-grid-gap); }
+.mr-ds .mr-tour-section .mr-incl-grid h2 { font-size: var(--mr-fs-card); line-height: var(--mr-lh-card); margin-bottom: 16px; }
+.mr-ds .mr-check-list, .mr-ds .mr-cross-list { list-style: none; margin: 0; padding: 0; }
+.mr-ds .mr-check-list li, .mr-ds .mr-cross-list li { display: flex; align-items: flex-start; gap: 12px; color: #D0D0D0; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-list); margin: 0 0 10px; }
+.mr-ds .mr-check-list li:last-child, .mr-ds .mr-cross-list li:last-child { margin-bottom: 0; }
+.mr-ds .mr-check-list li::before { content: "\2714"; content: "\2714" / ""; color: var(--mr-gold); font-weight: 700; flex-shrink: 0; }
+.mr-ds .mr-cross-list li::before { content: "\2715"; content: "\2715" / ""; color: var(--mr-text-faint); font-weight: 700; flex-shrink: 0; }
+
+/* Label + text panels (good to know, who it suits, why book) */
+.mr-ds .mr-divided > * + * { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.mr-ds .mr-tour-section .mr-divided p { margin-bottom: 0; }
+
+/* In-content booking prompt */
+.mr-ds .mr-cta-box p { margin-bottom: 18px; }
+
+/* Booking sidebar */
+.mr-ds .mr-sidebar { position: sticky; top: 112px; text-align: center; }
+.mr-ds .mr-sidebar-title { color: var(--mr-gold); font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: var(--mr-fs-card); line-height: var(--mr-lh-card); margin: 0 0 12px; }
+.mr-ds .mr-sidebar-text { color: #C2C2C2; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin: 0 0 22px; }
+.mr-ds .mr-trust-list { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: left; }
+.mr-ds .mr-trust-list li { display: flex; align-items: flex-start; gap: 10px; color: #D0D0D0; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin: 0 0 8px; }
+.mr-ds .mr-trust-list li::before { content: "\2713"; content: "\2713" / ""; color: var(--mr-gold); font-weight: 700; flex-shrink: 0; }
+.mr-ds .mr-trust-note { color: #A8A8A8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin: 12px 0 0; text-align: left; }
+
+/* FAQ */
+.mr-ds .mr-faq { border-top: 1px solid #222; }
+.mr-ds .mr-faq-title { color: var(--mr-gold); font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); text-align: center; margin: 0 0 30px; }
+.mr-ds .mr-faq-list { max-width: var(--mr-measure-faq); margin: 0 auto; }
+.mr-ds .mr-faq-item { border-bottom: 1px solid #222; padding: 22px 0; }
+.mr-ds .mr-faq-item h3 { color: var(--mr-gold); font-size: var(--mr-fs-h3); font-weight: 600; line-height: var(--mr-lh-h3); margin: 0 0 10px; }
+.mr-ds .mr-faq-item p { color: #BDBDBD; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin: 0; }
+
+@media (max-width: 992px) {
+    .mr-ds .mr-hero-split, .mr-ds .mr-tour-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .mr-ds .mr-tour-layout { margin: 44px 0 52px; }
+    .mr-ds .mr-sidebar { position: static; }
+    .mr-ds .mr-option-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 768px) {
+    /* Compact hero on small screens: booking button and photo sit higher. */
+    .mr-ds .mr-breadcrumbs { padding: 18px 0 8px; }
+    .mr-ds .mr-tour-hero { padding-top: 8px; }
+    .mr-ds .mr-hero-split { gap: 24px; }
+    .mr-ds .mr-kicker { margin-bottom: 10px; }
+    .mr-ds .mr-hero-title { margin-bottom: 14px; }
+    .mr-ds .mr-hero-lead { margin-bottom: 18px; }
+    .mr-ds .mr-facts { grid-template-columns: minmax(0, 1fr); gap: 0; background: var(--mr-surface); border: 1px solid rgba(197, 160, 89, 0.2); border-radius: var(--mr-radius); }
+    .mr-ds .mr-fact { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 14px; background: none; border: 0; border-radius: 0; }
+    .mr-ds .mr-fact + .mr-fact { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+    .mr-ds .mr-fact-label { margin-bottom: 0; }
+    .mr-ds .mr-hero-cta { margin-top: 18px; }
+    .mr-ds .mr-incl-grid { grid-template-columns: minmax(0, 1fr); }
+    .mr-ds .mr-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
+    .mr-ds .mr-gallery > :first-child { grid-column: 1 / -1; }
 }
