@@ -145,156 +145,28 @@
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 600 900; size-adjust: 100.50%; ascent-override: 104.48%; descent-override: 34.83%; line-gap-override: 9.95%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
         @font-face { font-family: 'Playfair Display Fallback'; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold'); font-weight: 100 900; size-adjust: 105.54%; ascent-override: 102.52%; descent-override: 23.78%; line-gap-override: 0.00%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-        :root { 
-            --gold: #C5A059; --bg-dark: #0F0F0F; --card-bg: #1A1A1A; --white: #FFFFFF; --text-gray: #A0A0A0; --transition: all 0.4s ease; 
-        }
-
+        /* Page base. Components (header, hero, cards, sidebar, FAQ, footer) come from /components.css */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
-        body { background: var(--bg-dark); color: var(--white); overflow-x: hidden; scroll-behavior: smooth; }
-        
-        /* Fixed Gold Links - No Blue */
-        a { color: var(--gold); text-decoration: none; transition: var(--transition); }
-        a:hover { color: var(--white); }
-
-        .playfair { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
-        .container { max-width: 1300px; margin: 0 auto; width: 92%; }
-        
-        /* Navigation */
-        .main-header { background: rgba(15, 15, 15, 0.98); padding: 20px 0; border-bottom: 1px solid rgba(197, 160, 89, 0.1); position: sticky; top: 0; z-index: 4000; }
-        .header-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 50px; display: block; margin-bottom: 7px; }
-        .nav-container { flex-grow: 1; display: flex; justify-content: center; }
-        .nav-menu { list-style: none; display: flex; gap: 30px; }
-        .nav-menu a { color: var(--white); font-size: 0.75rem; white-space: nowrap; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
-
-        .hamburger { display: none; cursor: pointer; background: none; border: none; z-index: 5000; }
-        .hamburger span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.4s; }
-
-        @media (max-width: 992px) {
-            .hamburger { display: block; }
-            .nav-container { position: fixed; right: -100%; top: 0; width: 100%; height: 100vh; background: #0A0A0A; flex-direction: column; justify-content: center; transition: 0.5s; z-index: 4500; visibility: hidden; }
-            .nav-container.active { right: 0; visibility: visible; }
-            .nav-menu { flex-direction: column; align-items: center; gap: 30px; }
-            .nav-menu a { font-size: 1.5rem; }
-            .hamburger.open span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
-            .hamburger.open span:nth-child(2) { opacity: 0; }
-            .hamburger.open span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+        html { overflow-x: clip; scroll-behavior: smooth; }
+        body { background: #0F0F0F; color: #FFFFFF; overflow-x: clip; }
+        a { color: #C5A059; text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #FFFFFF; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #C5A059; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
-
-        /* Page layout */
-        .breadcrumbs { padding: 30px 0 10px; font-size: var(--mr-fs-crumb); color: #7d7d7d; text-transform: uppercase; letter-spacing: var(--mr-ls-crumb); }
-        .breadcrumbs a { text-decoration: underline; text-underline-offset: 3px; }
-        .internal-link { color: var(--gold); text-decoration: underline; font-weight: 600; }
-        .kh-hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 50px; align-items: center; padding: 30px 0 70px; }
-        .kh-hero h1 { font-size: var(--mr-fs-h1); line-height: var(--mr-lh-h1); margin-bottom: 20px; }
-        .kh-lead { color: #bbb; font-size: var(--mr-fs-lead); line-height: var(--mr-lh-lead); margin-bottom: 28px; }
-        .evening-card { border: 1px solid var(--gold); background: rgba(197, 160, 89, 0.07); border-radius: 10px; padding: 24px 26px; margin-bottom: 28px; }
-        .evening-label { display: block; color: var(--gold); font-size: var(--mr-fs-label); font-weight: 600; letter-spacing: var(--mr-ls-label); text-transform: uppercase; }
-        .evening-time { display: block; font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: clamp(1.7rem, 3.5vw, 2.3rem); color: var(--white); margin: 6px 0 8px; }
-        .evening-card p { color: #bbb; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-        .hero-actions.center { justify-content: center; }
-        .btn-gold, .btn-outline { display: inline-block; padding: 15px 30px; font-size: var(--mr-fs-btn); font-weight: var(--mr-fw-btn); letter-spacing: var(--mr-ls-btn); text-transform: uppercase; border-radius: 4px; transition: 0.3s; line-height: var(--mr-lh-btn); }
-        .btn-gold { background: var(--gold); color: #000; }
-        .btn-gold:hover, .btn-gold:focus-visible { background: #fff; color: #000; }
-        .btn-outline { border: 1px solid var(--gold); color: var(--gold); }
-        .btn-outline:hover, .btn-outline:focus-visible { background: var(--gold); color: #000; }
-        .kh-hero-media { margin: 0; }
-        .kh-hero-media img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: cover; object-position: 50% 40%; border-radius: 12px; border: 1px solid rgba(197, 160, 89, 0.25); }
-
-        .kh-section { margin-bottom: 90px; }
-        .kh-narrow { max-width: 820px; margin: 0 auto 40px; }
-        .kh-h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); margin-bottom: 18px; line-height: var(--mr-lh-h2); }
-        .kh-h2.center { text-align: center; margin-bottom: 35px; }
-        .kh-section p, .kh-split p { color: #ccc; line-height: var(--mr-lh-body); font-size: var(--mr-fs-body); margin-bottom: 18px; max-width: var(--mr-measure); }
-        .kh-gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 320px; gap: 16px; }
-        .kh-gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; border: 1px solid #222; transition: border-color 0.3s; }
-        .kh-gallery img:hover { border-color: var(--gold); }
-
-        .kh-split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 50px; align-items: center; margin-bottom: 90px; }
-        .kh-split-rev .kh-split-media { order: 2; }
-        .kh-split-media { margin: 0; }
-        .kh-split-media img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(197, 160, 89, 0.2); }
-
-        .plan-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px; }
-        .plan-card { background: var(--card-bg); border-top: 2px solid var(--gold); border-radius: 0 0 8px 8px; padding: 24px; }
-        .plan-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .kh-section .plan-card p { font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin: 0; color: #bbb; }
-        .plan-card strong { color: #fff; }
-
-        /* Inclusion & Exclusion Lists */
-        .details-flex { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
-        .list-box { background: #151515; padding: 32px; border-radius: 4px; border-left: 3px solid var(--gold); }
-        .list-box h3 { color: var(--gold); margin-bottom: 20px; font-size: var(--mr-fs-h3); text-transform: uppercase; letter-spacing: 2px; line-height: var(--mr-lh-h3); }
-        .list-style { list-style: none; }
-        .list-style li { margin-bottom: 14px; display: flex; align-items: flex-start; gap: 14px; color: #aaa; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); }
-        .inc li::before { content: "✔"; color: var(--gold); font-weight: bold; }
-        .exc li::before { content: "✕"; color: #777; font-weight: bold; }
-
-        /* FAQ Section */
-        .faq-wrap { padding: 80px 0; border-top: 1px solid #222; }
-        .faq-item { border-bottom: 1px solid #222; padding: 25px 0; max-width: var(--mr-measure-faq); margin-left: auto; margin-right: auto; }
-        .faq-item h3 { color: var(--gold); display: block; margin-bottom: 10px; font-size: var(--mr-fs-h3); font-weight: 600; line-height: var(--mr-lh-h3); }
-        .faq-item p { color: #999; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
-
-        .kh-cta { text-align: center; max-width: 900px; margin: 0 auto 100px; padding: 50px 36px; border: 1px solid rgba(197, 160, 89, 0.25); border-radius: 12px; background: rgba(197, 160, 89, 0.05); }
-        .kh-cta h2 { font-size: var(--mr-fs-h2); margin-bottom: 14px; line-height: var(--mr-lh-h2); }
-        .kh-cta p { color: #ccc; line-height: var(--mr-lh-body); margin-bottom: 24px; }
-        .kh-cta .kh-more { margin: 26px 0 0; font-size: var(--mr-fs-body); color: #aaa; }
-        a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-
-        @media (max-width: 1100px) {
-            .plan-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 900px) {
-            .kh-hero, .kh-split { grid-template-columns: 1fr; gap: 30px; }
-            .kh-split-rev .kh-split-media { order: 0; }
-            .kh-hero-media img { max-height: 520px; }
-            .kh-gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 220px; }
-        }
-        @media (max-width: 600px) {
-            .kh-hero { padding-top: 15px; }
-            .kh-hero-media img { max-height: 440px; }
-            .kh-gallery { grid-template-columns: 1fr; grid-auto-rows: 260px; }
-            .plan-grid, .details-flex { grid-template-columns: 1fr; }
-            .kh-split-media img { max-height: 420px; }
-            .kh-cta { padding: 40px 20px; }
-            .btn-gold, .btn-outline { width: 100%; text-align: center; }
-        }
-
-        /* Footer & Copyright Center */
-        .master-footer { background: #050505; padding: 100px 0 40px; border-top: 1px solid var(--gold); }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
-        .footer-head { color: var(--gold); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px; font-weight: 700; }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 15px; }
-        .footer-links a { color: #888; text-decoration: none; font-size: 0.9rem; }
-        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
-        
-        .copyright-center { text-align: center; border-top: 1px solid #222; padding-top: 30px; color: #777; font-size: 0.8rem; letter-spacing: 1px; }
-
-        @media (max-width: 992px) {
-            .footer-grid { grid-template-columns: 1fr; text-align: center; }
-        }
-        .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
-        .wa-float:hover { transform: scale(1.1); }
-        /* Booking assurances (shared trust pattern) */
-        .tb-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 24px auto 0; padding: 0; max-width: 760px; }
-        .tb-row li { display: inline-flex; align-items: baseline; gap: 8px; color: #d8d8d8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-        .tb-row li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; }
-        p.tb-scope { margin: 12px auto 0; max-width: 760px; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); text-align: center; }
-        .tb-scope a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
     </style>
+    <link rel="stylesheet" href="/components.css?v=4">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
-<body>
+<body class="mr-ds">
 
-<header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
-        <nav class="nav-container" id="nav-container" aria-label="Main">
-            <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/" class="active">Our Tours</a></li>
@@ -304,41 +176,41 @@
                 <li><a href="/blogs/">Travel Guide</a></li>
             </ul>
         </nav>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main id="main-content" class="container">
-    <div class="breadcrumbs">
-        <a href="https://mmernaguide.info/">Home</a> › <a href="/things-to-do-in-cairo/">Things to Do</a> › Khan El Khalili
-    </div>
+<main id="main-content" class="mr-container">
+    <nav class="mr-breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://mmernaguide.info/">Home</a> › <a href="/things-to-do-in-cairo/">Things to Do</a> › <span aria-current="page">Khan El Khalili</span>
+    </nav>
 
-    <section class="kh-hero">
-        <div class="kh-hero-text">
-            <h1 class="playfair gold-text">Private Khan El Khalili Bazaar Tour</h1>
-            <p class="kh-lead">Wander the lantern-lit lanes of Cairo's most famous historic market with a private guide, when the evening brings the bazaar and its traditional cafés to life.</p>
-            <div class="evening-card" role="note" aria-label="Recommended evening tour time">
-                <span class="evening-label">Recommended Evening Tour</span>
-                <span class="evening-time">7:00 PM – 10:00 PM</span>
+    <section class="mr-tour-hero">
+        <div class="mr-hero-split">
+        <div>
+            <h1 class="mr-hero-title">Private Khan El Khalili Bazaar Tour</h1>
+            <p class="mr-hero-lead">Wander the lantern-lit lanes of Cairo's most famous historic market with a private guide, when the evening brings the bazaar and its traditional cafés to life.</p>
+            <div class="mr-hero-note" role="note" aria-label="Recommended evening tour time">
+                <span class="mr-fact-label">Recommended Evening Tour</span>
+                <span class="mr-hero-note-value">7:00 PM – 10:00 PM</span>
                 <p>Three hours in the bazaar, excluding pickup and drop-off travel time. It can also follow another private sightseeing tour, with timing confirmed when you book.</p>
             </div>
-            <div class="hero-actions">
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20a%20Private%20Khan%20El%20Khalili%20Bazaar%20Tour." target="_blank" rel="noopener noreferrer" class="btn-gold">Plan on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <a href="#planning" class="btn-outline">Planning Details</a>
+            <div class="mr-hero-cta">
+                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20a%20Private%20Khan%20El%20Khalili%20Bazaar%20Tour." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Plan on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="#planning" class="mr-btn mr-btn-secondary">Planning Details</a>
             </div>
         </div>
-        <figure class="kh-hero-media">
+        <figure class="mr-hero-media mr-hero-media-natural">
             <img src="/khan-el-khalili-lantern-lit-evening-tour-group.webp" alt="Group of travelers smiling in a lantern-lit historic market street at night" width="1204" height="1280" fetchpriority="high" decoding="async">
         </figure>
+        </div>
     </section>
 
-    <section class="kh-section" aria-labelledby="about-heading">
-        <div class="kh-narrow">
-            <h2 id="about-heading" class="kh-h2">A Living Historic Market</h2>
-            <p>Khan El Khalili has been a center of trade in Cairo since the 14th century: it takes its name from Emir Jaharkas al-Khalili, master of the stables under the Mamluk Sultan Barquq, who established a large khan, or merchants&#39; inn, here in 1382. Its narrow lanes, stone archways and small workshops are filled with brass lanterns, copperware, textiles, spices and handmade crafts, and the surrounding streets lead into the heart of historic Islamic Cairo.</p>
-            <p>On a private walk, your guide helps you find your way through the maze of alleys, shares the history of the area and its architecture, and suggests good places to stop for photographs or a drink. You set the pace, and shopping is always your choice.</p>
-        </div>
-        <div class="kh-gallery">
+    <section class="mr-tour-section" aria-labelledby="about-heading">
+        <h2 id="about-heading">A Living Historic Market</h2>
+        <p>Khan El Khalili has been a center of trade in Cairo since the 14th century: it takes its name from Emir Jaharkas al-Khalili, master of the stables under the Mamluk Sultan Barquq, who established a large khan, or merchants&#39; inn, here in 1382. Its narrow lanes, stone archways and small workshops are filled with brass lanterns, copperware, textiles, spices and handmade crafts, and the surrounding streets lead into the heart of historic Islamic Cairo.</p>
+        <p>On a private walk, your guide helps you find your way through the maze of alleys, shares the history of the area and its architecture, and suggests good places to stop for photographs or a drink. You set the pace, and shopping is always your choice.</p>
+        <div class="mr-gallery mr-gallery-4">
             <img src="/Khan-2.webp" alt="Lantern shops lining a stone archway in a busy historic market street" width="640" height="639" loading="lazy" decoding="async">
             <img src="/Khan-1.webp" alt="Shop in Khan El Khalili filled with glowing metal and glass lanterns" width="1080" height="1427" loading="lazy" decoding="async">
             <img src="/khan-el-khalili-night-market-tour-group.webp" alt="Group of travelers holding the Egyptian Tour Guide sign in a busy, brightly lit market street at night" width="1184" height="1600" loading="lazy" decoding="async">
@@ -346,94 +218,96 @@
         </div>
     </section>
 
-    <section class="kh-split" aria-labelledby="evening-heading">
-        <figure class="kh-split-media">
+    <section class="mr-tour-section mr-split" aria-labelledby="evening-heading">
+        <figure class="mr-split-media">
             <img src="/khan-el-khalili-cafe-tour-group.webp" alt="Four people seated around a small brass table in a traditional café with ornate dark wooden panels" width="1200" height="1600" loading="lazy" decoding="async">
         </figure>
-        <div class="kh-split-text">
-            <h2 id="evening-heading" class="kh-h2">Why Visit in the Evening</h2>
+        <div>
+            <h2 id="evening-heading">Why Visit in the Evening</h2>
             <p>As the day cools down, the market lights come on and the streets fill with families, locals and visitors. Lanterns glow in the shop fronts, the cafés spill out into the lanes, and the whole quarter takes on a lively, festive atmosphere.</p>
             <p>Stopping at a traditional coffee house for tea or a soft drink is part of the experience for many travelers. Refreshments are not included and are paid for on the spot, so you can choose what you like.</p>
         </div>
     </section>
 
-    <section class="kh-split kh-split-rev" aria-labelledby="surroundings-heading">
-        <figure class="kh-split-media">
+    <section class="mr-tour-section mr-split mr-split-rev" aria-labelledby="surroundings-heading">
+        <figure class="mr-split-media">
             <img src="/islamic-cairo-mosque-minarets-tour-guest.webp" alt="Guest holding the Egyptian Tour Guide sign in front of the minarets of a historic mosque in Islamic Cairo" width="1200" height="1374" loading="lazy" decoding="async">
         </figure>
-        <div class="kh-split-text">
-            <h2 id="surroundings-heading" class="kh-h2">The Historic Surroundings</h2>
+        <div>
+            <h2 id="surroundings-heading">The Historic Surroundings</h2>
             <p>The bazaar sits among some of the finest monuments of medieval Cairo. Nearby streets are lined with historic mosques, minarets and old merchant buildings, which look especially beautiful when lit in the evening. The walk includes part of Al-Muizz Street, the historic main street of the medieval city, named after the Fatimid caliph al-Mu&#39;izz li-Din Allah, founder of Cairo. Historic Cairo has been a UNESCO World Heritage Site since 1979.</p>
-            <p>An evening walk focuses on the market and its streets; entry to religious sites at night is not part of the experience. To explore Cairo's mosques, the Citadel and the churches of Coptic Cairo in depth, join our <a href="/islamic-coptic-cairo/" class="internal-link">Islamic &amp; Coptic Cairo tour</a> during the day.</p>
+            <p>An evening walk focuses on the market and its streets; entry to religious sites at night is not part of the experience. To explore Cairo's mosques, the Citadel and the churches of Coptic Cairo in depth, join our <a href="/islamic-coptic-cairo/" class="internal-link mr-link">Islamic &amp; Coptic Cairo tour</a> during the day.</p>
         </div>
     </section>
 
-    <section class="kh-section" aria-labelledby="explore-heading">
-        <h2 id="explore-heading" class="kh-h2 center">Explore at Your Own Pace</h2>
-        <div class="kh-narrow">
-            <p>There is no fixed route through the bazaar. Your guide shapes the walk around what interests you, and you can ask to slow down, skip a street or spend longer somewhere you like. Lantern-lit lanes, archways and minarets also make it a rewarding walk for photographers.</p>
-        </div>
-        <div class="plan-grid">
-            <div class="plan-card">
-                <h3>Crafts</h3>
-                <p>See lantern makers, metalworkers and other traditional crafts from the lanes, with your guide pointing out where things are made.</p>
+    <section class="mr-tour-section" aria-labelledby="explore-heading">
+        <h2 id="explore-heading">Explore at Your Own Pace</h2>
+        <p>There is no fixed route through the bazaar. Your guide shapes the walk around what interests you, and you can ask to slow down, skip a street or spend longer somewhere you like. Lantern-lit lanes, archways and minarets also make it a rewarding walk for photographers.</p>
+        <div class="mr-option-grid mr-option-grid-2">
+            <div class="mr-card mr-card-pad">
+                <h3 class="mr-card-title">Crafts</h3>
+                <p class="mr-card-text">See lantern makers, metalworkers and other traditional crafts from the lanes, with your guide pointing out where things are made.</p>
             </div>
-            <div class="plan-card">
-                <h3>History &amp; Architecture</h3>
-                <p>Hear the story of the old merchants&#39; inns, gates and buildings, and how the market grew around them.</p>
+            <div class="mr-card mr-card-pad">
+                <h3 class="mr-card-title">History &amp; Architecture</h3>
+                <p class="mr-card-text">Hear the story of the old merchants&#39; inns, gates and buildings, and how the market grew around them.</p>
             </div>
-            <div class="plan-card">
-                <h3>Café Culture</h3>
-                <p>Stop at a traditional coffee house to watch the evening go by. Drinks are paid on the spot.</p>
+            <div class="mr-card mr-card-pad">
+                <h3 class="mr-card-title">Café Culture</h3>
+                <p class="mr-card-text">Stop at a traditional coffee house to watch the evening go by. Drinks are paid on the spot.</p>
             </div>
-            <div class="plan-card">
-                <h3>Shopping, Only If You Want It</h3>
-                <p>If you would like to buy something, your guide helps you understand fair prices and bargaining.</p>
+            <div class="mr-card mr-card-pad">
+                <h3 class="mr-card-title">Shopping, Only If You Want It</h3>
+                <p class="mr-card-text">If you would like to buy something, your guide helps you understand fair prices and bargaining.</p>
             </div>
-        </div>
-        <div class="kh-narrow">
-            <h2 class="kh-h2">No Forced Shopping</h2>
-            <p>We strictly uphold a no forced shopping policy. Shopping stops happen only if you ask for them, and you are always free to browse, ask or walk away, with zero pressure to buy.</p>
-            <h2 class="kh-h2">Who Is This Walk For?</h2>
-            <p>First-time visitors to Cairo, couples, families, solo travelers and photographers all enjoy the bazaar. The lanes are narrow, the paving is uneven in places and the evening can be busy, so comfortable shoes are a must. If anyone has limited mobility or you are traveling with small children, tell us when you book and your guide will plan a suitable pace and route.</p>
-            <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20a%20Private%20Khan%20El%20Khalili%20Bazaar%20Tour." target="_blank" rel="noopener noreferrer" class="btn-gold">Plan Your Bazaar Evening on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
     </section>
 
-    <section class="kh-section kh-planning" id="planning" aria-labelledby="planning-heading">
-        <h2 id="planning-heading" class="kh-h2 center">Planning Your Khan El Khalili Evening</h2>
-        <div class="plan-grid">
-            <div class="plan-card">
-                <h3>Three Hours in the Bazaar</h3>
-                <p>The recommended evening walk lasts about three hours, spent in and around the bazaar and its nearby streets.</p>
+    <section class="mr-tour-section" aria-labelledby="shopping-heading">
+        <h2 id="shopping-heading">No Forced Shopping</h2>
+        <p>We strictly uphold a no forced shopping policy. Shopping stops happen only if you ask for them, and you are always free to browse, ask or walk away, with zero pressure to buy.</p>
+    </section>
+
+    <section class="mr-tour-section" aria-labelledby="who-heading">
+        <h2 id="who-heading">Who Is This Walk For?</h2>
+        <p>First-time visitors to Cairo, couples, families, solo travelers and photographers all enjoy the bazaar. The lanes are narrow, the paving is uneven in places and the evening can be busy, so comfortable shoes are a must. If anyone has limited mobility or you are traveling with small children, tell us when you book and your guide will plan a suitable pace and route.</p>
+        <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20a%20Private%20Khan%20El%20Khalili%20Bazaar%20Tour." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary mr-inline-cta">Plan Your Bazaar Evening on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+    </section>
+
+    <section class="mr-tour-section" id="planning" aria-labelledby="planning-heading">
+        <h2 id="planning-heading">Planning Your Khan El Khalili Evening</h2>
+        <div class="mr-option-grid mr-option-grid-2">
+            <div class="mr-card mr-card-pad">
+                <h3 class="mr-card-title">Three Hours in the Bazaar</h3>
+                <p class="mr-card-text">The recommended evening walk lasts about three hours, spent in and around the bazaar and its nearby streets.</p>
             </div>
-            <div class="plan-card">
-                <h3>Pickup and Drop-off</h3>
-                <p>Travel time to and from your hotel is <strong>not included</strong> in the three hours and depends on where you are staying. Transport is available on request.</p>
+            <div class="mr-card mr-card-pad">
+                <h3 class="mr-card-title">Pickup and Drop-off</h3>
+                <p class="mr-card-text">Travel time to and from your hotel is <strong>not included</strong> in the three hours and depends on where you are staying. Transport is available on request.</p>
             </div>
-            <div class="plan-card">
-                <h3>After Another Tour</h3>
-                <p>Spend the day at the <a href="/giza-gem/" class="internal-link">Giza Pyramids and Grand Egyptian Museum</a>, then enjoy Khan El Khalili in the evening. Each experience is arranged separately.</p>
+            <div class="mr-card mr-card-pad">
+                <h3 class="mr-card-title">After Another Tour</h3>
+                <p class="mr-card-text">Spend the day at the <a href="/giza-gem/" class="internal-link mr-link">Giza Pyramids and Grand Egyptian Museum</a>, then enjoy Khan El Khalili in the evening. Each experience is arranged separately.</p>
             </div>
-            <div class="plan-card">
-                <h3>Flexible Timing</h3>
-                <p>The evening is our recommendation, not a fixed departure. Other times can be arranged when feasible and are confirmed when you book.</p>
+            <div class="mr-card mr-card-pad">
+                <h3 class="mr-card-title">Flexible Timing</h3>
+                <p class="mr-card-text">The evening is our recommendation, not a fixed departure. Other times can be arranged when feasible and are confirmed when you book.</p>
             </div>
         </div>
 
-        <div class="details-flex">
-            <div class="list-box">
-                <h3>Included</h3>
-                <ul class="list-style inc">
+        <div class="mr-incl-grid">
+            <div class="mr-card mr-card-accent-top mr-card-pad">
+                <h3 class="mr-card-title">Included</h3>
+                <ul class="mr-check-list">
                     <li>Private licensed guide for the walk</li>
                     <li>Guided walk through Khan El Khalili and nearby Al-Muizz Street</li>
                     <li>Help with prices and bargaining if you choose to shop</li>
                     <li>Chilled bottled water</li>
                 </ul>
             </div>
-            <div class="list-box">
-                <h3>Not Included</h3>
-                <ul class="list-style exc">
+            <div class="mr-card mr-card-pad">
+                <h3 class="mr-card-title">Not Included</h3>
+                <ul class="mr-cross-list">
                     <li>Transport (available on request)</li>
                     <li>Pickup and drop-off travel time</li>
                     <li>Café drinks, meals and personal purchases</li>
@@ -443,97 +317,108 @@
         </div>
     </section>
 
-    <section class="faq-wrap">
-        <h2 class="playfair gold-text" style="text-align: center; margin-bottom: 50px;">Frequently Asked Questions</h2>
-        <div class="faq-item">
-            <h3>What is the best time to visit Khan El Khalili?</h3>
-            <p>We recommend the evening, from about 7:00 PM to 10:00 PM, when the market lights are on and the streets and cafés are lively. Pickup and drop-off travel time is not included in these three hours. Other times can be arranged when feasible.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Can I visit Khan El Khalili after another tour on the same day?</h3>
-            <p>Yes. A private Khan El Khalili evening can be arranged after another daytime tour, such as the Giza Pyramids or the Grand Egyptian Museum, with timing confirmed when you book. It is arranged separately and is not automatically included in another tour.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Do I have to buy anything?</h3>
-            <p>No. Shopping is entirely your choice. If you would like to buy something, your guide can help you understand fair prices and bargaining.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Is transport included?</h3>
-            <p>Transport is available on request. Pickup and drop-off are arranged separately, and the travel time depends on where you are staying.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Is the bazaar suitable for children or older travelers?</h3>
-            <p>Yes, at a comfortable pace. The lanes are narrow, the paving is uneven in places and evenings can be busy, so please tell us about small children or mobility needs when you book and your guide will plan accordingly.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Can I request Merna or Rania personally?</h3>
-            <p>Yes, you can request Merna or Rania personally, subject to availability. Otherwise, they assign a suitable licensed guide from their team.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Do we go inside the mosques during the evening walk?</h3>
-            <p>No. The evening walk focuses on the market and its streets, and entry to religious sites at night is not part of the experience. To visit Cairo&#39;s historic mosques and churches, join our <a href="/islamic-coptic-cairo/" class="internal-link">Islamic &amp; Coptic Cairo tour</a> during the day.</p>
+    <section class="mr-faq mr-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="mr-faq-title">Frequently Asked Questions</h2>
+        <div class="mr-faq-list">
+            <div class="mr-faq-item">
+                <h3>What is the best time to visit Khan El Khalili?</h3>
+                <p>We recommend the evening, from about 7:00 PM to 10:00 PM, when the market lights are on and the streets and cafés are lively. Pickup and drop-off travel time is not included in these three hours. Other times can be arranged when feasible.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Can I visit Khan El Khalili after another tour on the same day?</h3>
+                <p>Yes. A private Khan El Khalili evening can be arranged after another daytime tour, such as the Giza Pyramids or the Grand Egyptian Museum, with timing confirmed when you book. It is arranged separately and is not automatically included in another tour.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Do I have to buy anything?</h3>
+                <p>No. Shopping is entirely your choice. If you would like to buy something, your guide can help you understand fair prices and bargaining.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Is transport included?</h3>
+                <p>Transport is available on request. Pickup and drop-off are arranged separately, and the travel time depends on where you are staying.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Is the bazaar suitable for children or older travelers?</h3>
+                <p>Yes, at a comfortable pace. The lanes are narrow, the paving is uneven in places and evenings can be busy, so please tell us about small children or mobility needs when you book and your guide will plan accordingly.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Can I request Merna or Rania personally?</h3>
+                <p>Yes, you can request Merna or Rania personally, subject to availability. Otherwise, they assign a suitable licensed guide from their team.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Do we go inside the mosques during the evening walk?</h3>
+                <p>No. The evening walk focuses on the market and its streets, and entry to religious sites at night is not part of the experience. To visit Cairo&#39;s historic mosques and churches, join our <a href="/islamic-coptic-cairo/" class="internal-link mr-link">Islamic &amp; Coptic Cairo tour</a> during the day.</p>
+            </div>
         </div>
     </section>
 
-    <section class="kh-cta" aria-labelledby="cta-heading">
-        <h2 id="cta-heading" class="playfair gold-text">Plan Your Khan El Khalili Evening Tour</h2>
+    <section class="mr-final-cta mr-section" aria-labelledby="cta-heading">
+        <h2 id="cta-heading">Plan Your Khan El Khalili Evening Tour</h2>
         <p>Tell us your date, hotel area and group size, and whether you would like to combine the evening with another tour. We will confirm availability and timing.</p>
-        <div class="hero-actions center">
-            <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20a%20Private%20Khan%20El%20Khalili%20Bazaar%20Tour." target="_blank" rel="noopener noreferrer" class="btn-gold">Plan on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-            <a href="/contact/" class="btn-outline">Contact Us</a>
+        <div class="mr-hero-cta">
+            <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20a%20Private%20Khan%20El%20Khalili%20Bazaar%20Tour." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Plan on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a href="/contact/" class="mr-btn mr-btn-secondary">Contact Us</a>
         </div>
-        <ul class="tb-row" role="list" aria-label="Booking assurances">
+        <ul class="mr-trust-list mr-trust-row" role="list" aria-label="Booking assurances">
             <li>No deposit</li>
             <li>Free cancellation</li>
             <li>Pay when you meet your guide</li>
             <li>No obligation to shop</li>
         </ul>
-        <p class="tb-scope">Standard private tour terms. <a href="/process-policies/">Booking policies</a></p>
-        <p class="kh-more">Planning more of Cairo? See our <a href="/day-tours/" class="internal-link">private day tours</a>, our <a href="/post-cairo-activities/" class="internal-link">visual guide to Cairo and Giza experiences</a> and <a href="/things-to-do-in-cairo/" class="internal-link">things to do in Cairo</a>, or visit the <a href="/garbage-city-cave-church-tour/" class="internal-link">Cave Church and the Zabbaleen community</a> in Mokattam.</p>
+        <p class="mr-trust-note">Standard private tour terms. <a href="/process-policies/">Booking policies</a></p>
+        <p class="mr-more">Planning more of Cairo? See our <a href="/day-tours/" class="internal-link mr-link">private day tours</a>, our <a href="/post-cairo-activities/" class="internal-link mr-link">visual guide to Cairo and Giza experiences</a> and <a href="/things-to-do-in-cairo/" class="internal-link mr-link">things to do in Cairo</a>, or visit the <a href="/garbage-city-cave-church-tour/" class="internal-link mr-link">Cave Church and the Zabbaleen community</a> in Mokattam.</p>
     </section>
 </main>
 
-<footer class="master-footer">
-    <div class="container footer-grid">
-        <div class="footer-col">
-            <div class="footer-brand"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" style="height: 50px; margin-bottom: 25px;" width="75" height="50" decoding="async"></div>
-            <p style="color: #777; font-size: 0.85rem; line-height: 1.8;">Official Licensed Private Tour Guides providing guided archaeological and cultural experiences across Egypt.</p>
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
+                <p>Official Licensed Private Tour Guides providing guided archaeological and cultural experiences across Egypt.</p>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://mmernaguide.info/">Home Page</a></li>
+                    <li><a href="/day-tours/">Daily Private Tours</a></li>
+                    <li><a href="/itineraries/">Multi-Day Programs</a></li>
+                    <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
+                    <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                    <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Explore</h2>
-            <ul class="footer-links">
-                <li><a href="https://mmernaguide.info/">Home Page</a></li>
-                <li><a href="/day-tours/">Daily Private Tours</a></li>
-                <li><a href="/itineraries/">Multi-Day Programs</a></li>
-                <li><a href="/transportation/">Private Transport</a></li>
-            </ul>
+        <div class="mr-footer-bottom">
+            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
         </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Planning</h2>
-            <ul class="footer-links">
-                <li><a href="/about/">Our Story</a></li>
-                <li><a href="/things-to-do-in-cairo/">Activities</a></li>
-                <li><a href="/process-policies/">Policies</a></li>
-                <li><a href="/contact/">Contact Us</a></li>
-                <li><a href="/privacy-policy/">Privacy Policy</a></li>
-                <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
-            </ul>
-        </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Social</h2>
-            <ul class="footer-links">
-                <li><a href="https://www.facebook.com/mmernaguide">Facebook</a></li>
-                <li><a href="https://www.instagram.com/mmerna.guide/">Instagram</a></li>
-                <li><a href="https://www.tiktok.com/@egyptiantour.guide">TikTok</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="copyright-center">
-        © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA & RANIA. ALL RIGHTS RESERVED.
     </div>
 </footer>
 
-<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)"><img src="/whatsapp-icon.svg" alt="" width="35" aria-hidden="true"></a></aside>
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)"><img src="/whatsapp-icon.svg" alt="" width="35" aria-hidden="true"></a></aside>
 
 <script>
     const hb = document.getElementById('hamburger');
@@ -583,6 +468,7 @@
             });
         })();
     </script>
+<script src="/wa-float.js?v=2" defer></script>
 <script src="/copyright-year.js" defer></script>
 </body>
 </html>

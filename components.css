@@ -348,3 +348,97 @@
 @media (max-width: 480px) {
     .mr-ds .mr-photo-grid, .mr-ds .mr-photo-grid-2 { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* =====================================================================
+ * 11. Day-tour and activity components (Phase 4C-3). Blocks used by the
+ *     remaining tour and activity pages: option cards, timelines, tables,
+ *     pill lists, portrait hero photos, split photo/text rows and notes.
+ * ===================================================================== */
+
+/* In-content links marked only "internal-link" (same look as .mr-link) */
+.mr-ds .mr-tour-content .internal-link { color: var(--mr-gold); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.mr-ds .mr-tour-content .internal-link:hover { color: #FFFFFF; }
+
+/* Hero: portrait photo, and a highlighted note under the lead */
+.mr-ds .mr-hero-media-portrait img { aspect-ratio: 3 / 4; max-width: 470px; margin: 0 auto; object-position: center center; }
+.mr-ds .mr-hero-note { background: var(--mr-surface); border: 1px solid rgba(197, 160, 89, 0.3); border-left: 3px solid var(--mr-gold); border-radius: var(--mr-radius); padding: 16px 18px; margin: 0 0 24px; max-width: var(--mr-measure); }
+.mr-ds .mr-hero-note .mr-fact-label { display: block; margin-bottom: 4px; }
+.mr-ds .mr-hero-note-value { display: block; color: #FFFFFF; font-size: var(--mr-fs-card); font-weight: 600; line-height: var(--mr-lh-card); margin-bottom: 6px; }
+.mr-ds .mr-hero-note p { color: #CFCFCF; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin: 0; }
+.mr-ds .mr-hero-cta .mr-btn + .mr-btn { margin-left: 12px; }
+
+/* Option cards (two per row) with optional bullet list */
+.mr-ds .mr-option-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mr-ds .mr-option { min-width: 0; }
+.mr-ds .mr-tour-section .mr-option p, .mr-ds .mr-option li { color: #C4C4C4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); }
+.mr-ds .mr-tour-section .mr-option p { margin: 0 0 10px; }
+.mr-ds .mr-tour-section .mr-option p:last-child { margin-bottom: 0; }
+.mr-ds .mr-option ul { margin: 0 0 10px 18px; }
+.mr-ds .mr-label-inline { color: var(--mr-gold); font-weight: 600; }
+
+/* Numbered timeline of short steps */
+.mr-ds .mr-timeline { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; counter-reset: mr-step; margin: 6px 0 20px; padding: 0; }
+.mr-ds .mr-timeline li { position: relative; background: var(--mr-surface); border: 1px solid rgba(197, 160, 89, 0.25); border-radius: var(--mr-radius); padding: 44px 12px 14px; text-align: center; color: #DCDCDC; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); counter-increment: mr-step; min-width: 0; }
+.mr-ds .mr-timeline li::before { content: counter(mr-step); position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 26px; height: 26px; border-radius: 50%; background: var(--mr-gold); color: var(--mr-ink); font-weight: 700; font-size: 0.8rem; line-height: 26px; }
+.mr-ds .mr-timeline li strong { display: block; color: var(--mr-gold); font-size: var(--mr-fs-label); letter-spacing: var(--mr-ls-label); text-transform: uppercase; margin-bottom: 4px; }
+
+/* Lists: pills, two-column numbered list, star bullets */
+.mr-ds .mr-pill-list { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 4px 0 16px; padding: 0; }
+.mr-ds .mr-pill-list li { background: var(--mr-surface); border: 1px solid rgba(197, 160, 89, 0.3); border-radius: 30px; padding: 8px 16px; color: var(--mr-text); font-size: var(--mr-fs-card-text); }
+.mr-ds .mr-columns-list { margin: 0 0 0 20px; color: #D0D0D0; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); columns: 2; column-gap: 32px; }
+.mr-ds .mr-star-list { list-style: none; margin: 0 0 22px; padding: 0; max-width: var(--mr-measure); }
+.mr-ds .mr-star-list li { position: relative; color: #CCCCCC; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); margin-bottom: 14px; padding-left: 25px; }
+.mr-ds .mr-star-list li::before { content: "\2726"; content: "\2726" / ""; color: var(--mr-gold); position: absolute; left: 0; }
+.mr-ds .mr-star-list strong { color: #EEEEEE; }
+
+/* Tables: simple data table and a comparison table that stacks on phones */
+.mr-ds .mr-table-wrap { overflow-x: auto; }
+.mr-ds .mr-table { width: 100%; border-collapse: collapse; background: var(--mr-surface); border: 1px solid var(--mr-border); border-radius: var(--mr-radius); }
+.mr-ds .mr-table th, .mr-ds .mr-table td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--mr-border); font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); }
+.mr-ds .mr-table th { color: var(--mr-gold); font-size: var(--mr-fs-label); letter-spacing: var(--mr-ls-label); text-transform: uppercase; font-weight: 600; }
+.mr-ds .mr-table td { color: #D6D6D6; }
+.mr-ds .mr-table tr:last-child td { border-bottom: none; }
+.mr-ds .mr-compare { width: 100%; border-collapse: collapse; margin: 0 0 20px; }
+.mr-ds .mr-compare th, .mr-ds .mr-compare td { border: 1px solid #2A2A2A; padding: 10px 12px; text-align: left; vertical-align: top; color: #CFCFCF; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
+.mr-ds .mr-compare thead th { color: var(--mr-gold); background: var(--mr-surface); }
+.mr-ds .mr-compare tbody th { color: #EEEEEE; font-weight: 600; }
+.mr-ds .mr-compare a { color: var(--mr-gold); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Photos: brand-sign photos (landscape), wide attraction photo, positions */
+.mr-ds .mr-photo-grid-wide .mr-photo img { aspect-ratio: 4 / 3; }
+.mr-ds .mr-attraction-media.mr-media-wide img { aspect-ratio: auto; }
+.mr-ds .mr-pos-60 { object-position: 50% 60%; }
+.mr-ds .mr-pos-65 { object-position: center 65%; }
+.mr-ds .mr-pos-low { object-position: 50% 70%; }
+
+/* Split rows: photo beside text (reverse = photo on the right) */
+.mr-ds .mr-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px; align-items: center; }
+.mr-ds .mr-split-rev > .mr-split-media { order: 2; }
+.mr-ds .mr-split-media { margin: 0; }
+.mr-ds .mr-split-media img { display: block; width: 100%; max-width: 460px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; margin: 0 auto; border: 1px solid rgba(197, 160, 89, 0.25); border-radius: var(--mr-radius); }
+.mr-ds .mr-trust-row { justify-content: center; display: flex; flex-wrap: wrap; gap: 8px 22px; max-width: none; margin: 22px auto 0; }
+.mr-ds .mr-final-cta .mr-trust-note { margin: 12px auto 0; }
+.mr-ds .mr-final-cta .mr-more { margin-top: 22px; }
+
+@media (max-width: 992px) {
+    .mr-ds .mr-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+    .mr-ds .mr-gallery-6 > :first-child { grid-column: auto; }   /* six photos: even rows of two */
+    .mr-ds .mr-option-grid-2 { grid-template-columns: minmax(0, 1fr); }
+    .mr-ds .mr-columns-list { columns: 1; }
+    .mr-ds .mr-split { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .mr-ds .mr-split-rev > .mr-split-media { order: 0; }
+    .mr-ds .mr-hero-cta .mr-btn + .mr-btn { margin: 12px 0 0; }
+}
+@media (max-width: 600px) {
+    .mr-ds .mr-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .mr-ds .mr-compare, .mr-ds .mr-compare tbody, .mr-ds .mr-compare tr, .mr-ds .mr-compare th, .mr-ds .mr-compare td { display: block; width: 100%; }
+    .mr-ds .mr-compare tr { margin-bottom: 12px; border: 1px solid #2A2A2A; }
+    .mr-ds .mr-compare th, .mr-ds .mr-compare td { border: 0; padding: 6px 12px; }
+    .mr-ds .mr-compare tbody th { color: var(--mr-gold); background: var(--mr-surface); }
+    .mr-ds .mr-compare td::before { content: attr(data-label) ": "; color: #EEEEEE; font-weight: 600; }
+}
+@media (max-width: 480px) {
+    .mr-ds .mr-timeline { grid-template-columns: minmax(0, 1fr); }
+}
