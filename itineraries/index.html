@@ -179,175 +179,29 @@
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 600 900; size-adjust: 100.50%; ascent-override: 104.48%; descent-override: 34.83%; line-gap-override: 9.95%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
         @font-face { font-family: 'Playfair Display Fallback'; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold'); font-weight: 100 900; size-adjust: 105.54%; ascent-override: 102.52%; descent-override: 23.78%; line-gap-override: 0.00%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-        :root {
-            --gold: #C5A059;
-            --bg-dark: #0F0F0F;
-            --card-bg: #1A1A1A;
-            --white: #FFFFFF;
-            --text-gray: #A0A0A0;
-            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-
+        /* Page base. Components (header, hero, cards, sidebar, FAQ, footer) come from /components.css */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
-        body { background: var(--bg-dark); color: var(--white); overflow-x: hidden; scroll-behavior: smooth; }
-        .playfair { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
-        .container { max-width: 1400px; margin: 0 auto; width: 92%; }
-        .gold-text { color: var(--gold); }
-        .text-center { text-align: center; }
-
-        /* --- Header & Unified Navigation (Centered) --- */
-        .main-header {
-            background: rgba(15, 15, 15, 0.98);
-            padding: 20px 0;
-            border-bottom: 1px solid rgba(197, 160, 89, 0.1);
-            position: sticky; top: 0; z-index: 4000;
-        }
-        .header-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 50px; display: block; margin-bottom: 7px; }
-        
-        .nav-container { flex-grow: 1; display: flex; justify-content: center; }
-        .nav-menu { list-style: none; display: flex; gap: 30px; }
-        .nav-menu a { text-decoration: none; color: var(--white); font-size: 0.75rem; white-space: nowrap; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; transition: var(--transition); }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
-
-        /* --- Mobile Navigation (Burger Stacked) --- */
-        .hamburger { display: none; cursor: pointer; background: none; border: none; z-index: 5000; }
-        .hamburger span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.4s; }
-        
-        @media (max-width: 992px) {
-            .hamburger { display: block; }
-            .nav-container {
-                position: fixed; right: -100%; top: 0; width: 100%; height: 100vh;
-                background: rgba(10, 10, 10, 0.98); flex-direction: column; justify-content: center;
-                transition: 0.6s cubic-bezier(0.77, 0, 0.175, 1); z-index: 4500; visibility: hidden;
-            }
-            .nav-container.active { right: 0; visibility: visible; }
-            .nav-menu { flex-direction: column; align-items: center; gap: 30px; }
-            .nav-menu a { font-size: 1.5rem; }
-            .hamburger.open span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
-            .hamburger.open span:nth-child(2) { opacity: 0; }
-            .hamburger.open span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
-        }
-
-        /* --- Hero --- */
-        .hero { padding: 120px 0 60px; text-align: center; }
-        .hero h1 { font-size: var(--mr-fs-h1); margin-bottom: 25px; line-height: var(--mr-lh-h1); text-wrap: balance; }
-        .hero p { max-width: 860px; margin: 0 auto; color: #ccc; line-height: var(--mr-lh-lead); font-size: var(--mr-fs-lead); }
-        .divider { width: 80px; height: 2px; background: var(--gold); margin: 30px auto; }
-
-        /* --- Section Headings --- */
-        .section-title { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); text-align: center; margin-bottom: 16px; line-height: var(--mr-lh-h2); }
-        .section-lead { text-align: center; color: var(--text-gray); max-width: 780px; margin: 0 auto 36px; line-height: var(--mr-lh-body); font-size: var(--mr-fs-body); }
-
-        /* --- Comparison Table --- */
-        .compare-section { margin-bottom: 84px; }
-        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid rgba(197, 160, 89, 0.18); background: var(--card-bg); }
-        .compare-table { width: 100%; border-collapse: collapse; min-width: 680px; text-align: left; }
-        .compare-table th {
-            background: #141414; color: var(--gold); font-size: var(--mr-fs-label); text-transform: uppercase;
-            letter-spacing: var(--mr-ls-label); padding: 16px 18px; border-bottom: 1px solid rgba(197, 160, 89, 0.25); font-weight: 600;
-        }
-        .compare-table td {
-            padding: 15px 18px; color: #ccc; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06); vertical-align: top;
-        }
-        .compare-table tr:last-child td { border-bottom: none; }
-        .compare-table td a { color: var(--gold); text-decoration: none; font-weight: 600; }
-        .compare-table td a:hover { text-decoration: underline; }
-
-        /* --- Itinerary Grid --- */
-        .programs-section { margin-bottom: 90px; }
-        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
-        .box { 
-            background: var(--card-bg); 
-            padding: 50px; 
-            border: 1px solid rgba(197, 160, 89, 0.05); 
-            transition: var(--transition);
-        }
-        .box:hover { border-color: var(--gold); transform: translateY(-10px); box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
-        .box h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 20px; line-height: var(--mr-lh-card); }
-        .box ul { list-style: none; margin-bottom: 30px; }
-        .box ul li { margin-bottom: 12px; color: #aaa; font-size: var(--mr-fs-card-text); display: flex; align-items: flex-start; gap: 10px; line-height: var(--mr-lh-list); }
-        .box ul li::before { content: "✔"; color: var(--gold); font-weight: bold; flex-shrink: 0; }
-        
-        .box a { 
-            display: inline-block; padding: 15px 35px; 
-            border: 1px solid var(--gold); color: var(--gold); 
-            text-decoration: none; font-weight: var(--mr-fw-btn); letter-spacing: var(--mr-ls-btn);
-            text-transform: uppercase; font-size: var(--mr-fs-btn); transition: 0.4s; line-height: var(--mr-lh-btn);
-        }
-        .box a:hover { background: var(--gold); color: #000; }
-
-        /* --- How It Works / Trust Section --- */
-        .trust-info { margin-bottom: 90px; }
-        .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-        .trust-card { background: var(--card-bg); padding: 36px 30px; border: 1px solid rgba(197, 160, 89, 0.1); }
-        .trust-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 14px; line-height: var(--mr-lh-card); }
-        .trust-card p { color: #bbb; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); }
-        .trust-card a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-        .trust-card a:hover { color: var(--white); }
-        .trust-card.transfers-card p + p { margin-top: 14px; }
-
-        /* --- CTA Section --- */
-        .cta { 
-            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('/slide2.webp') center/cover no-repeat;
-            padding: 100px 20px; text-align: center; border: 1px solid var(--gold); margin-bottom: 100px;
-        }
-        .cta h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); margin-bottom: 25px; line-height: var(--mr-lh-h2); }
-        .cta p { max-width: 800px; margin: 0 auto; color: #ddd; line-height: var(--mr-lh-body); font-size: var(--mr-fs-body); }
-        .cta-actions { margin-top: 35px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; align-items: center; }
-        .cta-btn { 
-            display: inline-block; padding: 18px 45px; 
-            background: var(--gold); color: #000; font-weight: var(--mr-fw-btn); 
-            text-decoration: none; letter-spacing: var(--mr-ls-btn); text-transform: uppercase;
-            transition: 0.3s; font-size: var(--mr-fs-btn); line-height: var(--mr-lh-btn);
-        }
-        .cta-btn:hover { background: #fff; }
-        .cta-btn-outline {
-            display: inline-block; padding: 17px 32px;
-            border: 1px solid var(--gold); color: var(--white); background: rgba(15, 15, 15, 0.65);
-            font-weight: var(--mr-fw-btn); text-decoration: none; letter-spacing: var(--mr-ls-btn); text-transform: uppercase;
-            font-size: var(--mr-fs-btn); transition: 0.3s; line-height: var(--mr-lh-btn);
-        }
-        .cta-btn-outline:hover { background: var(--gold); color: #000; }
-
-        /* --- Footer (Unified) --- */
-        .master-footer { background: #050505; padding: 100px 0 30px; border-top: 1px solid var(--gold); }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 80px; }
-        .footer-brand img { height: 60px; margin-bottom: 30px; }
-        .footer-brand p { color: #777; font-size: 0.9rem; line-height: 1.8; max-width: 400px; }
-        .footer-head { color: var(--gold); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 35px; font-weight: 700; }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 18px; }
-        .footer-links a { color: #888; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
-        .footer-links a:hover { color: var(--gold); padding-left: 8px; }
-
-        @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; max-width: 800px; margin: 0 auto; } .trust-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } }
-        @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; text-align: center; } .box { padding: 35px 25px; } .hero h1 { font-size: var(--mr-fs-h1); } .cta h2 { font-size: var(--mr-fs-h2); } }
-
-        .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
-        .wa-float:hover { transform: scale(1.1); }
-
-        /* Accessibility: visible keyboard focus */
-        a:focus-visible, button:focus-visible {
-            outline: 2px solid var(--gold);
-            outline-offset: 3px;
-        }
-
+        html { overflow-x: clip; scroll-behavior: smooth; }
+        body { background: #0F0F0F; color: #FFFFFF; overflow-x: clip; }
+        a { color: #C5A059; text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #FFFFFF; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #C5A059; outline-offset: 3px; }
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
     </style>
+    <link rel="stylesheet" href="/components.css?v=6">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
 
-<body>
+<body class="mr-ds">
 
-<header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
-        <nav class="nav-container" id="nav-container" aria-label="Main">
-            <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/" class="active">Our Tours</a></li>
@@ -357,22 +211,24 @@
                 <li><a href="/blogs/">Travel Guide</a></li>
             </ul>
         </nav>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main id="main-content" class="container">
-    <section class="hero">
-        <h1 class="playfair gold-text">Private Egypt Tour Itineraries (2 to 12 Days)</h1>
-        <div class="divider"></div>
-        <p>Every itinerary we guide is 100% private and tailored around your flight times, interests, and preferred pace—from 2-tour Cairo stays to 12-day journeys spanning Cairo, Alexandria, Luxor, Aswan, a Nile cruise, and Abu Simbel. Egyptian Tour Guide – Merna &amp; Rania has completed more than 300 tours (as of November 2026) and received 84 reviews and recommendations across Google, Tripadvisor and Facebook (as of December 2026), all five-star or recommended. Our licensed guide team supports private itineraries across Egypt, with guide assignments confirmed for each booking.</p>
+<main id="main-content" class="mr-container mr-list">
+    <nav class="mr-breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://mmernaguide.info/">Home</a> › <span aria-current="page">Itineraries</span>
+    </nav>
+    <section class="mr-page-hero">
+        <h1 class="mr-hero-title">Private Egypt Tour Itineraries (2 to 12 Days)</h1>
+        <p class="mr-hero-lead">Every itinerary we guide is 100% private and tailored around your flight times, interests, and preferred pace—from 2-tour Cairo stays to 12-day journeys spanning Cairo, Alexandria, Luxor, Aswan, a Nile cruise, and Abu Simbel. Egyptian Tour Guide – Merna &amp; Rania has completed more than 300 tours (as of November 2026) and received 84 reviews and recommendations across Google, Tripadvisor and Facebook (as of December 2026), all five-star or recommended. Our licensed guide team supports private itineraries across Egypt, with guide assignments confirmed for each booking.</p>
     </section>
 
-    <section class="compare-section" aria-labelledby="compare-heading">
-        <h2 id="compare-heading" class="section-title">Compare Programs by Tour Count &amp; Trip Duration</h2>
-        <p class="section-lead">Choose between flexible tour-count packages (spaced across your Cairo stay) and fixed-duration itineraries across Upper Egypt and the Nile.</p>
-        <div class="table-wrap">
-            <table class="compare-table">
+    <section class="mr-tour-section mr-list-section" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Compare Programs by Tour Count &amp; Trip Duration</h2>
+        <p>Choose between flexible tour-count packages (spaced across your Cairo stay) and fixed-duration itineraries across Upper Egypt and the Nile.</p>
+        <div class="mr-table-wrap">
+            <table class="mr-compare mr-list-table">
                 <thead>
                     <tr>
                         <th scope="col">Program</th>
@@ -383,267 +239,275 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td><a href="/itinerary-2-tours/">2 Tours – Cairo Highlights</a></td>
-                        <td><strong>2 Tours</strong> (tour-count package; flexible days)</td>
-                        <td>Pick any 2 of 7 private day tours from Cairo</td>
-                        <td>Complimentary arrival airport transfer (departure transfer on request); focused highlights</td>
+                        <td data-label="Program"><a href="/itinerary-2-tours/">2 Tours – Cairo Highlights</a></td>
+                        <td data-label="Format (Tour Count vs. Duration)"><strong>2 Tours</strong> (tour-count package; flexible days)</td>
+                        <td data-label="Regions Covered">Pick any 2 of 7 private day tours from Cairo</td>
+                        <td data-label="Transfers &amp; Pace">Complimentary arrival airport transfer (departure transfer on request); focused highlights</td>
                     </tr>
                     <tr>
-                        <td><a href="/itinerary-3-days/">3 Days – Custom Cairo</a></td>
-                        <td><strong>3 Days</strong> (duration; pick 3 of 7 tours)</td>
-                        <td>Cairo/Giza + optional Alexandria or Fayoum</td>
-                        <td>Complimentary arrival airport transfer (departure transfer on request); balanced pace</td>
+                        <td data-label="Program"><a href="/itinerary-3-days/">3 Days – Custom Cairo</a></td>
+                        <td data-label="Format (Tour Count vs. Duration)"><strong>3 Days</strong> (duration; pick 3 of 7 tours)</td>
+                        <td data-label="Regions Covered">Cairo/Giza + optional Alexandria or Fayoum</td>
+                        <td data-label="Transfers &amp; Pace">Complimentary arrival airport transfer (departure transfer on request); balanced pace</td>
                     </tr>
                     <tr>
-                        <td><a href="/itinerary-4-tours/">4 Tours – Cairo, Alexandria &amp; Fayoum</a></td>
-                        <td><strong>4 Tours</strong> (tour-count package; flexible days)</td>
-                        <td>Pick any 4 of 7 tours spaced with rest days</td>
-                        <td>Complimentary arrival airport transfer (departure transfer on request); flexible</td>
+                        <td data-label="Program"><a href="/itinerary-4-tours/">4 Tours – Cairo, Alexandria &amp; Fayoum</a></td>
+                        <td data-label="Format (Tour Count vs. Duration)"><strong>4 Tours</strong> (tour-count package; flexible days)</td>
+                        <td data-label="Regions Covered">Pick any 4 of 7 tours spaced with rest days</td>
+                        <td data-label="Transfers &amp; Pace">Complimentary arrival airport transfer (departure transfer on request); flexible</td>
                     </tr>
                     <tr>
-                        <td><a href="/itinerary-nile-cruise/">Luxor to Aswan Nile Cruise</a></td>
-                        <td><strong>4 Days / 3 Nights</strong> (duration)</td>
-                        <td>Luxor, Esna, Edfu, Kom Ombo, Aswan (+ opt. Abu Simbel)</td>
-                        <td>5-star Full Board + port &amp; ground transfers; relaxed sailing</td>
+                        <td data-label="Program"><a href="/itinerary-nile-cruise/">Luxor to Aswan Nile Cruise</a></td>
+                        <td data-label="Format (Tour Count vs. Duration)"><strong>4 Days / 3 Nights</strong> (duration)</td>
+                        <td data-label="Regions Covered">Luxor, Esna, Edfu, Kom Ombo, Aswan (+ opt. Abu Simbel)</td>
+                        <td data-label="Transfers &amp; Pace">5-star Full Board + port &amp; ground transfers; relaxed sailing</td>
                     </tr>
                     <tr>
-                        <td><a href="/itinerary-5-days-cairo-luxor/">5 Days – Cairo &amp; Luxor</a></td>
-                        <td><strong>5 Days / 4 Nights</strong> (duration)</td>
-                        <td>Cairo, Giza &amp; Luxor</td>
-                        <td>Four airport transfers (Cairo arrival, Cairo flight, Luxor arrival &amp; departure); balanced pace</td>
+                        <td data-label="Program"><a href="/itinerary-5-days-cairo-luxor/">5 Days – Cairo &amp; Luxor</a></td>
+                        <td data-label="Format (Tour Count vs. Duration)"><strong>5 Days / 4 Nights</strong> (duration)</td>
+                        <td data-label="Regions Covered">Cairo, Giza &amp; Luxor</td>
+                        <td data-label="Transfers &amp; Pace">Four airport transfers (Cairo arrival, Cairo flight, Luxor arrival &amp; departure); balanced pace</td>
                     </tr>
                     <tr>
-                        <td><a href="/itinerary-8-days/">8 Days – Cairo, Luxor &amp; Aswan</a></td>
-                        <td><strong>8 Days</strong> (duration)</td>
-                        <td>Cairo, Luxor, Aswan &amp; Abu Simbel</td>
-                        <td>All airport transfers the route requires; active multi-city route</td>
+                        <td data-label="Program"><a href="/itinerary-8-days/">8 Days – Cairo, Luxor &amp; Aswan</a></td>
+                        <td data-label="Format (Tour Count vs. Duration)"><strong>8 Days</strong> (duration)</td>
+                        <td data-label="Regions Covered">Cairo, Luxor, Aswan &amp; Abu Simbel</td>
+                        <td data-label="Transfers &amp; Pace">All airport transfers the route requires; active multi-city route</td>
                     </tr>
                     <tr>
-                        <td><a href="/itinerary-10-days/">10 Days – Cairo, Luxor &amp; Aswan</a></td>
-                        <td><strong>10 Days</strong> (duration)</td>
-                        <td>Cairo, Luxor, Aswan &amp; Abu Simbel (+ opt. Fayoum)</td>
-                        <td>All airport transfers the route requires; unhurried pace</td>
+                        <td data-label="Program"><a href="/itinerary-10-days/">10 Days – Cairo, Luxor &amp; Aswan</a></td>
+                        <td data-label="Format (Tour Count vs. Duration)"><strong>10 Days</strong> (duration)</td>
+                        <td data-label="Regions Covered">Cairo, Luxor, Aswan &amp; Abu Simbel (+ opt. Fayoum)</td>
+                        <td data-label="Transfers &amp; Pace">All airport transfers the route requires; unhurried pace</td>
                     </tr>
                     <tr>
-                        <td><a href="/itinerary-12-days/">12 Days – Complete Egypt</a></td>
-                        <td><strong>12 Days</strong> (duration)</td>
-                        <td>Cairo, Alexandria, Luxor, Aswan &amp; Abu Simbel (road or optional Nile cruise)</td>
-                        <td>All airport transfers the route requires (cruise transfers if a cruise is added); comprehensive</td>
+                        <td data-label="Program"><a href="/itinerary-12-days/">12 Days – Complete Egypt</a></td>
+                        <td data-label="Format (Tour Count vs. Duration)"><strong>12 Days</strong> (duration)</td>
+                        <td data-label="Regions Covered">Cairo, Alexandria, Luxor, Aswan &amp; Abu Simbel (road or optional Nile cruise)</td>
+                        <td data-label="Transfers &amp; Pace">All airport transfers the route requires (cruise transfers if a cruise is added); comprehensive</td>
                     </tr>
                 </tbody>
             </table>
         </div>
     </section>
 
-    <section class="programs-section" aria-labelledby="programs-heading">
-        <h2 id="programs-heading" class="section-title">Explore Our 8 Private Egypt Programs</h2>
-        <p class="section-lead">Each itinerary can be adjusted around your arrival flight, hotel location, and preferred daily pace.</p>
-        <div class="grid">
-            <div class="box">
-                <h3>2 Tours – Cairo Highlights</h3>
-                <ul>
+    <section class="mr-tour-section mr-list-section" aria-labelledby="programs-heading">
+        <h2 id="programs-heading">Explore Our 8 Private Egypt Programs</h2>
+        <p>Each itinerary can be adjusted around your arrival flight, hotel location, and preferred daily pace.</p>
+        <div class="mr-option-grid">
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">2 Tours – Cairo Highlights</h3>
+                <ul class="mr-dot-list">
                     <li>Ideal for short stays, business extensions or long weekends; the two tours do not have to be on consecutive days</li>
                     <li>Pick any 2 of our 7 private day tours from Cairo</li>
                     <li>Licensed Egyptologist guide, private AC vehicle &amp; door-to-door hotel pickup</li>
                     <li>Includes a complimentary private arrival airport transfer; a departure transfer can be added on request</li>
                 </ul>
-                <a href="/itinerary-2-tours/">View 2-Tour Options</a>
+                <a href="/itinerary-2-tours/" class="mr-card-link">View 2-Tour Options</a>
             </div>
 
-            <div class="box">
-                <h3>3 Days – Custom Cairo &amp; Day Trips</h3>
-                <ul>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">3 Days – Custom Cairo &amp; Day Trips</h3>
+                <ul class="mr-dot-list">
                     <li>Choose any 3 of our 7 private tours: Giza/GEM, Memphis/Saqqara/Dahshur, Old Cairo, Egyptian Museum &amp; NMEC, Garbage City &amp; Cave Church, Alexandria, or Fayoum</li>
                     <li>Balanced sequence arranged around your flight times and site opening hours</li>
                     <li>Includes a complimentary private arrival airport transfer; a departure transfer can be added on request</li>
                 </ul>
-                <a href="/itinerary-3-days/">View 3-Day Plan</a>
+                <a href="/itinerary-3-days/" class="mr-card-link">View 3-Day Plan</a>
             </div>
 
-            <div class="box">
-                <h3>4 Tours – Cairo, Alexandria &amp; Fayoum Options</h3>
-                <ul>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">4 Tours – Cairo, Alexandria &amp; Fayoum Options</h3>
+                <ul class="mr-dot-list">
                     <li>Pick any 4 of our 7 private tours and space them across your stay with rest days</li>
                     <li>Room for both Cairo's pyramids and a full-day coastal (Alexandria) or desert (Fayoum) trip</li>
                     <li>Complimentary private arrival airport transfer included; a departure transfer can be added on request</li>
                 </ul>
-                <a href="/itinerary-4-tours/">View 4-Tour Plan</a>
+                <a href="/itinerary-4-tours/" class="mr-card-link">View 4-Tour Plan</a>
             </div>
 
-            <div class="box">
-                <h3>4 Days / 3 Nights – Luxor to Aswan Nile Cruise</h3>
-                <ul>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">4 Days / 3 Nights – Luxor to Aswan Nile Cruise</h3>
+                <ul class="mr-dot-list">
                     <li>3 nights 5-star cruise accommodation with all meals on board (Full Board)</li>
                     <li>Private guided visits to Karnak, Valley of the Kings, Edfu, Kom Ombo, Philae &amp; High Dam</li>
                     <li>Private ground &amp; port transfers plus optional early-morning Abu Simbel on Day 4</li>
                 </ul>
-                <a href="/itinerary-nile-cruise/">View Cruise Schedule</a>
+                <a href="/itinerary-nile-cruise/" class="mr-card-link">View Cruise Schedule</a>
             </div>
 
-            <div class="box">
-                <h3>5 Days / 4 Nights – Cairo &amp; Luxor</h3>
-                <ul>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">5 Days / 4 Nights – Cairo &amp; Luxor</h3>
+                <ul class="mr-dot-list">
                     <li>Giza Pyramids &amp; GEM, then your choice of Saqqara &amp; Dahshur or Islamic &amp; Coptic Cairo</li>
                     <li>Fly to Luxor for the West Bank and East Bank temples with a licensed private guide</li>
                     <li>Private transfers included; choose your own hotels; domestic flights optional</li>
                 </ul>
-                <a href="/itinerary-5-days-cairo-luxor/">View 5-Day Route</a>
+                <a href="/itinerary-5-days-cairo-luxor/" class="mr-card-link">View 5-Day Route</a>
             </div>
 
-            <div class="box">
-                <h3>8 Days – Cairo, Luxor &amp; Aswan</h3>
-                <ul>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">8 Days – Cairo, Luxor &amp; Aswan</h3>
+                <ul class="mr-dot-list">
                     <li>Active 1-week route across Cairo, Luxor, Aswan &amp; Abu Simbel</li>
                     <li>Includes private guiding, AC vehicles, and door-to-door hotel &amp; airport transfers</li>
                     <li>Optional Nile Cruise coordination available when planning your dates</li>
                 </ul>
-                <a href="/itinerary-8-days/">View 8-Day Route</a>
+                <a href="/itinerary-8-days/" class="mr-card-link">View 8-Day Route</a>
             </div>
 
-            <div class="box">
-                <h3>10 Days – Cairo, Luxor &amp; Aswan (Unhurried Pace)</h3>
-                <ul>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">10 Days – Cairo, Luxor &amp; Aswan (Unhurried Pace)</h3>
+                <ul class="mr-dot-list">
                     <li>Adds breathing room in Aswan for Nubian culture and felucca sailing</li>
                     <li>Dedicated Day 10 departure morning with private airport transfer</li>
                     <li>Optional Fayoum swap or Nile Cruise &amp; domestic flight coordination</li>
                 </ul>
-                <a href="/itinerary-10-days/">View 10-Day Route</a>
+                <a href="/itinerary-10-days/" class="mr-card-link">View 10-Day Route</a>
             </div>
 
-            <div class="box">
-                <h3>12 Days – Cairo, Alexandria, Luxor, Aswan &amp; Abu Simbel</h3>
-                <ul>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">12 Days – Cairo, Alexandria, Luxor, Aswan &amp; Abu Simbel</h3>
+                <ul class="mr-dot-list">
                     <li>Combines Cairo and Alexandria with Luxor and Aswan, travelling via Edfu &amp; Kom Ombo by road or on an optional Nile cruise (quoted separately)</li>
                     <li>Covers Giza, GEM, Saqqara, Old Cairo, Alexandria, Luxor, Aswan &amp; Abu Simbel</li>
                     <li>Includes door-to-door hotel and airport transfers, plus cruise transfers if you add a cruise (optional Fayoum swap on request)</li>
                 </ul>
-                <a href="/itinerary-12-days/">View 12-Day Route</a>
+                <a href="/itinerary-12-days/" class="mr-card-link">View 12-Day Route</a>
             </div>
         </div>
     </section>
 
-    <section class="trust-info" aria-labelledby="inclusions-heading">
-        <h2 id="inclusions-heading" class="section-title">Airport Transfers, Hotels, Flights &amp; Nile Cruises</h2>
-        <div class="trust-grid">
-            <div class="trust-card transfers-card">
-                <h3>Airport Transfers</h3>
-                <p><strong>2 Tours, 3 Days and 4 Tours:</strong> a complimentary private arrival transfer from the airport is included; a departure transfer can be added to your quotation on request.</p>
-                <p><strong>5 Days Cairo &amp; Luxor:</strong> four airport transfers are included: Cairo arrival, Cairo airport for your flight to Luxor, Luxor arrival and Luxor departure.</p>
-                <p><strong>8, 10 and 12 Days:</strong> all airport transfers your itinerary requires are included: arrival in Cairo, transfers for your flight to Luxor, and departure in Aswan.</p>
-                <p><strong>4-Day Nile Cruise:</strong> transfers from Luxor airport or hotel to the ship, and from the ship to Aswan airport or hotel, are included.</p>
+    <section class="mr-tour-section mr-list-section" aria-labelledby="inclusions-heading">
+        <h2 id="inclusions-heading">Airport Transfers, Hotels, Flights &amp; Nile Cruises</h2>
+        <div class="mr-option-grid">
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">Airport Transfers</h3>
+                <p class="mr-card-text"><strong>2 Tours, 3 Days and 4 Tours:</strong> a complimentary private arrival transfer from the airport is included; a departure transfer can be added to your quotation on request.</p>
+                <p class="mr-card-text"><strong>5 Days Cairo &amp; Luxor:</strong> four airport transfers are included: Cairo arrival, Cairo airport for your flight to Luxor, Luxor arrival and Luxor departure.</p>
+                <p class="mr-card-text"><strong>8, 10 and 12 Days:</strong> all airport transfers your itinerary requires are included: arrival in Cairo, transfers for your flight to Luxor, and departure in Aswan.</p>
+                <p class="mr-card-text"><strong>4-Day Nile Cruise:</strong> transfers from Luxor airport or hotel to the ship, and from the ship to Aswan airport or hotel, are included.</p>
             </div>
-            <div class="trust-card">
-                <h3>Hotels &amp; Accommodation</h3>
-                <p>Hotels are not included in the price of our guided programmes. You can book your own hotels, or ask us to arrange them in a separate quotation with its own payment and cancellation terms. On the 4-Day Nile Cruise, three nights of 5-star cruise accommodation on a Full Board basis are part of the programme.</p>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">Hotels &amp; Accommodation</h3>
+                <p class="mr-card-text">Hotels are not included in the price of our guided programmes. You can book your own hotels, or ask us to arrange them in a separate quotation with its own payment and cancellation terms. On the 4-Day Nile Cruise, three nights of 5-star cruise accommodation on a Full Board basis are part of the programme.</p>
             </div>
-            <div class="trust-card">
-                <h3>Domestic Flights &amp; Nile Cruises</h3>
-                <p>Domestic flight tickets are not included. We can help arrange flights, in which case the airline's terms apply, or you can book them yourself. On the 8, 10 and 12-day programmes, a Luxor–Aswan Nile cruise can be added as an option and is quoted separately; it then replaces some hotel nights and road travel. Cruises arranged through us require a deposit of one cruise night per traveller, with the balance due seven days before departure.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="trust-info" aria-labelledby="suits-heading">
-        <h2 id="suits-heading" class="section-title">Which Program Suits You?</h2>
-        <p class="section-lead">A quick guide based on how much time you have and what you would like to see. Every programme can be adjusted to your arrival flight, hotel location and preferred pace.</p>
-        <div class="trust-grid">
-            <div class="trust-card">
-                <h3>A Few Days in Cairo</h3>
-                <p>The <a href="/itinerary-2-tours/">2-Tour</a> or <a href="/itinerary-4-tours/">4-Tour</a> packages let you choose your tours and space them across your stay; the <a href="/itinerary-3-days/">3-Day plan</a> fits three tours into a short visit.</p>
-            </div>
-            <div class="trust-card">
-                <h3>Cairo &amp; Luxor in Under a Week</h3>
-                <p>The <a href="/itinerary-5-days-cairo-luxor/">5-Day Cairo &amp; Luxor</a> programme, with a domestic flight between the two cities.</p>
-            </div>
-            <div class="trust-card">
-                <h3>Sailing the Nile</h3>
-                <p>The <a href="/itinerary-nile-cruise/">4-Day Luxor to Aswan Nile Cruise</a>, for travellers already planning a cruise.</p>
-            </div>
-            <div class="trust-card">
-                <h3>About One Week of Highlights</h3>
-                <p>The <a href="/itinerary-8-days/">8-Day</a> programme across Cairo, Luxor, Aswan and Abu Simbel.</p>
-            </div>
-            <div class="trust-card">
-                <h3>The Same Regions, Slower</h3>
-                <p>The <a href="/itinerary-10-days/">10-Day</a> programme, with more time in Aswan.</p>
-            </div>
-            <div class="trust-card">
-                <h3>The Most Complete Route</h3>
-                <p>The <a href="/itinerary-12-days/">12-Day</a> programme, adding Alexandria, with the option of a Nile cruise.</p>
-            </div>
-        </div>
-    </section>
-    <section class="trust-info" aria-labelledby="how-it-works-heading">
-        <h2 id="how-it-works-heading" class="section-title">How Our Private Itineraries Work</h2>
-        <div class="trust-grid">
-            <div class="trust-card">
-                <h3>Guided by Licensed Egyptologists</h3>
-                <p>Travel with <a href="/about/">Merna &amp; Rania</a>, two licensed female Egyptologist guides welcoming solo travelers, couples, <a href="/family-private-tours-egypt/">families</a>, and private groups. Rania has over 10 years of guiding experience, while Merna has over 5 years. Merna and Rania personally guide in Cairo, Giza, Alexandria and Fayoum, and you can request them, subject to availability. In Luxor and Aswan you are guided by licensed members of their team of 32 male and female guides, with female guides available on request; guiding is available in nine languages, all subject to availability.</p>
-            </div>
-            <div class="trust-card">
-                <h3>Transparent &amp; Unhurried Planning</h3>
-                <p>Every program is 100% private with clear inclusions and no forced shopping stops. Private guiding and transport need no deposit and can be cancelled free of charge. Hotels, Nile cruises and domestic flights arranged through us follow separate deposit and cancellation terms, shared before you confirm. Entrance tickets can be bought independently or included in your quotation. Review our <a href="/process-policies/">Booking Process &amp; Policies</a> or read <a href="/egypt-tour-reviews/">Guest Reviews</a> (84 reviews and recommendations as of December 2026, all five-star or recommended).</p>
-            </div>
-            <div class="trust-card">
-                <h3>Single-Day Tours &amp; Private Transfers</h3>
-                <p>Only need individual day trips or airport pickups? Explore our <a href="/day-tours/">Private Day Tours</a> or <a href="/transportation/">Private Transportation &amp; Transfers</a> to build a lighter schedule. Just passing through Cairo on a long airport connection? See our <a href="/cairo-layover-tour/">Cairo layover tour</a>.</p>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">Domestic Flights &amp; Nile Cruises</h3>
+                <p class="mr-card-text">Domestic flight tickets are not included. We can help arrange flights, in which case the airline's terms apply, or you can book them yourself. On the 8, 10 and 12-day programmes, a Luxor–Aswan Nile cruise can be added as an option and is quoted separately; it then replaces some hotel nights and road travel. Cruises arranged through us require a deposit of one cruise night per traveller, with the balance due seven days before departure.</p>
             </div>
         </div>
     </section>
 
-    <section class="cta container">
-        <h2 class="playfair">Plan Your Dates With Merna &amp; Rania</h2>
+    <section class="mr-tour-section mr-list-section" aria-labelledby="suits-heading">
+        <h2 id="suits-heading">Which Program Suits You?</h2>
+        <p>A quick guide based on how much time you have and what you would like to see. Every programme can be adjusted to your arrival flight, hotel location and preferred pace.</p>
+        <div class="mr-option-grid">
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">A Few Days in Cairo</h3>
+                <p class="mr-card-text">The <a href="/itinerary-2-tours/">2-Tour</a> or <a href="/itinerary-4-tours/">4-Tour</a> packages let you choose your tours and space them across your stay; the <a href="/itinerary-3-days/">3-Day plan</a> fits three tours into a short visit.</p>
+            </div>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">Cairo &amp; Luxor in Under a Week</h3>
+                <p class="mr-card-text">The <a href="/itinerary-5-days-cairo-luxor/">5-Day Cairo &amp; Luxor</a> programme, with a domestic flight between the two cities.</p>
+            </div>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">Sailing the Nile</h3>
+                <p class="mr-card-text">The <a href="/itinerary-nile-cruise/">4-Day Luxor to Aswan Nile Cruise</a>, for travellers already planning a cruise.</p>
+            </div>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">About One Week of Highlights</h3>
+                <p class="mr-card-text">The <a href="/itinerary-8-days/">8-Day</a> programme across Cairo, Luxor, Aswan and Abu Simbel.</p>
+            </div>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">The Same Regions, Slower</h3>
+                <p class="mr-card-text">The <a href="/itinerary-10-days/">10-Day</a> programme, with more time in Aswan.</p>
+            </div>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">The Most Complete Route</h3>
+                <p class="mr-card-text">The <a href="/itinerary-12-days/">12-Day</a> programme, adding Alexandria, with the option of a Nile cruise.</p>
+            </div>
+        </div>
+    </section>
+    <section class="mr-tour-section mr-list-section" aria-labelledby="how-it-works-heading">
+        <h2 id="how-it-works-heading">How Our Private Itineraries Work</h2>
+        <div class="mr-option-grid">
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">Guided by Licensed Egyptologists</h3>
+                <p class="mr-card-text">Travel with <a href="/about/">Merna &amp; Rania</a>, two licensed female Egyptologist guides welcoming solo travelers, couples, <a href="/family-private-tours-egypt/">families</a>, and private groups. Rania has over 10 years of guiding experience, while Merna has over 5 years. Merna and Rania personally guide in Cairo, Giza, Alexandria and Fayoum, and you can request them, subject to availability. In Luxor and Aswan you are guided by licensed members of their team of 32 male and female guides, with female guides available on request; guiding is available in nine languages, all subject to availability.</p>
+            </div>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">Transparent &amp; Unhurried Planning</h3>
+                <p class="mr-card-text">Every program is 100% private with clear inclusions and no forced shopping stops. Private guiding and transport need no deposit and can be cancelled free of charge. Hotels, Nile cruises and domestic flights arranged through us follow separate deposit and cancellation terms, shared before you confirm. Entrance tickets can be bought independently or included in your quotation. Review our <a href="/process-policies/">Booking Process &amp; Policies</a> or read <a href="/egypt-tour-reviews/">Guest Reviews</a> (84 reviews and recommendations as of December 2026, all five-star or recommended).</p>
+            </div>
+            <div class="mr-card mr-card-pad mr-option">
+                <h3 class="mr-card-title">Single-Day Tours &amp; Private Transfers</h3>
+                <p class="mr-card-text">Only need individual day trips or airport pickups? Explore our <a href="/day-tours/">Private Day Tours</a> or <a href="/transportation/">Private Transportation &amp; Transfers</a> to build a lighter schedule. Just passing through Cairo on a long airport connection? See our <a href="/cairo-layover-tour/">Cairo layover tour</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mr-final-cta mr-section">
+        <h2>Plan Your Dates With Merna &amp; Rania</h2>
         <p>Share your arrival and departure dates, group size, and whether you prefer guiding and private transport only or coordination with domestic flights, hotels, and a Nile cruise.</p>
-        <div class="cta-actions">
-            <a href="https://wa.me/201029545765" class="cta-btn" target="_blank" rel="noopener noreferrer">Plan Your Trip on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-            <a href="/contact/" class="cta-btn-outline">Contact Us</a>
-            <a href="/process-policies/" class="cta-btn-outline">Booking Process</a>
+        <div class="mr-hero-cta">
+            <a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Plan Your Trip on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a href="/contact/" class="mr-btn mr-btn-secondary">Contact Us</a>
+            <a href="/process-policies/" class="mr-btn mr-btn-secondary">Booking Process</a>
         </div>
     </section>
 </main>
 
-<footer class="master-footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="90" height="60" decoding="async">
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
                 <p>Official Licensed Private Tour Guides. Dedicated to providing secure and private archaeological experiences across Egypt for global travelers.</p>
             </div>
             <div>
-                <h2 class="footer-head">Navigate</h2>
-                <ul class="footer-links">
-                    <li><a href="https://mmernaguide.info/">Home</a></li>
-                    <li><a href="/day-tours/">Day Tours</a></li>
-                    <li><a href="/itineraries/">Our Programs</a></li>
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
                     <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-head">Support</h2>
-                <ul class="footer-links">
-                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
-                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    <li><a href="/process-policies/">Booking Process</a></li>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://mmernaguide.info/">Home Page</a></li>
+                    <li><a href="/day-tours/">Daily Private Tours</a></li>
+                    <li><a href="/itineraries/">Multi-Day Programs</a></li>
+                    <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
                     <li><a href="/privacy-policy/">Privacy Policy</a></li>
                     <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-head">Follow</h2>
-                <ul class="footer-links">
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
                     <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                     <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                     <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 </ul>
             </div>
         </div>
-        <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 40px; color: #777; font-size: 0.8rem; letter-spacing: 1px;">
+        <div class="mr-footer-bottom">
             © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
         </div>
     </div>
 </footer>
 
-<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
     <img src="/whatsapp-icon.svg" alt="" width="35" height="35" aria-hidden="true">
 </a></aside>
 
@@ -695,6 +559,7 @@
             });
         })();
     </script>
+<script src="/wa-float.js?v=2" defer></script>
 <script src="/copyright-year.js" defer></script>
 </body>
 </html>

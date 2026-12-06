@@ -159,192 +159,28 @@
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 600 900; size-adjust: 100.50%; ascent-override: 104.48%; descent-override: 34.83%; line-gap-override: 9.95%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
         @font-face { font-family: 'Playfair Display Fallback'; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold'); font-weight: 100 900; size-adjust: 105.54%; ascent-override: 102.52%; descent-override: 23.78%; line-gap-override: 0.00%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-        :root {
-            --gold: #C5A059;
-            --bg-dark: #0F0F0F;
-            --card-bg: #1A1A1A;
-            --white: #FFFFFF;
-            --text-gray: #A0A0A0;
-            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-
+        /* Page base. Components (header, hero, cards, sidebar, FAQ, footer) come from /components.css */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
-        body { background: var(--bg-dark); color: var(--white); overflow-x: hidden; scroll-behavior: smooth; }
-        .playfair { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
-        .container { max-width: 1400px; margin: 0 auto; width: 92%; }
-        .gold-text { color: var(--gold); }
-        .text-center { text-align: center; }
-
-        /* --- Header & Nav (Centered Links) --- */
-        .main-header {
-            background: rgba(15, 15, 15, 0.98);
-            padding: 20px 0;
-            border-bottom: 1px solid rgba(197, 160, 89, 0.1);
-            position: sticky; top: 0; z-index: 4000;
-        }
-        .header-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 50px; display: block; margin-bottom: 7px; }
-
-        .nav-container { flex-grow: 1; display: flex; justify-content: center; }
-        .nav-menu { list-style: none; display: flex; gap: 40px; }
-        .nav-menu a {
-            text-decoration: none; color: var(--white); font-size: 0.75rem;
-            letter-spacing: 2px; text-transform: uppercase; font-weight: 500;
-            transition: var(--transition);
-        }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
-
-        /* --- Mobile Navigation --- */
-        .hamburger { display: none; cursor: pointer; background: none; border: none; z-index: 5000; }
-        .hamburger span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.4s; }
-
-        @media (max-width: 992px) {
-            .hamburger { display: block; }
-            .nav-container {
-                position: fixed; right: -100%; top: 0; width: 100%; height: 100vh;
-                background: rgba(10, 10, 10, 0.98); flex-direction: column; justify-content: center;
-                transition: 0.6s cubic-bezier(0.77, 0, 0.175, 1); z-index: 4500;
-                display: flex; visibility: hidden;
-            }
-            .nav-container.active { right: 0; visibility: visible; }
-            .nav-menu { flex-direction: column; align-items: center; gap: 30px; }
-            .nav-menu a { font-size: 1.5rem; }
-
-            .hamburger.open span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
-            .hamburger.open span:nth-child(2) { opacity: 0; }
-            .hamburger.open span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
-        }
-
-        /* --- Page Intro --- */
-        .page-intro { padding: 120px 0 60px; text-align: center; }
-        .page-intro h1 { font-size: var(--mr-fs-h1); margin-bottom: 25px; line-height: var(--mr-lh-h1); text-wrap: balance; }
-        .page-intro p { max-width: 850px; margin: 0 auto; color: var(--text-gray); line-height: var(--mr-lh-lead); font-size: var(--mr-fs-lead); }
-        .intro-divider { width: 80px; height: 2px; background: var(--gold); margin: 30px auto; }
-
-        /* --- Tours Grid (Premium Cards) --- */
-        .tours-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 40px;
-            margin-bottom: 120px;
-        }
-        .tour-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(197, 160, 89, 0.05);
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            transition: var(--transition);
-            overflow: hidden;
-        }
-        .tour-card:hover { transform: translateY(-12px); border-color: var(--gold); box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
-
-        .card-img-wrapper { aspect-ratio: 4 / 3; overflow: hidden; position: relative; }
-        .card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s ease; filter: brightness(0.9); }
-        .tour-card:hover .card-img-wrapper img { transform: scale(1.08); filter: brightness(1); }
-
-        .card-info { padding: 45px; text-align: center; }
-        .card-info h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); margin-bottom: 20px; letter-spacing: 1px; overflow-wrap: break-word; }
-        .card-info p { color: #888; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 30px; min-height: 60px; }
-        .card-btn { color: var(--gold); font-size: var(--mr-fs-btn); letter-spacing: var(--mr-ls-btn); text-transform: uppercase; font-weight: var(--mr-fw-btn); border-bottom: 1px solid var(--gold); padding-bottom: 8px; transition: 0.3s; line-height: var(--mr-lh-btn); }
-        .tour-card:hover .card-btn { color: var(--white); border-color: var(--white); }
-
-        /* --- Footer (Clean Multi-Column) --- */
-        .master-footer { background: #050505; padding: 100px 0 30px; border-top: 1px solid var(--gold); }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 80px; }
-        .footer-brand img { height: 65px; margin-bottom: 35px; }
-        .footer-brand p { color: #777; font-size: 0.9rem; line-height: 1.8; max-width: 400px; }
-        .footer-head { color: var(--gold); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 35px; font-weight: 700; }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 18px; }
-        .footer-links a, .footer-links span { color: #888; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
-        .footer-links a:hover { color: var(--gold); padding-left: 8px; }
-
-        @media (max-width: 1100px) {
-            .tours-grid { grid-template-columns: 1fr; max-width: 800px; margin-left: auto; margin-right: auto; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 768px) {
-            .footer-grid { grid-template-columns: 1fr; text-align: center; }
-            .footer-brand p { margin: 0 auto; }
-            .page-intro h1 { font-size: var(--mr-fs-h1); }
-        }
-
-        /* --- Planning Help --- */
-        .tours-help { max-width: 850px; margin: -40px auto 120px; text-align: center; }
-        .tours-help h2 { font-size: var(--mr-fs-h2); margin-bottom: 20px; line-height: var(--mr-lh-h2); }
-        .tours-help p { color: var(--text-gray); line-height: var(--mr-lh-body); margin-bottom: 30px; font-size: var(--mr-fs-body); }
-        .help-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 32px; }
-        .help-links a { color: var(--gold); text-decoration: none; font-size: var(--mr-fs-btn); letter-spacing: var(--mr-ls-btn); text-transform: uppercase; font-weight: var(--mr-fw-btn); border-bottom: 1px solid var(--gold); padding-bottom: 8px; transition: 0.3s; line-height: var(--mr-lh-btn); }
-        .help-links a:hover { color: var(--white); border-color: var(--white); }
-
-        .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
-        .wa-float:hover { transform: scale(1.1); }
-
-        /* Accessibility: visible keyboard focus */
-        a:focus-visible, button:focus-visible {
-            outline: 2px solid var(--gold);
-            outline-offset: 3px;
-        }
-
+        html { overflow-x: clip; scroll-behavior: smooth; }
+        body { background: #0F0F0F; color: #FFFFFF; overflow-x: clip; }
+        a { color: #C5A059; text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #FFFFFF; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #C5A059; outline-offset: 3px; }
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-        }
-        /* Audience cards: compact companions to the four main categories */
-        .audience-section { margin: -40px 0 120px; }
-        .audience-section > h2 { text-align: center; font-size: var(--mr-fs-h2); margin-bottom: 40px; line-height: var(--mr-lh-h2); }
-        .audience-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
-        .audience-card .card-img-wrapper { aspect-ratio: 16 / 9; }
-        .audience-card .card-info { padding: 30px; }
-        .audience-card .card-info h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 12px; line-height: var(--mr-lh-card); }
-        .audience-card .card-info p { min-height: 0; margin-bottom: 22px; }
-        @media (max-width: 1100px) {
-            .audience-grid { grid-template-columns: 1fr; max-width: 800px; margin-left: auto; margin-right: auto; }
-        }
-        /* Booking assurances (shared trust pattern) */
-        .tb-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 24px auto 0; padding: 0; max-width: 760px; }
-        .tb-row li { display: inline-flex; align-items: baseline; gap: 8px; color: #d8d8d8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-        .tb-row li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; }
-        p.tb-scope { margin: 12px auto 0; max-width: 760px; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); text-align: center; }
-        .tb-scope a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-        p.tb-scope.tb-quote { margin-bottom: 30px; }
-        /* Batch 4: tour-choice guide, standard inclusions and FAQ (scoped) */
-        .tours-guide { max-width: 1000px; margin: -40px auto 120px; }
-        .tours-guide > h2 { text-align: center; font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); margin-bottom: 30px; }
-        .tours-guide > p { color: var(--text-gray); font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin: 0 auto 20px; max-width: 850px; }
-        .tours-guide a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-        .tg-table { width: 100%; border-collapse: collapse; }
-        .tg-table th, .tg-table td { text-align: left; vertical-align: top; padding: 18px 16px; border-bottom: 1px solid #222; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
-        .tg-table thead th { color: var(--gold); font-size: var(--mr-fs-small); text-transform: uppercase; letter-spacing: 2px; }
-        .tg-table tbody th { color: #fff; font-weight: 600; width: 30%; }
-        .tg-table td { color: var(--text-gray); }
-        .tg-table ul { list-style: none; margin: 0; padding: 0; }
-        .tg-table li { margin: 0 0 8px; }
-        .tg-list { list-style: none; margin: 0 auto; padding: 0; max-width: 850px; }
-        .tg-list li { color: var(--text-gray); font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin: 0 0 14px; }
-        .tg-list strong, .tg-faq h3 { color: #fff; }
-        .tg-faq { max-width: 850px; margin: 0 auto; }
-        .tg-faq h3 { font-size: var(--mr-fs-h3); line-height: var(--mr-lh-h3); color: var(--gold); margin: 0 0 10px; }
-        .tg-faq div { border-bottom: 1px solid #222; padding: 22px 0; }
-        .tg-faq p { color: var(--text-gray); font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
-        @media (max-width: 600px) {
-            .tg-table thead { display: none; }
-            .tg-table, .tg-table tbody, .tg-table tr, .tg-table th, .tg-table td { display: block; width: 100%; }
-            .tg-table tbody th { width: 100%; padding-bottom: 6px; border-bottom: 0; }
-            .tg-table td { padding-top: 0; }
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
     </style>
+    <link rel="stylesheet" href="/components.css?v=6">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
-<body>
+<body class="mr-ds">
 
-<header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo">
-            <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async">
-        </a>
-        <nav class="nav-container" id="nav-container" aria-label="Main">
-            <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/" class="active" aria-current="page">Our Tours</a></li>
@@ -354,120 +190,122 @@
                 <li><a href="/blogs/">Travel Guide</a></li>
             </ul>
         </nav>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container">
-            <span></span><span></span><span></span>
-        </button>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main id="main-content" class="container">
-    <section class="page-intro">
-        <h1 class="playfair gold-text">Private Tours in Egypt</h1>
-        <div class="intro-divider"></div>
-        <p>Explore Egypt your way with private, flexible tours. Merna and Rania are licensed female Egyptologists, Rania with over 10 years of guiding experience and Merna with over 5 years, supported by a team of 32 licensed male and female guides offering nine languages, subject to availability.</p>
+<main id="main-content" class="mr-container mr-list">
+    <nav class="mr-breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://mmernaguide.info/">Home</a> › <span aria-current="page">Our Tours</span>
+    </nav>
+    <section class="mr-page-hero">
+        <h1 class="mr-hero-title">Private Tours in Egypt</h1>
+        <p class="mr-hero-lead">Explore Egypt your way with private, flexible tours. Merna and Rania are licensed female Egyptologists, Rania with over 10 years of guiding experience and Merna with over 5 years, supported by a team of 32 licensed male and female guides offering nine languages, subject to availability.</p>
     </section>
 
-    <section class="tours-grid">
-        <a href="/day-tours/" class="tour-card">
-            <div class="card-img-wrapper">
+    <section class="mr-tile-grid mr-tile-grid-4" aria-label="Tour categories">
+        <a href="/day-tours/" class="mr-tile">
+            <div class="mr-tile-media">
                 <img src="/giza-sphinx-private-tour-group-selfie.webp" alt="Smiling private tour group posing near the Great Sphinx and Pyramids of Giza, Egypt." width="1600" height="1200" fetchpriority="high" decoding="async">
             </div>
-            <div class="card-info">
-                <h2 class="playfair">Private Day Tours</h2>
-                <p>Private guided day trips from Cairo and Giza to the Pyramids, Saqqara, historic Cairo, museums, and beyond.</p>
-                <span class="card-btn">Explore Day Tours</span>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Private Day Tours</h2>
+                <p class="mr-tile-text">Private guided day trips from Cairo and Giza to the Pyramids, Saqqara, historic Cairo, museums, and beyond.</p>
+                <span class="mr-tile-cta">Explore Day Tours</span>
             </div>
         </a>
 
-        <a href="/itineraries/" class="tour-card">
-            <div class="card-img-wrapper">
+        <a href="/itineraries/" class="mr-tile">
+            <div class="mr-tile-media">
                 <img src="/luxor-hatshepsut-temple-private-tour-group.webp" alt="Private tour group in front of the terraced Temple of Hatshepsut on Luxor's West Bank" width="997" height="731" loading="lazy" decoding="async">
             </div>
-            <div class="card-info">
-                <h2 class="playfair">Multi-Day Itineraries</h2>
-                <p>Private travel programs from 2 to 12 days covering Cairo, Luxor, Aswan, and more, shaped around your pace.</p>
-                <span class="card-btn">View Itineraries</span>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Multi-Day Itineraries</h2>
+                <p class="mr-tile-text">Private travel programs from 2 to 12 days covering Cairo, Luxor, Aswan, and more, shaped around your pace.</p>
+                <span class="mr-tile-cta">View Itineraries</span>
             </div>
         </a>
 
-        <a href="/transportation/" class="tour-card">
-            <div class="card-img-wrapper">
+        <a href="/transportation/" class="mr-tile">
+            <div class="mr-tile-media">
                 <img src="/private-transportation-egypt.webp" alt="White private tour van with Egyptian Tour Guide branding parked outside Cairo International Airport" width="1483" height="1536" loading="lazy" decoding="async">
             </div>
-            <div class="card-info">
-                <h2 class="playfair">Private Transportation</h2>
-                <p>Private air-conditioned vehicles with professional drivers for airport transfers, day trips, and travel between cities.</p>
-                <span class="card-btn">View Transport Options</span>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Private Transportation</h2>
+                <p class="mr-tile-text">Private air-conditioned vehicles with professional drivers for airport transfers, day trips, and travel between cities.</p>
+                <span class="mr-tile-cta">View Transport Options</span>
             </div>
         </a>
 
-        <a href="/things-to-do-in-cairo/" class="tour-card">
-            <div class="card-img-wrapper">
+        <a href="/things-to-do-in-cairo/" class="mr-tile">
+            <div class="mr-tile-media">
                 <img src="/things-to-do-in-cairo-activities.webp" alt="Collage of Cairo activities featuring quad biking near the Giza Pyramids, a Nile felucca ride, a camel ride, and guests at El Fishawy Café in Khan el-Khalili." width="800" height="600" loading="lazy" decoding="async">
             </div>
-            <div class="card-info">
-                <h2 class="playfair">Things to Do in Cairo</h2>
-                <p>Camel rides, quad biking, Nile felucca rides, Khan El Khalili, and other experiences in and around Cairo.</p>
-                <span class="card-btn">Discover Cairo Experiences</span>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Things to Do in Cairo</h2>
+                <p class="mr-tile-text">Camel rides, quad biking, Nile felucca rides, Khan El Khalili, and other experiences in and around Cairo.</p>
+                <span class="mr-tile-cta">Discover Cairo Experiences</span>
             </div>
         </a>
     </section>
 
-    <section class="audience-section" aria-labelledby="audience-heading">
-        <h2 id="audience-heading" class="playfair gold-text">Find the Right Private Tour for You</h2>
-        <div class="audience-grid">
-            <a href="/female-tour-guides-egypt/" class="tour-card audience-card">
-                <div class="card-img-wrapper">
+    <section class="mr-tour-section mr-list-section" aria-labelledby="audience-heading">
+        <h2 id="audience-heading">Find the Right Private Tour for You</h2>
+        <div class="mr-tile-grid mr-tile-grid-2">
+            <a href="/female-tour-guides-egypt/" class="mr-tile">
+                <div class="mr-tile-media">
                     <img src="/about1.webp" alt="Merna and Rania, licensed Egyptologist tour guides, smiling together outdoors in Egypt" width="1228" height="1224" loading="lazy" decoding="async">
                 </div>
-                <div class="card-info">
-                    <h3>Tours With a Female Guide</h3>
-                    <p>Travel with Merna, Rania or another licensed female guide from our team, subject to availability.</p>
-                    <span class="card-btn">Explore Female-Guided Tours</span>
+                <div class="mr-tile-body">
+                    <h3 class="mr-tile-title">Tours With a Female Guide</h3>
+                    <p class="mr-tile-text">Travel with Merna, Rania or another licensed female guide from our team, subject to availability.</p>
+                    <span class="mr-tile-cta">Explore Female-Guided Tours</span>
                 </div>
             </a>
-            <a href="/family-private-tours-egypt/" class="tour-card audience-card">
-                <div class="card-img-wrapper">
+            <a href="/family-private-tours-egypt/" class="mr-tile">
+                <div class="mr-tile-media">
                     <img src="/family-tour-great-sphinx-giza-pyramids.webp" alt="A family of four smiling during a private tour in front of the Great Sphinx, with a pyramid behind them at Giza" width="824" height="739" loading="lazy" decoding="async">
                 </div>
-                <div class="card-info">
-                    <h3>Family-Friendly Private Tours</h3>
-                    <p>Private tours paced for families, with flexible timing and routes planned around your group.</p>
-                    <span class="card-btn">Plan a Family Tour</span>
+                <div class="mr-tile-body">
+                    <h3 class="mr-tile-title">Family-Friendly Private Tours</h3>
+                    <p class="mr-tile-text">Private tours paced for families, with flexible timing and routes planned around your group.</p>
+                    <span class="mr-tile-cta">Plan a Family Tour</span>
                 </div>
             </a>
         </div>
     </section>
 
-    <section class="tours-guide" aria-labelledby="time-heading">
-        <h2 id="time-heading" class="playfair gold-text">Choose by the Time You Have</h2>
+    <section class="mr-tour-section mr-list-section" aria-labelledby="time-heading">
+        <h2 id="time-heading">Choose by the Time You Have</h2>
         <p>Typical lengths as shown on each tour page. Actual timing depends on traffic, your pickup point and your pace.</p>
-        <table class="tg-table">
-            <thead><tr><th scope="col">Time available</th><th scope="col">Private options</th></tr></thead>
-            <tbody>
-                <tr><th scope="row">Half a day</th><td><ul><li><a href="/giza-pyramids-sphinx-private-tour/">Giza Pyramids &amp; Sphinx</a>: about 4–5 hours</li><li><a href="/grand-egyptian-museum-private-tour/">Grand Egyptian Museum</a>: about 4–6 hours</li><li><a href="/garbage-city-cave-church-tour/">Garbage City &amp; Cave Church</a>: about 4–5 hours</li></ul></td></tr>
-                <tr><th scope="row">A full day in Cairo</th><td><ul><li><a href="/giza-gem/">Giza Pyramids &amp; GEM</a>: about 8 hours</li><li><a href="/memphis-saqqara-dahshur/">Memphis, Saqqara &amp; Dahshur</a>: about 7–9 hours</li><li><a href="/islamic-coptic-cairo/">Islamic &amp; Coptic Cairo</a>: about 8 hours</li><li><a href="/egyptian-museum-nmec-tour/">Egyptian Museum &amp; NMEC</a>: about 6–8 hours</li></ul></td></tr>
-                <tr><th scope="row">A long day from Cairo</th><td><ul><li><a href="/alexandria-day-tour/">Alexandria</a>: about 10–12 hours</li><li><a href="/fayoum-day-tour/">Fayoum</a>: about 10 hours</li></ul></td></tr>
-                <tr><th scope="row">Between flights</th><td><ul><li><a href="/cairo-layover-tour/">Cairo layover tour</a>: for layovers of at least 10 hours, with the return to the airport at least 3 hours before your onward flight</li></ul></td></tr>
-                <tr><th scope="row">Staying on the Red Sea</th><td><ul><li><a href="/day-trips-from-hurghada/">Day trips from Hurghada</a>: a long day with about 4–6 hours of road travel each way depending on the destination, or an overnight trip</li></ul></td></tr>
-                <tr><th scope="row">Several days</th><td><ul><li>Tour-count packages: <a href="/itinerary-2-tours/">2-Tour</a> and <a href="/itinerary-4-tours/">4-Tour</a></li><li>Fixed-length itineraries: <a href="/itinerary-3-days/">3 days</a>, <a href="/itinerary-5-days-cairo-luxor/">5 days</a>, <a href="/itinerary-8-days/">8 days</a>, <a href="/itinerary-10-days/">10 days</a>, <a href="/itinerary-12-days/">12 days</a> and the <a href="/itinerary-nile-cruise/">4-day / 3-night Nile cruise</a></li></ul></td></tr>
-            </tbody>
-        </table>
+        <div class="mr-table-wrap">
+            <table class="mr-compare mr-list-table">
+                <thead><tr><th scope="col">Time available</th><th scope="col">Private options</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Half a day</th><td data-label="Private options"><ul><li><a href="/giza-pyramids-sphinx-private-tour/">Giza Pyramids &amp; Sphinx</a>: about 4–5 hours</li><li><a href="/grand-egyptian-museum-private-tour/">Grand Egyptian Museum</a>: about 4–6 hours</li><li><a href="/garbage-city-cave-church-tour/">Garbage City &amp; Cave Church</a>: about 4–5 hours</li></ul></td></tr>
+                    <tr><th scope="row">A full day in Cairo</th><td data-label="Private options"><ul><li><a href="/giza-gem/">Giza Pyramids &amp; GEM</a>: about 8 hours</li><li><a href="/memphis-saqqara-dahshur/">Memphis, Saqqara &amp; Dahshur</a>: about 7–9 hours</li><li><a href="/islamic-coptic-cairo/">Islamic &amp; Coptic Cairo</a>: about 8 hours</li><li><a href="/egyptian-museum-nmec-tour/">Egyptian Museum &amp; NMEC</a>: about 6–8 hours</li></ul></td></tr>
+                    <tr><th scope="row">A long day from Cairo</th><td data-label="Private options"><ul><li><a href="/alexandria-day-tour/">Alexandria</a>: about 10–12 hours</li><li><a href="/fayoum-day-tour/">Fayoum</a>: about 10 hours</li></ul></td></tr>
+                    <tr><th scope="row">Between flights</th><td data-label="Private options"><ul><li><a href="/cairo-layover-tour/">Cairo layover tour</a>: for layovers of at least 10 hours, with the return to the airport at least 3 hours before your onward flight</li></ul></td></tr>
+                    <tr><th scope="row">Staying on the Red Sea</th><td data-label="Private options"><ul><li><a href="/day-trips-from-hurghada/">Day trips from Hurghada</a>: a long day with about 4–6 hours of road travel each way depending on the destination, or an overnight trip</li></ul></td></tr>
+                    <tr><th scope="row">Several days</th><td data-label="Private options"><ul><li>Tour-count packages: <a href="/itinerary-2-tours/">2-Tour</a> and <a href="/itinerary-4-tours/">4-Tour</a></li><li>Fixed-length itineraries: <a href="/itinerary-3-days/">3 days</a>, <a href="/itinerary-5-days-cairo-luxor/">5 days</a>, <a href="/itinerary-8-days/">8 days</a>, <a href="/itinerary-10-days/">10 days</a>, <a href="/itinerary-12-days/">12 days</a> and the <a href="/itinerary-nile-cruise/">4-day / 3-night Nile cruise</a></li></ul></td></tr>
+                </tbody>
+            </table>
+        </div>
     </section>
 
-    <section class="tours-guide" aria-labelledby="giza-choice-heading">
-        <h2 id="giza-choice-heading" class="playfair gold-text">Pyramids, the GEM, or Both?</h2>
-        <ul class="tg-list">
+    <section class="mr-tour-section mr-list-section" aria-labelledby="giza-choice-heading">
+        <h2 id="giza-choice-heading">Pyramids, the GEM, or Both?</h2>
+        <ul class="mr-star-list">
             <li><strong>Both in one day:</strong> the <a href="/giza-gem/">Giza Pyramids &amp; Grand Egyptian Museum tour</a>, a classic first day in Cairo.</li>
             <li><strong>The pyramids at an unhurried pace:</strong> the <a href="/giza-pyramids-sphinx-private-tour/">Giza Pyramids &amp; Sphinx tour</a>, dedicated to the plateau, the Sphinx and the Valley Temple.</li>
             <li><strong>The museum in depth:</strong> the <a href="/grand-egyptian-museum-private-tour/">Grand Egyptian Museum tour</a>, with more time for the galleries, including the Tutankhamun Galleries and the Khufu Boats Museum.</li>
         </ul>
     </section>
 
-    <section class="tours-guide" aria-labelledby="standard-heading">
-        <h2 id="standard-heading" class="playfair gold-text">What Our Standard Guided Tours Include</h2>
+    <section class="mr-tour-section mr-list-section" aria-labelledby="standard-heading">
+        <h2 id="standard-heading">What Our Standard Guided Tours Include</h2>
         <p>What is included depends on the service you choose and your quotation. Our standard private guided day tours usually include:</p>
-        <ul class="tg-list">
+        <ul class="mr-star-list">
             <li><strong>A licensed guide</strong> from our team of 32 licensed guides, in your preferred language where available.</li>
             <li><strong>A private air-conditioned vehicle</strong> chosen for your group size. Child seats are available by prior arrangement, subject to availability, at an additional charge.</li>
             <li><strong>Hotel pickup and drop-off</strong> in standard Cairo and Giza locations. Other areas may carry an extra charge.</li>
@@ -477,95 +315,102 @@
         <p>Private transportation services and some activities do not automatically include a guide. Each service page and your quotation show exactly what is included.</p>
     </section>
 
-    <section class="tours-guide" aria-labelledby="tours-faq-heading">
-        <h2 id="tours-faq-heading" class="playfair gold-text">Private Tours FAQ</h2>
-        <div class="tg-faq">
-            <div>
+    <section class="mr-faq mr-section" aria-labelledby="tours-faq-heading">
+        <h2 id="tours-faq-heading" class="mr-faq-title">Private Tours FAQ</h2>
+        <div class="mr-faq-list">
+            <div class="mr-faq-item">
                 <h3>Are your tours private?</h3>
                 <p>Yes. Our guided tours are private: only your group, your guide and your driver. We do not run shared group tours.</p>
             </div>
-            <div>
+            <div class="mr-faq-item">
                 <h3>Can we change the itinerary?</h3>
                 <p>Yes, within reason. Your guide can adjust the order, pace and time at each site within the agreed tour length and site opening hours. Adding sites or extending the day may change your quotation.</p>
             </div>
-            <div>
+            <div class="mr-faq-item">
                 <h3>Can we book a female guide?</h3>
                 <p>Yes. Merna and Rania are licensed female Egyptologists, and our team includes other licensed female guides. Requests are subject to availability. Our drivers are male.</p>
             </div>
-            <div>
+            <div class="mr-faq-item">
                 <h3>Which languages do your guides speak?</h3>
                 <p>Our team guides in nine languages, subject to availability: Arabic, English, Chinese, Italian, Japanese, French, German, Spanish and Greek.</p>
             </div>
-            <div>
+            <div class="mr-faq-item">
                 <h3>Can we book at short notice?</h3>
                 <p>Yes, subject to the availability of a guide and a vehicle and to any required permits. Day trips from Hurghada need at least 48 hours' notice.</p>
             </div>
         </div>
     </section>
 
-    <section class="tours-help" aria-labelledby="tours-help-heading">
-        <h2 id="tours-help-heading" class="playfair gold-text">Not Sure Where to Start?</h2>
+    <section class="mr-final-cta mr-section" aria-labelledby="tours-help-heading">
+        <h2 id="tours-help-heading">Not Sure Where to Start?</h2>
         <p>Tell us your travel dates, group size, and interests, and we will suggest suitable private options.</p>
-        <ul class="tb-row" role="list" aria-label="Private tour booking assurances">
+        <ul class="mr-trust-list mr-trust-row" role="list" aria-label="Private tour booking assurances">
             <li>No deposit</li>
             <li>Free cancellation</li>
             <li>Pay when you meet your guide</li>
             <li>Tips always optional</li>
             <li>No hidden fees</li>
         </ul>
-        <p class="tb-scope">For standard private tours. Hotels, Nile cruises and domestic flights follow separate terms.</p>
-        <p class="tb-scope tb-quote">Every quote is individual: it depends on your group size, tour length, guide language, vehicle, entrance tickets and pickup location or travel distance. <a href="/process-policies/#quote-factors">See what shapes your quote</a>.</p>
-        <div class="help-links">
-            <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20help%20choosing%20a%20private%20tour%20in%20Egypt." target="_blank" rel="noopener noreferrer">Chat on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-            <a href="/process-policies/">Booking Process &amp; Policies</a>
-            <a href="/contact/">Contact Us</a>
+        <p class="mr-trust-note">For standard private tours. Hotels, Nile cruises and domestic flights follow separate terms.</p>
+        <p class="mr-trust-note">Every quote is individual: it depends on your group size, tour length, guide language, vehicle, entrance tickets and pickup location or travel distance. <a href="/process-policies/#quote-factors">See what shapes your quote</a>.</p>
+        <div class="mr-hero-cta">
+            <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20help%20choosing%20a%20private%20tour%20in%20Egypt." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Chat on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a href="/process-policies/" class="mr-btn mr-btn-secondary">Booking Process &amp; Policies</a>
+            <a href="/contact/" class="mr-btn mr-btn-secondary">Contact Us</a>
         </div>
     </section>
 </main>
 
-<footer class="master-footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="98" height="65" decoding="async">
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
                 <p>Official Licensed Private Tour Guides. Dedicated to providing secure and private archaeological experiences across Egypt for global travelers.</p>
             </div>
             <div>
-                <h2 class="footer-head">Navigate</h2>
-                <ul class="footer-links">
-                    <li><a href="https://mmernaguide.info/">Home</a></li>
-                    <li><a href="/about/">About Us</a></li>
-                    <li><a href="/tours/">Our Premium Tours</a></li>
-                    <li><a href="/contact/">Contact Support</a></li>
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-head">Direct Contact</h2>
-                <ul class="footer-links">
-                    <li><a href="mailto:mmernaguide@mmernaguide.info">✉️ Email Us</a></li>
-                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">📞 +20 102 954 5765<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    <li><span>📍 Egypt HQ</span></li>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://mmernaguide.info/">Home Page</a></li>
+                    <li><a href="/day-tours/">Daily Private Tours</a></li>
+                    <li><a href="/itineraries/">Multi-Day Programs</a></li>
+                    <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
                     <li><a href="/privacy-policy/">Privacy Policy</a></li>
                     <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-head">Follow</h2>
-                <ul class="footer-links">
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
                     <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                     <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                     <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    <li><a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer">TripAdvisor<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 </ul>
             </div>
         </div>
-        <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 40px; color: #777; font-size: 0.8rem; letter-spacing: 1px;">
-            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA & RANIA. ALL RIGHTS RESERVED.
+        <div class="mr-footer-bottom">
+            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
         </div>
     </div>
 </footer>
 
-<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
     <img src="/whatsapp-icon.svg" alt="" width="35" height="35" aria-hidden="true">
 </a></aside>
 
@@ -617,6 +462,7 @@
             });
         })();
     </script>
+<script src="/wa-float.js?v=2" defer></script>
 <script src="/copyright-year.js" defer></script>
 </body>
 </html>

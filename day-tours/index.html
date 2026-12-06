@@ -265,141 +265,29 @@
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 600 900; size-adjust: 100.50%; ascent-override: 104.48%; descent-override: 34.83%; line-gap-override: 9.95%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
         @font-face { font-family: 'Playfair Display Fallback'; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold'); font-weight: 100 900; size-adjust: 105.54%; ascent-override: 102.52%; descent-override: 23.78%; line-gap-override: 0.00%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-        :root {
-            --gold: #C5A059;
-            --bg-dark: #0F0F0F;
-            --card-bg: #1A1A1A;
-            --white: #FFFFFF;
-            --text-gray: #A0A0A0;
-            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-
+        /* Page base. Components (header, hero, cards, sidebar, FAQ, footer) come from /components.css */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
-        body { background: var(--bg-dark); color: var(--white); overflow-x: hidden; scroll-behavior: smooth; }
-        .playfair { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
-        .container { max-width: 1400px; margin: 0 auto; width: 92%; }
-        .gold-text { color: var(--gold); }
-        .text-center { text-align: center; }
-
-        /* --- Header & Unified Navigation (Centered) --- */
-        .main-header {
-            background: rgba(15, 15, 15, 0.98);
-            padding: 20px 0;
-            border-bottom: 1px solid rgba(197, 160, 89, 0.1);
-            position: sticky; top: 0; z-index: 4000;
+        html { overflow-x: clip; scroll-behavior: smooth; }
+        body { background: #0F0F0F; color: #FFFFFF; overflow-x: clip; }
+        a { color: #C5A059; text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #FFFFFF; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #C5A059; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
-        .header-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 50px; display: block; margin-bottom: 7px; }
-        
-        .nav-container { flex-grow: 1; display: flex; justify-content: center; }
-        .nav-menu { list-style: none; display: flex; gap: 30px; }
-        .nav-menu a { text-decoration: none; color: var(--white); font-size: 0.75rem; white-space: nowrap; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; transition: var(--transition); }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
-
-        /* --- Mobile Navigation --- */
-        .hamburger { display: none; cursor: pointer; background: none; border: none; z-index: 5000; }
-        .hamburger span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.4s; }
-        
-        @media (max-width: 992px) {
-            .hamburger { display: block; }
-            .nav-container {
-                position: fixed; right: -100%; top: 0; width: 100%; height: 100vh;
-                background: rgba(10, 10, 10, 0.98); flex-direction: column; justify-content: center;
-                transition: 0.6s cubic-bezier(0.77, 0, 0.175, 1); z-index: 4500; visibility: hidden;
-            }
-            .nav-container.active { right: 0; visibility: visible; }
-            .nav-menu { flex-direction: column; align-items: center; gap: 30px; }
-            .nav-menu a { font-size: 1.5rem; }
-            .hamburger.open span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
-            .hamburger.open span:nth-child(2) { opacity: 0; }
-            .hamburger.open span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
-        }
-
-        /* --- Page Hero --- */
-        .page-intro { padding: 120px 0 60px; text-align: center; }
-        .page-intro h1 { font-size: var(--mr-fs-h1); margin-bottom: 25px; line-height: var(--mr-lh-h1); text-wrap: balance; }
-        .divider { width: 80px; height: 2px; background: var(--gold); margin: 30px auto; }
-
-        /* --- Day Tours Grid --- */
-        .tours-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-bottom: 100px; }
-        .tour-box { 
-            background: var(--card-bg); 
-            border: 1px solid rgba(197, 160, 89, 0.05); 
-            transition: var(--transition);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-        .tour-box:hover { border-color: var(--gold); transform: translateY(-10px); box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
-        .tour-box img { width: 100%; height: 350px; object-fit: cover; transition: 0.6s; filter: brightness(0.8); }
-        .tour-box:hover img { transform: scale(1.08); filter: brightness(1); }
-
-        .tour-content { padding: 45px; text-align: center; }
-        .tour-content h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 20px; line-height: var(--mr-lh-card); }
-        .tour-content p { color: #888; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 30px; }
-        
-        .info-btn { 
-            display: inline-block; padding: 15px 35px; 
-            border: 1px solid var(--gold); color: var(--gold); 
-            text-decoration: none; font-weight: var(--mr-fw-btn); letter-spacing: var(--mr-ls-btn);
-            text-transform: uppercase; font-size: var(--mr-fs-btn); transition: 0.4s; line-height: var(--mr-lh-btn);
-        }
-        .info-btn:hover { background: var(--gold); color: #000; }
-        .info-btn:focus-visible, .help-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-
-        /* --- Planning Help --- */
-        .tours-help { max-width: 850px; margin: 0 auto 120px; text-align: center; }
-        .tours-help h2 { font-size: var(--mr-fs-h2); margin-bottom: 20px; line-height: var(--mr-lh-h2); }
-        .tours-help p { color: var(--text-gray); line-height: var(--mr-lh-body); margin-bottom: 30px; font-size: var(--mr-fs-body); }
-        .tours-help p a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-        .tours-help p.tb-scope { margin: 12px auto 30px; max-width: 760px; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); text-align: center; }
-        .help-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 32px; }
-        .help-links a { color: var(--gold); text-decoration: none; font-size: var(--mr-fs-btn); letter-spacing: var(--mr-ls-btn); text-transform: uppercase; font-weight: var(--mr-fw-btn); border-bottom: 1px solid var(--gold); padding-bottom: 8px; transition: 0.3s; line-height: var(--mr-lh-btn); }
-        .help-links a:hover { color: var(--white); border-color: var(--white); }
-        @media (max-width: 1100px) { .tours-help { margin-top: 80px; } }
-
-        /* --- Day Tours card photo framing (per-photo focal point) --- */
-        .tour-box img.card-img-pos-25 { object-position: 50% 25%; }
-        .tour-box img.card-img-pos-30 { object-position: 50% 30%; }
-        .tour-box img.card-img-pos-40 { object-position: 50% 40%; }
-        .tour-box img.card-img-pos-45 { object-position: 50% 45%; }
-        .tour-box img.card-img-pos-50 { object-position: 50% 50%; }
-        .tour-box img.card-img-pos-65 { object-position: 50% 65%; }
-        /* Center a lone last card in the two-column desktop grid */
-        @media (min-width: 1101px) { .tours-grid > .tour-box:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 40px) / 2); } }
-
-        /* --- Footer (Unified) --- */
-        .master-footer { background: #050505; padding: 100px 0 30px; border-top: 1px solid var(--gold); }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 80px; }
-        .footer-brand img { height: 60px; margin-bottom: 30px; }
-        .footer-head { color: var(--gold); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 35px; font-weight: 700; }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 18px; }
-        .footer-links a { color: #888; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
-        .footer-links a:hover { color: var(--gold); padding-left: 8px; }
-
-        @media (max-width: 1100px) { .tours-grid { grid-template-columns: 1fr; max-width: 850px; margin: auto; } .footer-grid { grid-template-columns: 1fr 1fr; } }
-        @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; text-align: center; } .tour-box img { height: 280px; } }
-
-        .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
-        .wa-float:hover { transform: scale(1.1); }
-        /* Booking assurances (shared trust pattern) */
-        .tb-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 24px auto 0; padding: 0; max-width: 760px; }
-        .tb-row li { display: inline-flex; align-items: baseline; gap: 8px; color: #d8d8d8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-        .tb-row li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; }
-        /* Typography Phase 5: shared tokens for elements that had no rule of their own */
-        .page-intro p { font-size: var(--mr-fs-lead); line-height: var(--mr-lh-lead); }
     </style>
+    <link rel="stylesheet" href="/components.css?v=6">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
 
-<body>
+<body class="mr-ds">
 
-<header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
-        <nav class="nav-container" id="nav-container" aria-label="Main">
-            <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/" class="active">Our Tours</a></li>
@@ -409,219 +297,229 @@
                 <li><a href="/blogs/">Travel Guide</a></li>
             </ul>
         </nav>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main id="main-content" class="container">
-    <section class="page-intro">
-        <h1 class="playfair gold-text">Private Day Tours in Egypt</h1>
-        <div class="divider"></div>
-        <p>From the Pyramids and the great museums of Cairo to Alexandria, Fayoum and Luxor, every day tour is private and shaped around your pace. Tours are led by licensed guides from our team, arranged according to your itinerary and availability.</p>
+<main id="main-content" class="mr-container mr-list">
+    <nav class="mr-breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://mmernaguide.info/">Home</a> › <span aria-current="page">Day Tours</span>
+    </nav>
+    <section class="mr-page-hero">
+        <h1 class="mr-hero-title">Private Day Tours in Egypt</h1>
+        <p class="mr-hero-lead">From the Pyramids and the great museums of Cairo to Alexandria, Fayoum and Luxor, every day tour is private and shaped around your pace. Tours are led by licensed guides from our team, arranged according to your itinerary and availability.</p>
     </section>
 
-    <div class="tours-grid">
-        <div class="tour-box">
-            <img src="/grand-egyptian-museum-private-tour-group.webp" alt="Private tour guests holding the Egyptian Tour Guide sign in front of a colossal seated royal statue at the Grand Egyptian Museum" width="1080" height="886" class="card-img-pos-30" loading="eager" fetchpriority="high" decoding="async">
-            <div class="tour-content">
-                <h2>Giza Pyramids & GEM</h2>
-                <p>An immersive journey to the Great Pyramids, the enigmatic Sphinx, and the world-renowned Grand Egyptian Museum with an expert licensed guide.</p>
-                <p><strong>Duration:</strong> about 8 hours, including pickup and return</p>
-                <a href="/giza-gem/" class="info-btn" aria-label="Experience Now: Giza Pyramids &amp; GEM tour">Experience Now</a>
+    <div class="mr-tile-grid">
+        <div class="mr-tile">
+            <div class="mr-tile-media"><img src="/grand-egyptian-museum-private-tour-group.webp" alt="Private tour guests holding the Egyptian Tour Guide sign in front of a colossal seated royal statue at the Grand Egyptian Museum" width="1080" height="886" class="mr-pos-30" loading="eager" fetchpriority="high" decoding="async"></div>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Giza Pyramids & GEM</h2>
+                <p class="mr-tile-text">An immersive journey to the Great Pyramids, the enigmatic Sphinx, and the world-renowned Grand Egyptian Museum with an expert licensed guide.</p>
+                <p class="mr-tile-meta"><strong>Duration:</strong> about 8 hours, including pickup and return</p>
+                <a href="/giza-gem/" class="mr-tile-cta" aria-label="Experience Now: Giza Pyramids &amp; GEM tour">Experience Now</a>
             </div>
         </div>
 
-        <div class="tour-box">
-            <img src="/alex1.webp" alt="Two travelers on the harbor wall with the Citadel of Qaitbay behind them in Alexandria" width="1169" height="768" class="card-img-pos-40" loading="eager" decoding="async">
-            <div class="tour-content">
-                <h2>Alexandria Day Tour</h2>
-                <p>Escape to the Mediterranean coast and explore the Bibliotheca Alexandrina, the Citadel of Qaitbay, and the Catacombs of Kom El Shoqafa on a private full-day tour from Cairo.</p>
-                <p><strong>Duration:</strong> about 10–12 hours from Cairo</p>
-                <a href="/alexandria-day-tour/" class="info-btn" aria-label="Experience Now: Alexandria Day Tour">Experience Now</a>
+        <div class="mr-tile">
+            <div class="mr-tile-media"><img src="/alex1.webp" alt="Two travelers on the harbor wall with the Citadel of Qaitbay behind them in Alexandria" width="1169" height="768" class="mr-pos-40" loading="eager" decoding="async"></div>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Alexandria Day Tour</h2>
+                <p class="mr-tile-text">Escape to the Mediterranean coast and explore the Bibliotheca Alexandrina, the Citadel of Qaitbay, and the Catacombs of Kom El Shoqafa on a private full-day tour from Cairo.</p>
+                <p class="mr-tile-meta"><strong>Duration:</strong> about 10–12 hours from Cairo</p>
+                <a href="/alexandria-day-tour/" class="mr-tile-cta" aria-label="Experience Now: Alexandria Day Tour">Experience Now</a>
             </div>
         </div>
 
-        <div class="tour-box">
-            <img src="/saqqara-step-pyramid-guide-guests.webp" alt="Licensed Egyptologist guide and guests at the Step Pyramid of Saqqara on the Memphis, Saqqara and Dahshur Private Day Tour" width="1024" height="768" loading="lazy" decoding="async">
-            <div class="tour-content">
-                <h2>Memphis, Saqqara &amp; Dahshur</h2>
-                <p>Discover Egypt's earliest pyramids at Saqqara and Dahshur alongside the ancient capital of Memphis on a private Egyptologist-led day tour.</p>
-                <p><strong>Duration:</strong> about 7–9 hours</p>
-                <a href="/memphis-saqqara-dahshur/" class="info-btn" aria-label="Experience Now: Memphis, Saqqara &amp; Dahshur tour">Experience Now</a>
+        <div class="mr-tile">
+            <div class="mr-tile-media"><img src="/saqqara-step-pyramid-guide-guests.webp" alt="Licensed Egyptologist guide and guests at the Step Pyramid of Saqqara on the Memphis, Saqqara and Dahshur Private Day Tour" width="1024" height="768" loading="lazy" decoding="async"></div>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Memphis, Saqqara &amp; Dahshur</h2>
+                <p class="mr-tile-text">Discover Egypt's earliest pyramids at Saqqara and Dahshur alongside the ancient capital of Memphis on a private Egyptologist-led day tour.</p>
+                <p class="mr-tile-meta"><strong>Duration:</strong> about 7–9 hours</p>
+                <a href="/memphis-saqqara-dahshur/" class="mr-tile-cta" aria-label="Experience Now: Memphis, Saqqara &amp; Dahshur tour">Experience Now</a>
             </div>
         </div>
 
-        <div class="tour-box">
-            <img src="/muhammad-ali-mosque-private-tour-guests-company-sign.webp" alt="Two private tour guests holding the Egyptian Tour Guide sign inside the Mosque of Muhammad Ali at the Cairo Citadel" width="1440" height="1920" class="card-img-pos-65" loading="lazy" decoding="async">
-            <div class="tour-content">
-                <h2>Islamic & Coptic Cairo</h2>
-                <p>Explore the spiritual history of Old Cairo, visiting the Saladin Citadel and the Mosque of Muhammad Ali, the Sultan Hassan Mosque and the Hanging Church, with an optional stop at Khan El Khalili bazaar.</p>
-                <p><strong>Duration:</strong> about 8 hours</p>
-                <a href="/islamic-coptic-cairo/" class="info-btn" aria-label="Experience Now: Islamic &amp; Coptic Cairo tour">Experience Now</a>
+        <div class="mr-tile">
+            <div class="mr-tile-media"><img src="/muhammad-ali-mosque-private-tour-guests-company-sign.webp" alt="Two private tour guests holding the Egyptian Tour Guide sign inside the Mosque of Muhammad Ali at the Cairo Citadel" width="1440" height="1920" class="mr-pos-65" loading="lazy" decoding="async"></div>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Islamic & Coptic Cairo</h2>
+                <p class="mr-tile-text">Explore the spiritual history of Old Cairo, visiting the Saladin Citadel and the Mosque of Muhammad Ali, the Sultan Hassan Mosque and the Hanging Church, with an optional stop at Khan El Khalili bazaar.</p>
+                <p class="mr-tile-meta"><strong>Duration:</strong> about 8 hours</p>
+                <a href="/islamic-coptic-cairo/" class="mr-tile-cta" aria-label="Experience Now: Islamic &amp; Coptic Cairo tour">Experience Now</a>
             </div>
         </div>
 
-        <div class="tour-box">
-            <img src="/fayoum-desert-lake-private-tour-group.webp" alt="Private tour group smiling beside a desert lake with sand dunes in Fayoum" width="1600" height="1086" class="card-img-pos-45" loading="lazy" decoding="async">
-            <div class="tour-content">
-                <h2>Fayoum Day Tour</h2>
-                <p>A natural escape to the lakes and waterfalls of Wadi El-Rayan and the whale fossils of Wadi El-Hitan, with a private 4x4 desert safari.</p>
-                <p><strong>Duration:</strong> about 10 hours from Cairo or Giza</p>
-                <a href="/fayoum-day-tour/" class="info-btn" aria-label="Experience Now: Fayoum Day Tour">Experience Now</a>
+        <div class="mr-tile">
+            <div class="mr-tile-media"><img src="/fayoum-desert-lake-private-tour-group.webp" alt="Private tour group smiling beside a desert lake with sand dunes in Fayoum" width="1600" height="1086" class="mr-pos-45" loading="lazy" decoding="async"></div>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Fayoum Day Tour</h2>
+                <p class="mr-tile-text">A natural escape to the lakes and waterfalls of Wadi El-Rayan and the whale fossils of Wadi El-Hitan, with a private 4x4 desert safari.</p>
+                <p class="mr-tile-meta"><strong>Duration:</strong> about 10 hours from Cairo or Giza</p>
+                <a href="/fayoum-day-tour/" class="mr-tile-cta" aria-label="Experience Now: Fayoum Day Tour">Experience Now</a>
             </div>
         </div>
 
-        <div class="tour-box">
-            <img src="/luxor-karnak-temple-ram-statues-tour-group.webp" alt="Group of travelers standing among the ram-headed sphinx statues at Karnak Temple in Luxor" width="730" height="698" class="card-img-pos-30" loading="lazy" decoding="async">
-            <div class="tour-content">
-                <h2>Luxor East Bank Tour</h2>
-                <p>Discover Karnak Temple and Luxor Temple on a private guided tour of Luxor&#39;s historic East Bank.</p>
-                <p><strong>Duration:</strong> about 8 hours</p>
-                <a href="/luxor-east-bank-tour/" class="info-btn" aria-label="Experience Now: Luxor East Bank Tour">Experience Now</a>
+        <div class="mr-tile">
+            <div class="mr-tile-media"><img src="/luxor-karnak-temple-ram-statues-tour-group.webp" alt="Group of travelers standing among the ram-headed sphinx statues at Karnak Temple in Luxor" width="730" height="698" class="mr-pos-30" loading="lazy" decoding="async"></div>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Luxor East Bank Tour</h2>
+                <p class="mr-tile-text">Discover Karnak Temple and Luxor Temple on a private guided tour of Luxor&#39;s historic East Bank.</p>
+                <p class="mr-tile-meta"><strong>Duration:</strong> about 8 hours</p>
+                <a href="/luxor-east-bank-tour/" class="mr-tile-cta" aria-label="Experience Now: Luxor East Bank Tour">Experience Now</a>
             </div>
         </div>
 
-        <div class="tour-box">
-            <img src="/luxor-hatshepsut-temple-private-tour-group.webp" alt="Group of travelers in front of the terraced Temple of Hatshepsut on Luxor&#39;s West Bank" width="997" height="731" class="card-img-pos-25" loading="lazy" decoding="async">
-            <div class="tour-content">
-                <h2>Luxor West Bank Tour</h2>
-                <p>Visit the Valley of the Kings, the Temple of Hatshepsut, and the Colossi of Memnon on a private guided tour of Luxor&#39;s West Bank.</p>
-                <p><strong>Duration:</strong> about 8 hours</p>
-                <a href="/luxor-west-bank-tour/" class="info-btn" aria-label="Experience Now: Luxor West Bank Tour">Experience Now</a>
+        <div class="mr-tile">
+            <div class="mr-tile-media"><img src="/luxor-hatshepsut-temple-private-tour-group.webp" alt="Group of travelers in front of the terraced Temple of Hatshepsut on Luxor&#39;s West Bank" width="997" height="731" class="mr-pos-25" loading="lazy" decoding="async"></div>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Luxor West Bank Tour</h2>
+                <p class="mr-tile-text">Visit the Valley of the Kings, the Temple of Hatshepsut, and the Colossi of Memnon on a private guided tour of Luxor&#39;s West Bank.</p>
+                <p class="mr-tile-meta"><strong>Duration:</strong> about 8 hours</p>
+                <a href="/luxor-west-bank-tour/" class="mr-tile-cta" aria-label="Experience Now: Luxor West Bank Tour">Experience Now</a>
             </div>
         </div>
 
-        <div class="tour-box">
-            <img src="/egyptian-museum-tahrir-private-tour-selfie.webp" alt="Travelers taking a selfie in front of the historic Egyptian Museum facade in Tahrir Square" width="1200" height="1030" class="card-img-pos-50" loading="lazy" decoding="async">
-            <div class="tour-content">
-                <h2>Egyptian Museum &amp; NMEC Private Tour</h2>
-                <p>Explore the historic Egyptian Museum in Tahrir Square and the National Museum of Egyptian Civilization, home to the Royal Mummies Hall, on a private guided Cairo tour.</p>
-                <p><strong>Duration:</strong> about 6–8 hours</p>
-                <a href="/egyptian-museum-nmec-tour/" class="info-btn" aria-label="Experience Now: Egyptian Museum &amp; NMEC tour">Experience Now</a>
+        <div class="mr-tile">
+            <div class="mr-tile-media"><img src="/egyptian-museum-tahrir-private-tour-selfie.webp" alt="Travelers taking a selfie in front of the historic Egyptian Museum facade in Tahrir Square" width="1200" height="1030" class="mr-pos-center" loading="lazy" decoding="async"></div>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Egyptian Museum &amp; NMEC Private Tour</h2>
+                <p class="mr-tile-text">Explore the historic Egyptian Museum in Tahrir Square and the National Museum of Egyptian Civilization, home to the Royal Mummies Hall, on a private guided Cairo tour.</p>
+                <p class="mr-tile-meta"><strong>Duration:</strong> about 6–8 hours</p>
+                <a href="/egyptian-museum-nmec-tour/" class="mr-tile-cta" aria-label="Experience Now: Egyptian Museum &amp; NMEC tour">Experience Now</a>
             </div>
         </div>
 
-        <div class="tour-box">
-            <img src="/mokattam-cave-church-rock-carvings-visitor.webp" alt="Visitor beside rock-carved biblical reliefs at the Cave Church in Mokattam, Cairo" width="1200" height="1017" class="card-img-pos-65" loading="lazy" decoding="async">
-            <div class="tour-content">
-                <h2>Garbage City (Zabbaleen) &amp; Cave Church Tour</h2>
-                <p>Discover Cairo&#39;s famous Garbage City, home to the Zabbaleen community in Manshiyat Naser, and visit the remarkable Cave Church of Saint Simon the Tanner in Mokattam on a private guided tour.</p>
-                <p><strong>Duration:</strong> about 4–5 hours</p>
-                <a href="/garbage-city-cave-church-tour/" class="info-btn" aria-label="Experience Now: Garbage City &amp; Cave Church tour">Experience Now</a>
+        <div class="mr-tile">
+            <div class="mr-tile-media"><img src="/mokattam-cave-church-rock-carvings-visitor.webp" alt="Visitor beside rock-carved biblical reliefs at the Cave Church in Mokattam, Cairo" width="1200" height="1017" class="mr-pos-65" loading="lazy" decoding="async"></div>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Garbage City (Zabbaleen) &amp; Cave Church Tour</h2>
+                <p class="mr-tile-text">Discover Cairo&#39;s famous Garbage City, home to the Zabbaleen community in Manshiyat Naser, and visit the remarkable Cave Church of Saint Simon the Tanner in Mokattam on a private guided tour.</p>
+                <p class="mr-tile-meta"><strong>Duration:</strong> about 4–5 hours</p>
+                <a href="/garbage-city-cave-church-tour/" class="mr-tile-cta" aria-label="Experience Now: Garbage City &amp; Cave Church tour">Experience Now</a>
             </div>
         </div>
 
-        <div class="tour-box">
-            <img src="/grand-egyptian-museum-exterior-evening.webp" alt="Illuminated glass-and-steel entrance of the Grand Egyptian Museum at dusk, with visitors walking across the front plaza" width="1536" height="1152" class="card-img-pos-30" loading="lazy" decoding="async">
-            <div class="tour-content">
-                <h2>Grand Egyptian Museum Private Tour</h2>
-                <p>Explore the Grand Egyptian Museum with a licensed Egyptologist, from the colossal statue of Ramesses II to the Tutankhamun Galleries and the Khufu Boats Museum, with private hotel pickup.</p>
-                <p><strong>Duration:</strong> about 4–6 hours</p>
-                <a href="/grand-egyptian-museum-private-tour/" class="info-btn" aria-label="Experience Now: Grand Egyptian Museum Private Tour">Experience Now</a>
+        <div class="mr-tile">
+            <div class="mr-tile-media"><img src="/grand-egyptian-museum-exterior-evening.webp" alt="Illuminated glass-and-steel entrance of the Grand Egyptian Museum at dusk, with visitors walking across the front plaza" width="1536" height="1152" class="mr-pos-30" loading="lazy" decoding="async"></div>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Grand Egyptian Museum Private Tour</h2>
+                <p class="mr-tile-text">Explore the Grand Egyptian Museum with a licensed Egyptologist, from the colossal statue of Ramesses II to the Tutankhamun Galleries and the Khufu Boats Museum, with private hotel pickup.</p>
+                <p class="mr-tile-meta"><strong>Duration:</strong> about 4–6 hours</p>
+                <a href="/grand-egyptian-museum-private-tour/" class="mr-tile-cta" aria-label="Experience Now: Grand Egyptian Museum Private Tour">Experience Now</a>
             </div>
         </div>
 
-        <div class="tour-box">
-            <img src="/family-tour-great-sphinx-giza-pyramids.webp" alt="A family of four smiling during a private tour in front of the Great Sphinx, with a pyramid behind them at Giza" width="824" height="739" class="card-img-pos-40" loading="lazy" decoding="async">
-            <div class="tour-content">
-                <h2>Giza Pyramids &amp; Sphinx Private Tour</h2>
-                <p>Explore the Great Pyramid, the Pyramids of Khafre and Menkaure, the Great Sphinx and the Valley Temple with a licensed Egyptologist, with private hotel pickup.</p>
-                <p><strong>Duration:</strong> about 4–5 hours</p>
-                <a href="/giza-pyramids-sphinx-private-tour/" class="info-btn" aria-label="Experience Now: Giza Pyramids &amp; Sphinx Private Tour">Experience Now</a>
+        <div class="mr-tile">
+            <div class="mr-tile-media"><img src="/family-tour-great-sphinx-giza-pyramids.webp" alt="A family of four smiling during a private tour in front of the Great Sphinx, with a pyramid behind them at Giza" width="824" height="739" class="mr-pos-40" loading="lazy" decoding="async"></div>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Giza Pyramids &amp; Sphinx Private Tour</h2>
+                <p class="mr-tile-text">Explore the Great Pyramid, the Pyramids of Khafre and Menkaure, the Great Sphinx and the Valley Temple with a licensed Egyptologist, with private hotel pickup.</p>
+                <p class="mr-tile-meta"><strong>Duration:</strong> about 4–5 hours</p>
+                <a href="/giza-pyramids-sphinx-private-tour/" class="mr-tile-cta" aria-label="Experience Now: Giza Pyramids &amp; Sphinx Private Tour">Experience Now</a>
             </div>
         </div>
 
-        <div class="tour-box">
-            <img src="/cairo-international-airport-tour-group.webp" alt="A group of travelers with their luggage beside the golden Welcome to Egypt statue at Cairo International Airport." width="1200" height="1600" class="card-img-pos-50" loading="lazy" decoding="async">
-            <div class="tour-content">
-                <h2>Cairo Layover Tour</h2>
-                <p>Make the most of your Cairo airport layover with private sightseeing, airport Meet &amp; Assist, a licensed Egyptologist and flexible daytime or overnight itineraries.</p>
-                <p><strong>Suitable for:</strong> layovers of 10 hours or more</p>
-                <a href="/cairo-layover-tour/" class="info-btn" aria-label="Experience Now: Cairo Layover Tour">Experience Now</a>
+        <div class="mr-tile">
+            <div class="mr-tile-media"><img src="/cairo-international-airport-tour-group.webp" alt="A group of travelers with their luggage beside the golden Welcome to Egypt statue at Cairo International Airport." width="1200" height="1600" class="mr-pos-center" loading="lazy" decoding="async"></div>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Cairo Layover Tour</h2>
+                <p class="mr-tile-text">Make the most of your Cairo airport layover with private sightseeing, airport Meet &amp; Assist, a licensed Egyptologist and flexible daytime or overnight itineraries.</p>
+                <p class="mr-tile-text"><strong>Suitable for:</strong> layovers of 10 hours or more</p>
+                <a href="/cairo-layover-tour/" class="mr-tile-cta" aria-label="Experience Now: Cairo Layover Tour">Experience Now</a>
             </div>
         </div>
 
-        <div class="tour-box">
-            <img src="/three-women-smiling-giza-sphinx-pyramid.webp" alt="Licensed tour guide with two women travelers holding the Egyptian Tour Guide sign in front of the Great Sphinx at Giza" width="1600" height="1200" class="card-img-pos-50" loading="lazy" decoding="async">
-            <div class="tour-content">
-                <h2>Private Day Trips from Hurghada</h2>
-                <p>Explore Cairo and Luxor from Hurghada and surrounding Red Sea resorts with private licensed transportation, Egyptologist guides, and flexible day or multi-day itineraries.</p>
-                <p><strong>Duration:</strong> a long day; departures around 2–3 AM for Cairo or 5–6 AM for Luxor</p>
-                <a href="/day-trips-from-hurghada/" class="info-btn" aria-label="Experience Now: Private Day Trips from Hurghada">Experience Now</a>
+        <div class="mr-tile">
+            <div class="mr-tile-media"><img src="/three-women-smiling-giza-sphinx-pyramid.webp" alt="Licensed tour guide with two women travelers holding the Egyptian Tour Guide sign in front of the Great Sphinx at Giza" width="1600" height="1200" class="mr-pos-center" loading="lazy" decoding="async"></div>
+            <div class="mr-tile-body">
+                <h2 class="mr-tile-title">Private Day Trips from Hurghada</h2>
+                <p class="mr-tile-text">Explore Cairo and Luxor from Hurghada and surrounding Red Sea resorts with private licensed transportation, Egyptologist guides, and flexible day or multi-day itineraries.</p>
+                <p class="mr-tile-meta"><strong>Duration:</strong> a long day; departures around 2–3 AM for Cairo or 5–6 AM for Luxor</p>
+                <a href="/day-trips-from-hurghada/" class="mr-tile-cta" aria-label="Experience Now: Private Day Trips from Hurghada">Experience Now</a>
             </div>
         </div>
 
         
     </div>
 
-    <section class="tours-help" aria-labelledby="choose-heading">
-        <h2 id="choose-heading" class="playfair gold-text">How to Choose Your Day Tour</h2>
+    <section class="mr-tour-section mr-list-section" aria-labelledby="choose-heading">
+        <h2 id="choose-heading">How to Choose Your Day Tour</h2>
         <p><strong>By destination.</strong> Staying in Cairo or Giza? Start with the <a href="/giza-pyramids-sphinx-private-tour/">Giza Pyramids &amp; Sphinx</a>, <a href="/grand-egyptian-museum-private-tour/">Grand Egyptian Museum</a> or <a href="/giza-gem/">Giza Pyramids &amp; GEM</a> tours. For a full day beyond the city, choose <a href="/alexandria-day-tour/">Alexandria</a> or <a href="/fayoum-day-tour/">Fayoum</a>. In Luxor, choose the <a href="/luxor-east-bank-tour/">East Bank</a> or <a href="/luxor-west-bank-tour/">West Bank</a>. Staying on the Red Sea? See our <a href="/day-trips-from-hurghada/">day trips from Hurghada</a>.</p>
         <p><strong>By interest.</strong> For pyramids and the Old Kingdom: Giza, or <a href="/memphis-saqqara-dahshur/">Memphis, Saqqara &amp; Dahshur</a>. For museums: the Grand Egyptian Museum, or the <a href="/egyptian-museum-nmec-tour/">Egyptian Museum &amp; NMEC</a>. For mosques, churches and historic streets: <a href="/islamic-coptic-cairo/">Islamic &amp; Coptic Cairo</a>. For a community-focused visit: <a href="/garbage-city-cave-church-tour/">Garbage City &amp; the Cave Church</a>.</p>
         <p><strong>By available time.</strong> With around half a day, the Giza Pyramids &amp; Sphinx, the Grand Egyptian Museum, or Garbage City &amp; the Cave Church fit well. With a full day, consider Giza Pyramids &amp; GEM, Memphis, Saqqara &amp; Dahshur, Islamic &amp; Coptic Cairo, or a Luxor tour. Alexandria and Fayoum are longer days of about 10 hours or more. Between flights? See our <a href="/cairo-layover-tour/">Cairo layover tour</a>.</p>
         <p><strong>Travelling as a family?</strong> Every tour is private, so the pace, breaks and meal stops can follow your family's needs. Shorter tours can be easier with young children. See our <a href="/family-private-tours-egypt/">family-friendly private tours</a> for more ideas.</p>
     </section>
 
-    <section class="tours-help" aria-labelledby="tours-help-heading">
-        <h2 id="tours-help-heading" class="playfair gold-text">Not Sure Which Day Tour to Choose?</h2>
+    <section class="mr-final-cta mr-section" aria-labelledby="tours-help-heading">
+        <h2 id="tours-help-heading">Not Sure Which Day Tour to Choose?</h2>
         <p>Tell us your travel dates, group size, and interests, and we will suggest suitable private day tours. Traveling with children or grandparents? See our <a href="/family-private-tours-egypt/">family-friendly private tours</a>.</p>
-        <ul class="tb-row" role="list" aria-label="Private day tour booking assurances">
+        <ul class="mr-trust-list mr-trust-row" role="list" aria-label="Private day tour booking assurances">
             <li>No deposit</li>
             <li>Free cancellation</li>
             <li>Pay when you meet your guide</li>
             <li>No hidden fees</li>
         </ul>
-        <p class="tb-scope tb-quote">Every quote is individual: it depends on your group size, tour length, guide language, vehicle, entrance tickets and pickup location or travel distance. <a href="/process-policies/#quote-factors">See what shapes your quote</a>.</p>
-        <div class="help-links">
-            <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20help%20choosing%20a%20private%20day%20tour%20in%20Egypt." target="_blank" rel="noopener noreferrer">Chat on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-            <a href="/process-policies/">Booking Process &amp; Policies</a>
-            <a href="/contact/">Contact Us</a>
+        <p class="mr-trust-note">Every quote is individual: it depends on your group size, tour length, guide language, vehicle, entrance tickets and pickup location or travel distance. <a href="/process-policies/#quote-factors">See what shapes your quote</a>.</p>
+        <div class="mr-hero-cta">
+            <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20help%20choosing%20a%20private%20day%20tour%20in%20Egypt." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Chat on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a href="/process-policies/" class="mr-btn mr-btn-secondary">Booking Process &amp; Policies</a>
+            <a href="/contact/" class="mr-btn mr-btn-secondary">Contact Us</a>
         </div>
     </section>
 </main>
 
-<footer class="master-footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="90" height="60" decoding="async">
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
                 <p>Official Licensed Private Tour Guides. Dedicated to providing secure and private archaeological experiences across Egypt for global travelers.</p>
             </div>
             <div>
-                <h2 class="footer-head">Explore</h2>
-                <ul class="footer-links">
-                    <li><a href="https://mmernaguide.info/">Home</a></li>
-                    <li><a href="/about/">About Us</a></li>
-                    <li><a href="/tours/">Our Premium Tours</a></li>
-                    <li><a href="/contact/">Contact Support</a></li>
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-head">Direct Contact</h2>
-                <ul class="footer-links">
-                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Us</a></li>
-                    <li><a href="https://wa.me/201029545765">WhatsApp Chat</a></li>
-                    <li><a href="/process-policies/">Booking Process</a></li>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://mmernaguide.info/">Home Page</a></li>
+                    <li><a href="/day-tours/">Daily Private Tours</a></li>
+                    <li><a href="/itineraries/">Multi-Day Programs</a></li>
+                    <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
                     <li><a href="/privacy-policy/">Privacy Policy</a></li>
                     <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-head">Social</h2>
-                <ul class="footer-links">
-                    <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 </ul>
             </div>
         </div>
-        <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 40px; color: #777; font-size: 0.8rem; letter-spacing: 1px;">
-            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA & RANIA. ALL RIGHTS RESERVED.
+        <div class="mr-footer-bottom">
+            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
         </div>
     </div>
 </footer>
 
-<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
     <img src="/whatsapp-icon.svg" alt="" width="35" height="35" aria-hidden="true">
 </a></aside>
 
@@ -673,6 +571,7 @@
             });
         })();
     </script>
+<script src="/wa-float.js?v=2" defer></script>
 <script src="/copyright-year.js" defer></script>
 </body>
 </html>
