@@ -513,15 +513,17 @@
         @media (max-width: 768px) { .activity-grid { grid-template-columns: 1fr; } }
         @media (max-width: 480px) { .gallery-grid.two-up { grid-template-columns: 1fr; } }
     </style>
+    <link rel="stylesheet" href="/components.css?v=1">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
-<body>
+<body class="mr-ds">
 
-<header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
-        <nav class="nav-container" id="nav-container" aria-label="Main">
-            <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/" class="active">Our Tours</a></li>
@@ -531,11 +533,11 @@
                 <li><a href="/blogs/">Travel Guide</a></li>
             </ul>
         </nav>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main id="main-content" class="container">
+<main id="main-content" class="container mr-container">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="https://mmernaguide.info/">Home</a> › <a href="/day-tours/">Day Tours</a> › Giza Pyramids &amp; Sphinx Private Tour
     </nav>
@@ -561,7 +563,7 @@
                         <span class="fact-val">Early morning, at a pickup time you choose</span>
                     </div>
                 </div>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn hero-cta">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn hero-cta mr-btn mr-btn-primary">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
             </div>
             <figure class="hero-media">
                 <img src="/giza-pyramids-family-tour-selfie.webp" alt="Smiling family with a young child taking a selfie on the Giza Plateau, with two of the Giza Pyramids in the background" width="1280" height="960" fetchpriority="high" decoding="async" class="hero-img">
@@ -574,7 +576,7 @@
             <section class="section-block" aria-labelledby="overview-heading">
                 <h2 id="overview-heading">Tour Overview</h2>
                 <p>This private Giza Pyramids tour focuses entirely on the Giza Plateau, giving you unhurried time with the pyramids and the Great Sphinx instead of combining them with a museum visit on the same day.</p>
-                <div class="info-panel">
+                <div class="info-panel mr-card mr-card-accent">
                     <ul class="check-list">
                         <li><span><strong>Private:</strong> just you, your companions, and your licensed Egyptologist guide.</span></li>
                         <li><span><strong>Duration:</strong> approximately 4–5 hours, including hotel pickup and return.</span></li>
@@ -589,16 +591,16 @@
             <section class="section-block" aria-labelledby="compare-heading">
                 <h2 id="compare-heading">Which Giza Tour Is Right for You?</h2>
                 <p>We run three different private tours around Giza. All three are fully private with a licensed Egyptologist guide and private air-conditioned transportation; they differ in focus and length.</p>
-                <div class="related-grid">
-                    <article class="related-card">
+                <div class="related-grid mr-card-grid">
+                    <article class="related-card mr-card">
                         <h3>Giza Pyramids &amp; Sphinx Private Tour (this tour)</h3>
                         <p><strong>Approximately 4–5 hours</strong>, including hotel pickup and return. The Giza Plateau only: the pyramids of Khufu, Khafre and Menkaure, the panoramic viewpoint, the Great Sphinx and the Valley Temple. Best for guests who want unhurried time on the plateau, or who are visiting the museum on another day.</p>
                     </article>
-                    <article class="related-card">
+                    <article class="related-card mr-card">
                         <h3><a href="/grand-egyptian-museum-private-tour/">Grand Egyptian Museum Private Tour</a></h3>
                         <p><strong>Approximately 4–6 hours</strong>, including hotel pickup and return. The museum only: the Grand Hall, the Grand Staircase, the main galleries, the Tutankhamun Galleries and the Khufu Boats Museum, subject to official access. Best for museum lovers and guests who want time for the Tutankhamun Galleries.</p>
                     </article>
-                    <article class="related-card">
+                    <article class="related-card mr-card">
                         <h3><a href="/giza-gem/">Giza Pyramids &amp; Grand Egyptian Museum Tour</a></h3>
                         <p><strong>About 8 hours</strong>, including hotel pickup and return. Both in one day: the plateau and the Sphinx, then a selective museum visit planned around your interests. Best for first-time visitors with one full day in Cairo.</p>
                     </article>
@@ -608,7 +610,7 @@
             <section class="section-block" aria-labelledby="itinerary-heading">
                 <h2 id="itinerary-heading">Your Visit, Step by Step</h2>
                 <p><em>Approximately 4–5 hours, including hotel pickup and return. The order below is typical; your guide adjusts it around crowds, light, the heat and your interests.</em></p>
-                <div class="info-panel">
+                <div class="info-panel mr-card mr-card-accent">
                     <p><strong>1. Hotel pickup in Cairo or Giza at the time you choose.</strong> We recommend an early start, when the plateau is usually cooler and calmer.</p>
                     <p><strong>2. The Great Pyramid of Khufu.</strong> Start beside the largest pyramid at Giza, where your guide introduces the plateau and the Fourth Dynasty kings who built it.</p>
                     <p><strong>3. The pyramids of Khafre and Menkaure.</strong> Continue to the pyramid of Khafre, which still keeps part of its original casing near the top, and the smaller pyramid of Menkaure.</p>
@@ -618,14 +620,14 @@
                     <p><strong>7. Return to your hotel.</strong> Or continue to a meal stop, if you have requested one.</p>
                 </div>
                 <p style="margin-top: 16px;">Tell us your hotel and preferred pickup time, and we will plan your morning at Giza.</p>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn hero-cta">Request a Giza Tour Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn hero-cta mr-btn mr-btn-primary">Request a Giza Tour Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
             </section>
 
             <section class="section-block" aria-labelledby="highlights-heading">
                 <h2 id="highlights-heading">Giza Pyramids &amp; Sphinx Highlights</h2>
                 <p>Your guide brings together the monuments of the Giza necropolis, the royal burial ground of the Fourth Dynasty kings, into one clear story.</p>
 
-                <article class="site-card">
+                <article class="site-card mr-card mr-card-accent">
                     <h3>The Great Pyramid of Khufu</h3>
                     <p>Built for King Khufu of the Fourth Dynasty more than 4,500 years ago, the Great Pyramid is the largest of the Giza pyramids and the only one of the Seven Wonders of the Ancient World still standing. Your guide explains how it fits into Khufu's funerary complex, what its precise design reveals about Old Kingdom engineering and organization, and why the pyramid became a lasting symbol of royal power.</p>
                     <p>Entering the Great Pyramid is optional and requires an additional ticket, subject to official availability.</p>
@@ -634,17 +636,17 @@
                     </figure>
                 </article>
 
-                <article class="site-card">
+                <article class="site-card mr-card mr-card-accent">
                     <h3>The Pyramid of Khafre</h3>
                     <p>The pyramid of Khufu's son Khafre is slightly smaller than the Great Pyramid but stands on higher ground, which can make it look taller. It is also the pyramid that still preserves part of its original smooth limestone casing near the top, giving you an idea of how the pyramids once looked. Your guide explains its architecture and its connection to the Great Sphinx and the Valley Temple.</p>
                 </article>
 
-                <article class="site-card">
+                <article class="site-card mr-card mr-card-accent">
                     <h3>The Pyramid of Menkaure</h3>
                     <p>The smallest of the three main pyramids belongs to King Menkaure. Its lower courses were cased in red granite, and it is accompanied by smaller satellite pyramids. Your guide explains how Menkaure's complex completes the remarkable royal ensemble of Giza.</p>
                 </article>
 
-                <article class="site-card">
+                <article class="site-card mr-card mr-card-accent">
                     <h3>The Panoramic Viewpoint</h3>
                     <p>From the desert viewpoint on the plateau, the pyramids line up across the horizon, offering one of the most memorable views in Egypt. Your guide gives you time here for photographs and to take in the scale of the whole site.</p>
                     <figure class="site-media">
@@ -652,12 +654,12 @@
                     </figure>
                 </article>
 
-                <article class="site-card">
+                <article class="site-card mr-card mr-card-accent">
                     <h3>The Great Sphinx</h3>
                     <p>Carved from the natural limestone bedrock of the plateau, the Great Sphinx combines the body of a lion with a human head wearing the royal headdress. Most Egyptologists attribute it to the reign of Khafre, close to whose pyramid complex it lies. Your guide explains its symbolism as a guardian figure, how later Egyptians came to venerate it, and its place within the Giza necropolis.</p>
                 </article>
 
-                <article class="site-card">
+                <article class="site-card mr-card mr-card-accent">
                     <h3>The Valley Temple of Khafre</h3>
                     <p>Beside the Sphinx stands the Valley Temple of Khafre, built of massive granite and limestone blocks. It marked the beginning of the causeway leading up to Khafre's pyramid and is one of the best-preserved temples of the Old Kingdom. Your guide explains its likely role in the rituals connected with the king's burial.</p>
                 </article>
@@ -673,8 +675,8 @@
             <section class="section-block" aria-labelledby="packages-heading">
                 <h2 id="packages-heading">Choose Your Private Tour Package</h2>
                 <p>Both packages are fully private and can be customized around your group. Contact us for a personalized quotation.</p>
-                <div class="package-grid">
-                    <article class="package-card">
+                <div class="package-grid mr-card-grid">
+                    <article class="package-card mr-card mr-card-accent-top">
                         <h3>Full Package</h3>
                         <p>Everything arranged for you, including standard site admission.</p>
                         <ul class="check-list">
@@ -686,7 +688,7 @@
                         </ul>
                         <p class="package-note">Ideal if you prefer a fully arranged visit with standard tickets handled for you.</p>
                     </article>
-                    <article class="package-card">
+                    <article class="package-card mr-card mr-card-accent-top">
                         <h3>Guide &amp; Transportation</h3>
                         <p>Your private guide and transport, with tickets purchased by you.</p>
                         <ul class="check-list">
@@ -702,7 +704,7 @@
 
             <section class="section-block" aria-labelledby="included-heading">
                 <h2 id="included-heading">What's Included &amp; Not Included</h2>
-                <div class="info-panel">
+                <div class="info-panel mr-card mr-card-accent">
                     <h3 style="margin-top: 0;">Included in Both Packages</h3>
                     <ul class="check-list">
                         <li>A private licensed Egyptologist guide for your group only.</li>
@@ -728,15 +730,15 @@
             <section class="section-block" aria-labelledby="optional-heading">
                 <h2 id="optional-heading">Optional Experiences at the Pyramids</h2>
                 <p>Add an extra experience to your day if you wish. These activities are not included in either package.</p>
-                <div class="activity-grid">
-                    <article class="activity-card">
+                <div class="activity-grid mr-card-grid">
+                    <article class="activity-card mr-card mr-card-media">
                         <div class="activity-body">
                             <span class="activity-tag">Extra ticket</span>
                             <h3>Inside the Great Pyramid</h3>
                             <p>You may choose to buy an additional admission ticket to enter the Great Pyramid of Khufu, subject to official availability. The interior involves narrow passages, steep inclines, and physical effort, so it may not be suitable for everyone. Your guide will explain what to expect before you decide.</p>
                         </div>
                     </article>
-                    <article class="activity-card">
+                    <article class="activity-card mr-card mr-card-media">
                         <img src="/Camel.webp" alt="Decorated camel resting in the desert with the Giza pyramids in the distance" width="1080" height="1546" loading="lazy" decoding="async" style="object-position: center 60%;">
                         <div class="activity-body">
                             <span class="activity-tag">Additional charge</span>
@@ -744,7 +746,7 @@
                             <p>An optional camel ride can be arranged according to your preferences and availability, a classic way to enjoy the desert setting of the pyramids.</p>
                         </div>
                     </article>
-                    <article class="activity-card">
+                    <article class="activity-card mr-card mr-card-media">
                         <img src="/rania-licensed-tour-guide-giza-pyramids.webp" alt="Licensed guide Rania on horseback in front of the Giza Pyramids" width="1600" height="1450" loading="lazy" decoding="async" style="object-position: center bottom;">
                         <div class="activity-body">
                             <span class="activity-tag">Additional charge</span>
@@ -752,7 +754,7 @@
                             <p>An optional horse ride can be arranged in permitted areas near the pyramids, subject to availability.</p>
                         </div>
                     </article>
-                    <article class="activity-card">
+                    <article class="activity-card mr-card mr-card-media">
                         <img src="/giza-pyramids-quad-bike-adventure.webp" alt="Visitor riding a red quad bike in the desert with the Giza Pyramids in the distance" width="720" height="720" loading="lazy" decoding="async">
                         <div class="activity-body">
                             <span class="activity-tag">Additional charge</span>
@@ -771,7 +773,7 @@
 
             <section class="section-block" aria-labelledby="families-heading">
                 <h2 id="families-heading">For Families, Seniors &amp; Guests with Mobility Needs</h2>
-                <div class="info-panel">
+                <div class="info-panel mr-card mr-card-accent">
                     <ul class="check-list">
                         <li><span><strong>Children:</strong> age-appropriate, interactive explanations that keep younger travelers curious.</span></li>
                         <li><span><strong>Families:</strong> flexible, family-friendly sightseeing at a comfortable pace.</span></li>
@@ -780,10 +782,10 @@
                         <li><span><strong>History enthusiasts:</strong> detailed archaeological explanations for guests who want to go deeper.</span></li>
                     </ul>
                 </div>
-                <p style="margin-top: 16px;">The Giza archaeological area includes sand and uneven terrain, and some locations and optional experiences have limited accessibility. Please tell us about your group's needs when you book so your guide can plan the most comfortable visit possible. Traveling with children or grandparents? See our <a href="/family-private-tours-egypt/" class="internal-link">family-friendly private tours in Egypt</a>.</p>
+                <p style="margin-top: 16px;">The Giza archaeological area includes sand and uneven terrain, and some locations and optional experiences have limited accessibility. Please tell us about your group's needs when you book so your guide can plan the most comfortable visit possible. Traveling with children or grandparents? See our <a href="/family-private-tours-egypt/" class="internal-link mr-link">family-friendly private tours in Egypt</a>.</p>
                 <p style="margin-top: 16px;"><strong>This tour is also a good fit for:</strong></p>
                 <ul class="check-list">
-                    <li><span>Guests visiting the <a href="/grand-egyptian-museum-private-tour/" class="internal-link">Grand Egyptian Museum</a> on a separate day.</span></li>
+                    <li><span>Guests visiting the <a href="/grand-egyptian-museum-private-tour/" class="internal-link mr-link">Grand Egyptian Museum</a> on a separate day.</span></li>
                     <li><span>Travelers on a Cairo layover or a short stay who want the essential Giza sights in half a day.</span></li>
                     <li><span>Photographers who want time at the viewpoint and around the Sphinx at a quieter hour.</span></li>
                 </ul>
@@ -792,13 +794,13 @@
             <section class="section-block" aria-labelledby="pickup-heading">
                 <h2 id="pickup-heading">Flexible Pickup &amp; Private Transportation</h2>
                 <p>Your private driver picks you up from your hotel and returns you there at the end of the tour. Pickup and drop-off at hotels in Cairo and Giza are included, and pickup and drop-off can be at different hotels if your plans require it.</p>
-                <p>You choose your pickup time, subject to official site opening hours, and we recommend an early start to help avoid crowds and heat. Hotels in New Cairo, the Fifth Settlement, or the airport area may require an additional transportation charge, which we agree with you in advance. Learn more about our <a href="/transportation/" class="internal-link">private transportation in Egypt</a>.</p>
+                <p>You choose your pickup time, subject to official site opening hours, and we recommend an early start to help avoid crowds and heat. Hotels in New Cairo, the Fifth Settlement, or the airport area may require an additional transportation charge, which we agree with you in advance. Learn more about our <a href="/transportation/" class="internal-link mr-link">private transportation in Egypt</a>.</p>
             </section>
 
             <section class="section-block" aria-labelledby="why-heading">
                 <h2 id="why-heading">Why Choose Merna &amp; Rania?</h2>
-                <p>You can request Merna or Rania personally, subject to availability, or another licensed guide from their team of 32 professional guides. Guiding is available in Arabic, English, Chinese, Italian, Japanese, French, German, Spanish, and Greek, subject to availability on your date. If you prefer a female guide, read more about our <a href="/female-tour-guides-egypt/" class="internal-link">female tour guides in Egypt</a>.</p>
-                <div class="info-panel">
+                <p>You can request Merna or Rania personally, subject to availability, or another licensed guide from their team of 32 professional guides. Guiding is available in Arabic, English, Chinese, Italian, Japanese, French, German, Spanish, and Greek, subject to availability on your date. If you prefer a female guide, read more about our <a href="/female-tour-guides-egypt/" class="internal-link mr-link">female tour guides in Egypt</a>.</p>
+                <div class="info-panel mr-card mr-card-accent">
                     <ul class="policy-list">
                         <li><span><strong>No Deposit Required:</strong> Reserve your private tour without any upfront deposit.</span></li>
                         <li><span><strong>Flexible Payment:</strong> Pay in cash when meeting your guide or by bank transfer in <strong>USD, EUR, or EGP</strong>.</span></li>
@@ -806,17 +808,17 @@
                         <li><span><strong>No Forced Shopping:</strong> Shopping stops happen only if you ask for them.</span></li>
                         <li><span><strong>Private &amp; Personal:</strong> Your guide, your vehicle, and your pace.</span></li>
                     </ul>
-                    <p style="margin-top: 14px; font-size: 0.92rem; color: #bdbdbd;">Read what past guests say on our <a href="/egypt-tour-reviews/" class="internal-link">tour reviews page</a>, and see full details on our <a href="/process-policies/" class="internal-link">Booking Process &amp; Tour Policies</a> page.</p>
+                    <p style="margin-top: 14px; font-size: 0.92rem; color: #bdbdbd;">Read what past guests say on our <a href="/egypt-tour-reviews/" class="internal-link mr-link">tour reviews page</a>, and see full details on our <a href="/process-policies/" class="internal-link mr-link">Booking Process &amp; Tour Policies</a> page.</p>
                 </div>
             </section>
 
             <section class="section-block" aria-labelledby="gallery-heading">
                 <h2 id="gallery-heading">Real Guest Moments at Giza</h2>
                 <div class="gallery-grid two-up">
-                    <figure class="gallery-card">
+                    <figure class="gallery-card mr-card mr-card-media">
                         <img src="/three-women-smiling-giza-sphinx-pyramid.webp" alt="Licensed tour guide with two women travelers on the Giza Plateau with the Great Sphinx and a pyramid in the background" width="1600" height="1200" loading="lazy" decoding="async" class="pos-center">
                     </figure>
-                    <figure class="gallery-card">
+                    <figure class="gallery-card mr-card mr-card-media">
                         <img src="/great-sphinx-giza-private-tour-selfie.webp" alt="Three smiling visitors taking a selfie in front of the Great Sphinx, with a pyramid behind it" width="1600" height="1200" loading="lazy" decoding="async" class="pos-center">
                     </figure>
                 </div>
@@ -824,7 +826,7 @@
         </div>
 
         <aside>
-            <div class="booking-sidebar">
+            <div class="booking-sidebar mr-card mr-card-feature">
                 <h2>Request Your Private Tour Quote</h2>
                 <p>Share your preferred date, hotel, group size, package, and any optional activities. We reply directly 24/7.</p>
                 <ul class="sidebar-highlights">
@@ -833,15 +835,15 @@
                     <li>No deposit required to reserve</li>
                     <li>Free cancellation (no penalties)</li>
                 </ul>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <a href="/contact/" class="secondary-btn">Contact Us</a>
+                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn mr-btn mr-btn-primary">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="/contact/" class="secondary-btn mr-btn mr-btn-secondary mr-btn-block">Contact Us</a>
                 <p class="sidebar-note">Every quote is tailored to your group with no obligation.</p>
                 <p class="tb-note">Standard private tour terms. <a href="/process-policies/">Booking policies</a></p>
             </div>
         </aside>
     </div>
 
-    <section class="faq-section" aria-labelledby="faq-heading">
+    <section class="faq-section mr-section" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Giza Pyramids &amp; Sphinx Private Tour FAQ</h2>
         <div class="faq-list">
             <div class="faq-item">
@@ -902,86 +904,93 @@
             </div>
             <div class="faq-item">
                 <h3>What is the cancellation policy?</h3>
-                <p>Cancellation is free, including cancellations made less than 48 hours before the tour. We appreciate 48 hours' notice as a courtesy, but it is not a condition. Full details are on our <a href="/process-policies/" class="internal-link">Booking Process &amp; Tour Policies</a> page.</p>
+                <p>Cancellation is free, including cancellations made less than 48 hours before the tour. We appreciate 48 hours' notice as a courtesy, but it is not a condition. Full details are on our <a href="/process-policies/" class="internal-link mr-link">Booking Process &amp; Tour Policies</a> page.</p>
             </div>
             <div class="faq-item">
                 <h3>Can I combine the Giza Pyramids with the Grand Egyptian Museum?</h3>
-                <p>Yes. To see the pyramids and the Grand Egyptian Museum on the same day, choose our <a href="/giza-gem/" class="internal-link">Giza Pyramids &amp; Grand Egyptian Museum tour</a>, which combines both with a licensed Egyptologist guide and takes about 8 hours. This Giza tour focuses on the plateau and the Great Sphinx and takes approximately 4–5 hours, including hotel pickup and return.</p>
+                <p>Yes. To see the pyramids and the Grand Egyptian Museum on the same day, choose our <a href="/giza-gem/" class="internal-link mr-link">Giza Pyramids &amp; Grand Egyptian Museum tour</a>, which combines both with a licensed Egyptologist guide and takes about 8 hours. This Giza tour focuses on the plateau and the Great Sphinx and takes approximately 4–5 hours, including hotel pickup and return.</p>
             </div>
         </div>
     </section>
 
     <section class="section-block" aria-labelledby="related-heading">
         <h2 id="related-heading">Related Private Tours</h2>
-        <div class="related-grid">
-            <article class="related-card">
+        <div class="related-grid mr-card-grid">
+            <article class="related-card mr-card">
                 <h3><a href="/giza-gem/">Giza Pyramids &amp; GEM Tour</a></h3>
                 <p>Combine the pyramids and the Sphinx with a visit to the Grand Egyptian Museum on one private day.</p>
             </article>
-            <article class="related-card">
+            <article class="related-card mr-card">
                 <h3><a href="/grand-egyptian-museum-private-tour/">Grand Egyptian Museum Private Tour</a></h3>
                 <p>Spend a full visit at the Grand Egyptian Museum, including the Tutankhamun Galleries and the Khufu Boats Museum.</p>
             </article>
-            <article class="related-card">
+            <article class="related-card mr-card">
                 <h3><a href="/family-private-tours-egypt/">Family-Friendly Private Tours</a></h3>
                 <p>Private tours planned around children, grandparents, and families traveling together in Egypt.</p>
             </article>
         </div>
-        <p style="margin-top: 20px;">Connecting through Cairo International Airport? Our <a href="/cairo-layover-tour/" class="internal-link">private Cairo layover tour</a> brings you to the pyramids and back to the airport in time for your onward flight.</p>
-        <p style="margin-top: 20px;">Staying on the Red Sea? We also run <a href="/day-trips-from-hurghada/" class="internal-link">private day trips from Hurghada</a> to the pyramids and the rest of Cairo.</p>
-        <p style="margin-top: 20px;">Planning your visit? Read our <a href="/post-pyramids-gem/" class="internal-link">Giza Pyramids &amp; GEM visitor guide</a> or browse all <a href="/day-tours/" class="internal-link">private day tours</a>.</p>
+        <p style="margin-top: 20px;">Connecting through Cairo International Airport? Our <a href="/cairo-layover-tour/" class="internal-link mr-link">private Cairo layover tour</a> brings you to the pyramids and back to the airport in time for your onward flight.</p>
+        <p style="margin-top: 20px;">Staying on the Red Sea? We also run <a href="/day-trips-from-hurghada/" class="internal-link mr-link">private day trips from Hurghada</a> to the pyramids and the rest of Cairo.</p>
+        <p style="margin-top: 20px;">Planning your visit? Read our <a href="/post-pyramids-gem/" class="internal-link mr-link">Giza Pyramids &amp; GEM visitor guide</a> or browse all <a href="/day-tours/" class="internal-link mr-link">private day tours</a>.</p>
     </section>
 
-    <section class="final-cta" aria-labelledby="final-cta-heading">
+    <section class="final-cta mr-section" aria-labelledby="final-cta-heading">
         <h2 id="final-cta-heading">Plan Your Private Giza Pyramids Tour</h2>
         <p>Tell us your preferred date, hotel, group size, package, and any optional activities, and we will send you a personalized quotation. No deposit is required, and cancellation is free.</p>
-        <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn mr-btn mr-btn-primary">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
     </section>
 </main>
 
-<footer class="master-footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" decoding="async">
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
                 <p>Official Licensed Private Tour Guides providing authentic archaeological and cultural experiences across Egypt.</p>
             </div>
             <div>
-                <h2 class="footer-head">Explore</h2>
-                <ul class="footer-links">
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
                     <li><a href="https://mmernaguide.info/">Home Page</a></li>
                     <li><a href="/day-tours/">Daily Private Tours</a></li>
                     <li><a href="/itineraries/">Multi-Day Programs</a></li>
                     <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-head">Planning</h2>
-                <ul class="footer-links">
-                    <li><a href="/about/">Our Story</a></li>
-                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
-                    <li><a href="/process-policies/">Policies</a></li>
-                    <li><a href="/contact/">Contact Us</a></li>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
                     <li><a href="/privacy-policy/">Privacy Policy</a></li>
                     <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-head">Social</h2>
-                <ul class="footer-links">
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
                     <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                     <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                     <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 </ul>
             </div>
         </div>
-        <div class="copyright-center">
+        <div class="mr-footer-bottom">
             © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
         </div>
     </div>
 </footer>
 
-<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
     <img src="/whatsapp-icon.svg" alt="" width="35" height="35" aria-hidden="true">
 </a></aside>
 

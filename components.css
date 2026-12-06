@@ -1,0 +1,156 @@
+/*
+ * components.css — Egyptian Tour Guide – Merna & Rania shared design system (v1, Phase 4B pilot)
+ *
+ * Scope rules (do not break):
+ * - Every selector starts with ".mr-ds" (set on <body> of opted-in pages only)
+ *   AND targets an "mr-" component class. Nothing here styles bare elements
+ *   or existing page classes, so a page without class="mr-ds" is unaffected.
+ * - Colours and type come from the existing identity and /typography.css tokens.
+ * - Navigation and footer are plain HTML; the mobile off-canvas menu is only
+ *   hidden when JavaScript has added "mr-js" to <html>. Without JavaScript the
+ *   links stay visible as a wrapped row under the logo.
+ */
+
+/* ---------- 1. Tokens ---------- */
+.mr-ds {
+    --mr-gold: #C5A059;
+    --mr-gold-soft: rgba(197, 160, 89, 0.55);
+    --mr-gold-line: rgba(197, 160, 89, 0.12);
+    --mr-bg: #0F0F0F;
+    --mr-surface: #151515;
+    --mr-surface-raised: #1A1A1A;
+    --mr-border: #242424;
+    --mr-ink: #0F0F0F;
+    --mr-text: #E2E2E2;
+    --mr-text-muted: #B8B8B8;
+    --mr-text-faint: #8A8A8A;
+    --mr-page-width: 1300px;
+    --mr-page-gutter: 92%;
+    --mr-radius: 4px;
+    --mr-section-y: clamp(48px, 6vw, 72px);
+    --mr-block-gap: 52px;
+    --mr-grid-gap: 20px;
+    --mr-card-pad: 28px;
+    --mr-header-pad: 20px;
+}
+@media (max-width: 768px) {
+    .mr-ds { --mr-block-gap: 40px; --mr-grid-gap: 16px; --mr-card-pad: 22px; --mr-header-pad: 14px; }
+}
+
+/* ---------- 2. Layout ---------- */
+.mr-ds .mr-container { max-width: var(--mr-page-width); width: var(--mr-page-gutter); margin-left: auto; margin-right: auto; }
+.mr-ds .mr-section { padding-top: var(--mr-section-y); padding-bottom: var(--mr-section-y); margin-top: 0; margin-bottom: 0; }
+.mr-ds .mr-section-gap { margin-bottom: var(--mr-section-y); }
+.mr-ds .mr-hero-center { padding-top: var(--mr-section-y); padding-bottom: clamp(32px, 4vw, 48px); }
+.mr-ds .mr-card-grid { gap: var(--mr-grid-gap); }
+@media (max-width: 992px) {
+    .mr-ds .mr-align-start { text-align: left; }
+}
+
+/* ---------- 3. Header & navigation ---------- */
+.mr-ds .mr-header { position: sticky; top: 0; z-index: 4000; background: rgba(15, 15, 15, 0.98); border-bottom: 1px solid var(--mr-gold-line); padding: var(--mr-header-pad) 0; }
+.mr-ds .mr-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.mr-ds .mr-logo { display: block; flex-shrink: 0; line-height: 0; }
+.mr-ds .mr-logo img { display: block; height: 50px; width: auto; }
+.mr-ds .mr-nav { flex-grow: 1; display: flex; justify-content: center; }
+.mr-ds .mr-nav-list { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 30px; margin: 0; padding: 0; }
+.mr-ds .mr-nav-list a { color: #FFFFFF; font-size: 0.75rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; text-decoration: none; transition: color 0.3s ease; }
+.mr-ds .mr-nav-list a:hover, .mr-ds .mr-nav-list a.active, .mr-ds .mr-nav-list a[aria-current="page"] { color: var(--mr-gold); }
+.mr-ds .mr-burger { display: none; background: none; border: 0; padding: 6px 0; cursor: pointer; position: relative; z-index: 5000; }
+.mr-ds .mr-burger span { display: block; width: 25px; height: 2px; margin: 6px 0; background: var(--mr-gold); transition: transform 0.4s, opacity 0.4s; }
+@media (max-width: 1100px) and (min-width: 993px) {
+    .mr-ds .mr-nav-list { gap: 12px 20px; }
+    .mr-ds .mr-nav-list a { letter-spacing: 1.5px; }
+}
+@media (max-width: 992px) {
+    /* Without JavaScript: links wrap onto a second row below the logo. */
+    .mr-ds .mr-nav { flex-basis: 100%; }
+    .mr-ds .mr-nav-list { gap: 10px 18px; }
+    .mr-ds .mr-nav-list a { font-size: 0.72rem; letter-spacing: 1.5px; }
+    /* With JavaScript: off-canvas menu toggled by the existing hamburger script. */
+    .mr-js .mr-ds .mr-burger { display: block; }
+    .mr-js .mr-ds .mr-nav {
+        position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; height: 100dvh;
+        flex-direction: column; justify-content: center; align-items: center;
+        background: #0A0A0A; visibility: hidden; transition: right 0.5s ease, visibility 0.5s; z-index: 4500;
+    }
+    .mr-js .mr-ds .mr-nav.active { right: 0; visibility: visible; }
+    .mr-js .mr-ds .mr-nav-list { flex-direction: column; align-items: center; gap: 30px; }
+    .mr-js .mr-ds .mr-nav-list a { font-size: 1.45rem; letter-spacing: 2px; }
+    .mr-js .mr-ds .mr-burger.open span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
+    .mr-js .mr-ds .mr-burger.open span:nth-child(2) { opacity: 0; }
+    .mr-js .mr-ds .mr-burger.open span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+}
+
+/* ---------- 4. Buttons & links ---------- */
+.mr-ds .mr-btn {
+    display: inline-block; width: auto; max-width: 100%; padding: 15px 30px;
+    border: 1px solid var(--mr-gold); border-radius: var(--mr-radius);
+    font-size: var(--mr-fs-btn); font-weight: var(--mr-fw-btn); line-height: var(--mr-lh-btn);
+    letter-spacing: var(--mr-ls-btn); text-transform: uppercase; text-align: center; text-decoration: none;
+    cursor: pointer; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.mr-ds .mr-btn-primary { background: var(--mr-gold); color: var(--mr-ink); border-color: var(--mr-gold); }
+.mr-ds .mr-btn-primary:hover { background: #FFFFFF; border-color: #FFFFFF; color: var(--mr-ink); }
+.mr-ds .mr-btn-secondary { background: transparent; color: #FFFFFF; border-color: var(--mr-gold-soft); }
+.mr-ds .mr-btn-secondary:hover { background: var(--mr-gold); border-color: var(--mr-gold); color: var(--mr-ink); }
+.mr-ds .mr-btn-block { display: block; width: 100%; }
+.mr-ds .mr-btn-block + .mr-btn-block { margin-top: 12px; }
+.mr-ds .mr-link { color: var(--mr-gold); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; border-bottom: 0; }
+.mr-ds .mr-link:hover { color: #FFFFFF; }
+@media (max-width: 480px) {
+    .mr-ds .mr-btn { display: block; width: 100%; padding: 15px 20px; }
+}
+
+/* ---------- 5. Cards ---------- */
+.mr-ds .mr-card { background: var(--mr-surface); border: 1px solid var(--mr-border); border-radius: var(--mr-radius); min-width: 0; transform: none; box-shadow: none; }
+.mr-ds .mr-card:hover { transform: none; box-shadow: none; background: var(--mr-surface); }
+.mr-ds .mr-card-media { overflow: hidden; }
+.mr-ds .mr-card-pad { padding: var(--mr-card-pad); }
+.mr-ds .mr-card-body { padding: var(--mr-card-pad); text-align: left; }
+.mr-ds .mr-card-accent { border-left: 3px solid var(--mr-gold); }
+.mr-ds .mr-card-accent-top { border-top: 3px solid var(--mr-gold); }
+.mr-ds .mr-card-feature, .mr-ds .mr-card-feature:hover { background: var(--mr-surface-raised); border: 1px solid var(--mr-gold); padding: 36px 28px; }
+@media (max-width: 768px) {
+    .mr-ds .mr-card-feature, .mr-ds .mr-card-feature:hover { padding: 28px 20px; }
+}
+
+/* ---------- 6. Footer ---------- */
+.mr-ds .mr-footer { background: #050505; border-top: 1px solid var(--mr-gold); padding: clamp(56px, 7vw, 88px) 0 32px; }
+.mr-ds .mr-footer-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 40px; margin-bottom: 48px; }
+.mr-ds .mr-footer-brand img { display: block; height: 55px; width: auto; margin-bottom: 20px; }
+.mr-ds .mr-footer-brand p { color: #8A8A8A; font-size: 0.88rem; line-height: 1.8; max-width: 340px; margin: 0; }
+.mr-ds .mr-footer-head { color: var(--mr-gold); font-size: 0.9rem; font-weight: 700; letter-spacing: 3px; line-height: 1.4; text-transform: uppercase; margin: 0 0 22px; }
+.mr-ds .mr-footer-links { list-style: none; margin: 0; padding: 0; }
+.mr-ds .mr-footer-links li { margin: 0 0 12px; }
+.mr-ds .mr-footer-links a { display: inline-block; padding: 2px 0; color: #9A9A9A; font-size: 0.9rem; line-height: 1.5; text-decoration: none; transition: color 0.3s ease; }
+.mr-ds .mr-footer-links a:hover { color: var(--mr-gold); }
+.mr-ds .mr-footer-bottom { border-top: 1px solid #222; padding-top: 28px; color: #8A8A8A; font-size: 0.8rem; letter-spacing: 1px; line-height: 1.6; text-align: center; }
+@media (max-width: 992px) {
+    .mr-ds .mr-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+    .mr-ds .mr-footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+    .mr-ds .mr-footer-brand { text-align: center; }
+    .mr-ds .mr-footer-brand img { margin: 0 auto 16px; }
+    .mr-ds .mr-footer-brand p { margin: 0 auto; }
+    .mr-ds .mr-footer-head { font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 16px; }
+    .mr-ds .mr-footer-links li { margin-bottom: 10px; }
+    .mr-ds .mr-footer-bottom { padding-bottom: 72px; }
+}
+
+/* ---------- 7. Floating WhatsApp button ---------- */
+.mr-ds .mr-wa-float { position: fixed; left: 30px; bottom: 30px; width: 62px; height: 62px; z-index: 3900; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #25D366; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4); transition: transform 0.3s ease; }
+.mr-ds .mr-wa-float:hover { transform: scale(1.08); }
+@media (max-width: 768px) {
+    .mr-ds .mr-wa-float { left: 20px; bottom: 20px; width: 56px; height: 56px; }
+}
+
+/* ---------- 8. Keyboard focus (visible on the dark background) ---------- */
+.mr-ds .mr-nav-list a:focus-visible, .mr-ds .mr-logo:focus-visible, .mr-ds .mr-burger:focus-visible,
+.mr-ds .mr-footer a:focus-visible, .mr-ds .mr-btn:focus-visible, .mr-ds .mr-link:focus-visible,
+.mr-ds .mr-wa-float:focus-visible { outline: 2px solid var(--mr-gold); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .mr-ds .mr-nav, .mr-ds .mr-burger span, .mr-ds .mr-btn, .mr-ds .mr-wa-float { transition: none; }
+}
