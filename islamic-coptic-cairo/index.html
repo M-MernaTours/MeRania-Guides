@@ -179,121 +179,28 @@
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 600 900; size-adjust: 100.50%; ascent-override: 104.48%; descent-override: 34.83%; line-gap-override: 9.95%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
         @font-face { font-family: 'Playfair Display Fallback'; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold'); font-weight: 100 900; size-adjust: 105.54%; ascent-override: 102.52%; descent-override: 23.78%; line-gap-override: 0.00%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-        :root { 
-            --gold: #C5A059; --bg-dark: #0F0F0F; --card-bg: #1A1A1A; --white: #FFFFFF; --text-gray: #A0A0A0; --transition: all 0.4s ease; 
-        }
-
+        /* Page base. Components (header, hero, cards, sidebar, FAQ, footer) come from /components.css */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
-        body { background: var(--bg-dark); color: var(--white); overflow-x: hidden; scroll-behavior: smooth; }
-        
-        /* Gold Links Only - Pure Elegance */
-        a { color: var(--gold); text-decoration: none; transition: var(--transition); }
-        a:hover { color: var(--white); }
-
-        .playfair { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
-        .container { max-width: 1300px; margin: 0 auto; width: 92%; }
-        
-        /* Navigation */
-        .main-header { background: rgba(15, 15, 15, 0.98); padding: 20px 0; border-bottom: 1px solid rgba(197, 160, 89, 0.1); position: sticky; top: 0; z-index: 4000; }
-        .header-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 50px; display: block; margin-bottom: 7px; }
-        .nav-container { flex-grow: 1; display: flex; justify-content: center; }
-        .nav-menu { list-style: none; display: flex; gap: 30px; }
-        .nav-menu a { color: var(--white); font-size: 0.75rem; white-space: nowrap; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
-
-        .hamburger { display: none; cursor: pointer; background: none; border: none; z-index: 5000; }
-        .hamburger span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.4s; }
-
-        @media (max-width: 992px) {
-            .hamburger { display: block; }
-            .nav-container { position: fixed; right: -100%; top: 0; width: 100%; height: 100vh; background: #0A0A0A; flex-direction: column; justify-content: center; transition: 0.5s; z-index: 4500; visibility: hidden; }
-            .nav-container.active { right: 0; visibility: visible; }
-            .nav-menu { flex-direction: column; align-items: center; gap: 30px; }
-            .nav-menu a { font-size: 1.5rem; }
-            .hamburger.open span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
-            .hamburger.open span:nth-child(2) { opacity: 0; }
-            .hamburger.open span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+        html { overflow-x: clip; scroll-behavior: smooth; }
+        body { background: #0F0F0F; color: #FFFFFF; overflow-x: clip; }
+        a { color: #C5A059; text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #FFFFFF; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #C5A059; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
-
-        /* Hero Banner */
-        .breadcrumbs { padding: 30px 0 10px; font-size: var(--mr-fs-crumb); color: #7d7d7d; text-transform: uppercase; letter-spacing: var(--mr-ls-crumb); }
-        .breadcrumbs a { text-decoration: underline; text-underline-offset: 3px; }
-        .hero-banner { text-align: center; padding-bottom: 40px; }
-        .main-hero-img { width: 100%; height: 550px; object-fit: cover; object-position: 50% 60%; border-radius: 4px; border: 1px solid rgba(197,160,89,0.1); margin: 20px 0; }
-
-        /* Multi-Photo Gallery (8 Photos) */
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 40px 0; }
-        .gallery-grid img { width: 100%; height: 200px; object-fit: cover; border: 1px solid #222; border-radius: 8px; transition: 0.3s ease; }
-        .gallery-grid img:hover { border-color: var(--gold); transform: scale(1.02); }
-        .gallery-grid img.pos-45 { object-position: 50% 45%; }
-        .gallery-grid img.pos-60 { object-position: 50% 60%; }
-        @media (min-width: 1100px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } .gallery-grid img { height: 270px; } }
-
-        /* Content Section */
-        .tour-content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 60px; margin: 80px 0; }
-        /* Typography Phase 1: the H1 sits in .hero-banner (the old .info-block h1 selector never matched). */
-        .hero-banner h1 { font-size: var(--mr-fs-h1); line-height: var(--mr-lh-h1); text-wrap: balance; }
-        .hero-banner > p { font-size: var(--mr-fs-lead); line-height: var(--mr-lh-lead); }
-        .booking-sidebar > p:not([class]) { font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); }
-        .info-block h2, .faq-wrap h2 { font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); }
-        .info-block p { line-height: var(--mr-lh-body); color: #ccc; margin-bottom: 25px; font-size: var(--mr-fs-body); max-width: var(--mr-measure); }
-        .internal-link { color: var(--gold); text-decoration: underline; font-weight: 600; }
-
-        /* Inclusion & Exclusion List Boxes */
-        .details-flex { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin: 40px 0; }
-        .list-box { background: #151515; padding: 35px; border-radius: 4px; border-left: 3px solid var(--gold); }
-        .list-box h3 { color: var(--gold); margin-bottom: 20px; font-size: var(--mr-fs-h3); text-transform: uppercase; letter-spacing: 2px; line-height: var(--mr-lh-h3); }
-        .list-style { list-style: none; }
-        .list-style li { margin-bottom: 15px; display: flex; align-items: center; gap: 15px; color: #aaa; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); }
-        .inc li::before { content: "✔"; color: var(--gold); font-weight: bold; }
-        .exc li::before { content: "✕"; color: #777; font-weight: bold; }
-
-        /* Sidebar Booking */
-        .booking-sidebar { background: var(--card-bg); border: 1px solid var(--gold); padding: 45px; position: sticky; top: 120px; text-align: center; }
-        .book-btn { display: block; width: 100%; padding: 18px; background: var(--gold); color: #000; text-decoration: none; font-weight: var(--mr-fw-btn); text-transform: uppercase; letter-spacing: var(--mr-ls-btn); transition: 0.3s; font-size: var(--mr-fs-btn); line-height: var(--mr-lh-btn); }
-        .book-btn:hover { background: #fff; }
-
-        /* FAQ Section */
-        .faq-wrap { padding: 80px 0; border-top: 1px solid #222; }
-        .faq-item { border-bottom: 1px solid #222; padding: 25px 0; max-width: var(--mr-measure-faq); margin-left: auto; margin-right: auto; }
-        .faq-item strong { color: var(--gold); display: block; margin-bottom: 10px; font-size: var(--mr-fs-h3); line-height: var(--mr-lh-h3); }
-        .faq-item p { color: #888; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
-
-        /* Footer & Copyright */
-        .master-footer { background: #050505; padding: 100px 0 40px; border-top: 1px solid var(--gold); }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
-        .footer-head { color: var(--gold); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px; font-weight: 700; }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 15px; }
-        .footer-links a { color: #888; text-decoration: none; font-size: 0.9rem; }
-        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
-        
-        .copyright-center { text-align: center; border-top: 1px solid #222; padding-top: 30px; color: #777; font-size: 0.8rem; letter-spacing: 1px; }
-
-        @media (max-width: 992px) { 
-            .tour-content-grid, .details-flex, .footer-grid { grid-template-columns: 1fr; text-align: center; } 
-            .booking-sidebar { position: static; margin-top: 40px; }
-            .main-hero-img { height: 350px; }
-        }
-        .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
-        .wa-float:hover { transform: scale(1.1); }
-        /* Booking assurances (shared trust pattern) */
-        .tb-list { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,0.08); text-align: left; }
-        .tb-list li { display: flex; align-items: flex-start; gap: 10px; color: #d0d0d0; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin: 0 0 8px; }
-        .tb-list li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-        p.tb-note { margin: 12px 0 0; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-        .tb-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
     </style>
+    <link rel="stylesheet" href="/components.css?v=4">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
-<body>
+<body class="mr-ds">
 
-<header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
-        <nav class="nav-container" id="nav-container" aria-label="Main">
-            <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/" class="active">Our Tours</a></li>
@@ -303,189 +210,239 @@
                 <li><a href="/blogs/">Travel Guide</a></li>
             </ul>
         </nav>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main id="main-content" class="container">
-    <div class="breadcrumbs">
-        <a href="https://mmernaguide.info/">Home</a> › <a href="/day-tours/">Day Tours</a> › Islamic & Coptic Cairo
-    </div>
+<main id="main-content" class="mr-container">
+    <nav class="mr-breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://mmernaguide.info/">Home</a> › <a href="/day-tours/">Day Tours</a> › <span aria-current="page">Islamic & Coptic Cairo</span>
+    </nav>
 
-    <section class="hero-banner">
-        <h1 class="playfair gold-text">Islamic & Coptic Cairo Private Day Tour</h1>
-        <p style="color: #888; margin-top: 10px;">A spiritual journey through the minarets and ancient spires of Old Cairo.</p>
-        <img src="/muhammad-ali-mosque-private-tour-guests-company-sign.webp" alt="Two private tour guests holding the Egyptian Tour Guide sign inside the Mosque of Muhammad Ali at the Cairo Citadel" class="main-hero-img" width="1440" height="1920" fetchpriority="high" decoding="async">
+    <section class="mr-tour-hero">
+        <div class="mr-hero-split">
+            <div>
+                <h1 class="mr-hero-title">Islamic & Coptic Cairo Private Day Tour</h1>
+                <p class="mr-hero-lead">A spiritual journey through the minarets and ancient spires of Old Cairo.</p>
+                <ul class="mr-facts" role="list" aria-label="Quick tour information">
+                    <li class="mr-fact"><span class="mr-fact-label">Duration</span><span class="mr-fact-value">About 8 hours, including hotel pickup and return</span></li>
+                    <li class="mr-fact"><span class="mr-fact-label">Guide</span><span class="mr-fact-value">Licensed Egyptologist guide</span></li>
+                    <li class="mr-fact"><span class="mr-fact-label">Pickup</span><span class="mr-fact-value">Hotel pickup &amp; drop-off in Cairo or Giza</span></li>
+                </ul>
+                <div class="mr-hero-cta"><a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20the%20Islamic%20%26%20Coptic%20Cairo%20Private%20Day%20Tour." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Check Availability<span class="visually-hidden"> (opens in a new tab)</span></a></div>
+            </div>
+            <figure class="mr-hero-media mr-hero-media-portrait">
+                <img src="/muhammad-ali-mosque-private-tour-guests-company-sign.webp" alt="Two private tour guests holding the Egyptian Tour Guide sign inside the Mosque of Muhammad Ali at the Cairo Citadel" width="1440" height="1920" fetchpriority="high" decoding="async">
+            </figure>
+        </div>
+        <div class="mr-gallery mr-gallery-6">
+            <img src="/cairo-citadel-muhammad-ali-mosque-tour-selfie.webp" alt="Three travelers taking a selfie beside the domes and minarets of the Mosque of Muhammad Ali at the Cairo Citadel" class="mr-pos-60" width="1200" height="1468" loading="lazy" decoding="async">
+            <img src="/is4.webp" alt="Two travelers standing in the arcaded courtyard of a historic mosque in Islamic Cairo" width="1600" height="1200" loading="lazy" decoding="async">
+            <img src="/cairo-historic-building-private-tour-group.webp" alt="Private tour group standing in front of a richly decorated historic stone building in Cairo" class="mr-pos-60" width="1440" height="1080" loading="lazy" decoding="async">
+            <img src="/cop5.webp" alt="Two travelers taking a selfie with the Hanging Church behind them in Coptic Cairo" class="mr-pos-45" width="1200" height="1600" loading="lazy" decoding="async">
+            <img src="/coptic-cairo-saint-george-church-visitors.webp" alt="Visitors walking up the wide stone staircase toward the Church of Saint George in Coptic Cairo" width="1204" height="1200" loading="lazy" decoding="async">
+            <img src="/coptic-cairo-ornate-stone-arch-visitor.webp" alt="Traveler standing before an intricately carved stone arch decorated with geometric patterns and crosses" class="mr-pos-60" width="1204" height="1600" loading="lazy" decoding="async">
+        </div>
     </section>
 
-    <div class="gallery-grid">
-        <img src="/cairo-citadel-muhammad-ali-mosque-tour-selfie.webp" alt="Three travelers taking a selfie beside the domes and minarets of the Mosque of Muhammad Ali at the Cairo Citadel" class="pos-60" width="1200" height="1468" loading="lazy" decoding="async">
-        <img src="/is4.webp" alt="Two travelers standing in the arcaded courtyard of a historic mosque in Islamic Cairo" width="1600" height="1200" loading="lazy" decoding="async">
-        <img src="/cairo-historic-building-private-tour-group.webp" alt="Private tour group standing in front of a richly decorated historic stone building in Cairo" class="pos-60" width="1440" height="1080" loading="lazy" decoding="async">
-        <img src="/cop5.webp" alt="Two travelers taking a selfie with the Hanging Church behind them in Coptic Cairo" class="pos-45" width="1200" height="1600" loading="lazy" decoding="async">
-        <img src="/coptic-cairo-saint-george-church-visitors.webp" alt="Visitors walking up the wide stone staircase toward the Church of Saint George in Coptic Cairo" width="1204" height="1200" loading="lazy" decoding="async">
-        <img src="/coptic-cairo-ornate-stone-arch-visitor.webp" alt="Traveler standing before an intricately carved stone arch decorated with geometric patterns and crosses" class="pos-60" width="1204" height="1600" loading="lazy" decoding="async">
-    </div>
 
-    <div class="tour-content-grid">
-        <div class="info-block">
-            <h2 class="playfair">The Soul of Egypt</h2>
-            <p>Step into the living history of Cairo. Our private tour takes you through the multi-layered heritage of the city. We begin in <strong>Islamic Cairo</strong>, exploring the Citadel of Salah El-Din (Saladin Citadel), home to the Mosque of Muhammad Ali, and the monumental architecture of the Sultan Hassan Mosque. This is the perfect companion to our <a href="/memphis-saqqara-dahshur/" class="internal-link">Memphis, Saqqara &amp; Dahshur tour</a> for those wanting to see how Cairo evolved through the ages.</p>
+    <div class="mr-tour-layout">
+        <div class="mr-tour-content">
+            <section class="mr-tour-section" aria-labelledby="the-soul-of-egypt-heading">
+                <h2 id="the-soul-of-egypt-heading">The Soul of Egypt</h2>
+            <p>Step into the living history of Cairo. Our private tour takes you through the multi-layered heritage of the city. We begin in <strong>Islamic Cairo</strong>, exploring the Citadel of Salah El-Din (Saladin Citadel), home to the Mosque of Muhammad Ali, and the monumental architecture of the Sultan Hassan Mosque. This is the perfect companion to our <a href="/memphis-saqqara-dahshur/" class="internal-link mr-link">Memphis, Saqqara &amp; Dahshur tour</a> for those wanting to see how Cairo evolved through the ages.</p>
             
-            <p>We then continue to <strong>Coptic Cairo</strong>, where we visit the Hanging Church and the Church of St. Sergius and Bacchus (Abu Serga), built over a crypt where, according to tradition, the Holy Family rested during their time in Egypt. To truly experience the city's pulse, we walk through the vibrant alleys of the old city, a highlight of our <a href="/things-to-do-in-cairo/" class="internal-link">Cairo cultural experiences</a>. Cairo's Coptic heritage also includes the churches carved into the Mokattam hills, which you can visit on our <a href="/garbage-city-cave-church-tour/" class="internal-link">Garbage City &amp; Cave Church tour</a>.</p>
+            <p>We then continue to <strong>Coptic Cairo</strong>, where we visit the Hanging Church and the Church of St. Sergius and Bacchus (Abu Serga), built over a crypt where, according to tradition, the Holy Family rested during their time in Egypt. To truly experience the city's pulse, we walk through the vibrant alleys of the old city, a highlight of our <a href="/things-to-do-in-cairo/" class="internal-link mr-link">Cairo cultural experiences</a>. Cairo's Coptic heritage also includes the churches carved into the Mokattam hills, which you can visit on our <a href="/garbage-city-cave-church-tour/" class="internal-link mr-link">Garbage City &amp; Cave Church tour</a>.</p>
+            </section>
 
-            <h2 class="playfair">Your Day, Step by Step</h2>
+            <section class="mr-tour-section" aria-labelledby="your-day-step-by-step-heading">
+                <h2 id="your-day-step-by-step-heading">Your Day, Step by Step</h2>
             <p><em>About 8 hours, including hotel pickup and return. Your guide plans the order around prayer and church-service times, site opening hours and traffic.</em></p>
-            <p><strong>1. Hotel pickup in Cairo or Giza</strong> at a time agreed with you.</p>
-            <p><strong>2. The Citadel of Salah El-Din.</strong> Begun in the 1170s and for centuries the seat of Egypt's rulers. Inside stands the 19th-century Mosque of Muhammad Ali, and its terrace looks out over Cairo.</p>
-            <p><strong>3. The Mosque-Madrasa of Sultan Hassan.</strong> A 14th-century Mamluk mosque and school of Islamic law, with a soaring entrance portal and a vast open courtyard.</p>
-            <p><strong>4. Coptic Cairo.</strong> Walk inside the walls of the Roman fortress of Babylon to the Hanging Church, built above one of the fortress gatehouses, and the Church of Saints Sergius and Bacchus (Abu Serga), then through the lanes of the old quarter.</p>
-            <p><strong>5. Optional, on request:</strong> an evening walk in Khan El Khalili, time permitting.</p>
-            <p><strong>6. Return to your hotel.</strong></p>
-
-            <div class="details-flex">
-                <div class="list-box">
-                    <h3>Included</h3>
-                    <ul class="list-style inc">
-                        <li>Licensed Egyptologist Guide</li>
-                        <li>Private Air-Conditioned Vehicle</li>
-                        <li>Hotel Pickup & Drop-off</li>
-                        <li><strong>Guidance on Official Entrance Tickets</strong></li>
-                        <li>Chilled Bottled Water</li>
-                    </ul>
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ol class="mr-steps">
+                        <li><strong>1. Hotel pickup in Cairo or Giza</strong> at a time agreed with you.</li>
+                        <li><strong>2. The Citadel of Salah El-Din.</strong> Begun in the 1170s and for centuries the seat of Egypt's rulers. Inside stands the 19th-century Mosque of Muhammad Ali, and its terrace looks out over Cairo.</li>
+                        <li><strong>3. The Mosque-Madrasa of Sultan Hassan.</strong> A 14th-century Mamluk mosque and school of Islamic law, with a soaring entrance portal and a vast open courtyard.</li>
+                        <li><strong>4. Coptic Cairo.</strong> Walk inside the walls of the Roman fortress of Babylon to the Hanging Church, built above one of the fortress gatehouses, and the Church of Saints Sergius and Bacchus (Abu Serga), then through the lanes of the old quarter.</li>
+                        <li><strong>5. Optional, on request:</strong> an evening walk in Khan El Khalili, time permitting.</li>
+                        <li><strong>6. Return to your hotel.</strong></li>
+                    </ol>
                 </div>
-                <div class="list-box">
-                    <h3>What is Excluded</h3>
-                    <ul class="list-style exc">
-                        <li>Entrance tickets where required, unless included in your agreed quotation</li>
-                        <li>Lunch & Personal Beverages</li>
-                        <li>Gratuities for Guide & Driver</li>
-                        <li>Personal Expenses</li>
-                    </ul>
+
+            </section>
+
+            <section class="mr-tour-section">
+                <div class="mr-incl-grid">
+                    <div class="mr-card mr-card-accent-top mr-card-pad">
+                        <h3 class="mr-card-title">Included</h3>
+                        <ul class="mr-check-list">
+                            <li>Licensed Egyptologist Guide</li>
+                            <li>Private Air-Conditioned Vehicle</li>
+                            <li>Hotel Pickup & Drop-off</li>
+                            <li><strong>Guidance on Official Entrance Tickets</strong></li>
+                            <li>Chilled Bottled Water</li>
+                        </ul>
+                    </div>
+                    <div class="mr-card mr-card-pad">
+                        <h3 class="mr-card-title">What is Excluded</h3>
+                        <ul class="mr-cross-list">
+                            <li>Entrance tickets where required, unless included in your agreed quotation</li>
+                            <li>Lunch & Personal Beverages</li>
+                            <li>Gratuities for Guide & Driver</li>
+                            <li>Personal Expenses</li>
+                        </ul>
+                    </div>
                 </div>
-            </div>
+            </section>
 
-            <h2 class="playfair">Visiting Mosques and Churches</h2>
-            <p><strong>Shoes:</strong> shoes are removed at mosque entrances, so socks are useful. See the FAQ below for the dress code.</p>
-            <p><strong>Walking:</strong> moderate, on cobbled lanes and steps, especially in Coptic Cairo. If anyone in your group has mobility needs, tell us when you book so we can discuss what is practical.</p>
-            <p><strong>Tickets:</strong> entrance tickets, where required, follow official requirements and availability. You can buy them yourself or ask us to include them in your quotation.</p>
+            <section class="mr-tour-section" aria-labelledby="visiting-mosques-and-churches-heading">
+                <h2 id="visiting-mosques-and-churches-heading">Visiting Mosques and Churches</h2>
+                <div class="mr-card mr-card-accent mr-card-pad mr-divided">
+                    <p><strong>Shoes:</strong> shoes are removed at mosque entrances, so socks are useful. See the FAQ below for the dress code.</p>
+                    <p><strong>Walking:</strong> moderate, on cobbled lanes and steps, especially in Coptic Cairo. If anyone in your group has mobility needs, tell us when you book so we can discuss what is practical.</p>
+                    <p><strong>Tickets:</strong> entrance tickets, where required, follow official requirements and availability. You can buy them yourself or ask us to include them in your quotation.</p>
+                </div>
+            </section>
 
-            <h2 class="playfair">Who This Tour Suits</h2>
-            <p><strong>Travellers who have seen the pyramids</strong> and want to understand Cairo as a living city of faith and history.</p>
-            <p><strong>Guests interested in architecture and religious history,</strong> including the tradition of the Holy Family in Egypt.</p>
-            <p><strong>Families and women travellers:</strong> the pace is planned around your group, and a licensed female guide can be requested, subject to availability.</p>
+            <section class="mr-tour-section" aria-labelledby="who-this-tour-suits-heading">
+                <h2 id="who-this-tour-suits-heading">Who This Tour Suits</h2>
+                <div class="mr-card mr-card-accent mr-card-pad mr-divided">
+                    <p><strong>Travellers who have seen the pyramids</strong> and want to understand Cairo as a living city of faith and history.</p>
+                    <p><strong>Guests interested in architecture and religious history,</strong> including the tradition of the Holy Family in Egypt.</p>
+                    <p><strong>Families and women travellers:</strong> the pace is planned around your group, and a licensed female guide can be requested, subject to availability.</p>
+                </div>
+            </section>
 
-            <h2 class="playfair">Why Book With Our Guides</h2>
-            <p><strong>Context and timing:</strong> a licensed guide explains the architecture and traditions you would miss alone, and plans the visits around prayers, services and crowds.</p>
-            <p><strong>Comfort:</strong> your own air-conditioned vehicle between the sites, with the time at each stop adjusted within the agreed tour length and site opening hours.</p>
+            <section class="mr-tour-section" aria-labelledby="why-book-with-our-guides-heading">
+                <h2 id="why-book-with-our-guides-heading">Why Book With Our Guides</h2>
+                <div class="mr-card mr-card-accent mr-card-pad mr-divided">
+                    <p><strong>Context and timing:</strong> a licensed guide explains the architecture and traditions you would miss alone, and plans the visits around prayers, services and crowds.</p>
+                    <p><strong>Comfort:</strong> your own air-conditioned vehicle between the sites, with the time at each stop adjusted within the agreed tour length and site opening hours.</p>
+                </div>
+            </section>
 
-            <h2 class="playfair">Explore Historic Cairo With a Private Guide</h2>
-            <p>Tell us your date and hotel, and we will plan the day around prayer and service times.</p>
-            <p><a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20the%20Islamic%20%26%20Coptic%20Cairo%20Private%20Day%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn">Ask on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            <section class="mr-tour-section" aria-labelledby="explore-historic-cairo-with-a-private-gu-heading">
+                <div class="mr-card mr-card-accent-top mr-card-pad mr-cta-box">
+                    <h2 id="explore-historic-cairo-with-a-private-gu-heading">Explore Historic Cairo With a Private Guide</h2>
+                <p>Tell us your date and hotel, and we will plan the day around prayer and service times.</p>
+                <p><a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20the%20Islamic%20%26%20Coptic%20Cairo%20Private%20Day%20Tour." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Ask on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </div>
+            </section>
         </div>
 
-        <aside>
-            <div class="booking-sidebar">
-                <h3 class="playfair">Private Booking</h3>
-                <p style="color: #888; margin-bottom: 25px;">Request your private 8-hour Islamic and Coptic Cairo tour. We will confirm availability and your preferred guiding language before booking.</p>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20the%20Islamic%20%26%20Coptic%20Cairo%20Private%20Day%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn">Check Availability<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <ul class="tb-list" role="list" aria-label="Booking assurances">
+        <aside aria-label="Booking">
+            <div class="mr-card mr-card-feature mr-sidebar">
+                <h3 class="mr-sidebar-title">Private Booking</h3>
+                <p class="mr-sidebar-text">Request your private 8-hour Islamic and Coptic Cairo tour. We will confirm availability and your preferred guiding language before booking.</p>
+                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20the%20Islamic%20%26%20Coptic%20Cairo%20Private%20Day%20Tour." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary mr-btn-block">Check Availability<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <ul class="mr-trust-list" role="list" aria-label="Booking assurances">
                     <li>No deposit</li>
                     <li>Free cancellation</li>
                     <li>Pay when you meet your guide (cash or agreed bank transfer)</li>
                     <li>Hotel pickup and drop-off</li>
                 </ul>
-                <p class="tb-note">Standard private tour terms. <a href="/process-policies/">Booking policies</a></p>
+                <p class="mr-trust-note">Standard private tour terms. <a href="/process-policies/">Booking policies</a></p>
             </div>
         </aside>
     </div>
 
-    <section class="faq-wrap">
-        <h2 class="playfair gold-text" style="text-align: center; margin-bottom: 50px;">Tour Intelligence (FAQ)</h2>
-        <div class="faq-item">
-            <strong>Does the tour include the Saladin Citadel?</strong>
-            <p>Yes. The Islamic Cairo part of the tour includes the Citadel of Salah El-Din (Saladin Citadel) and the Mosque of Muhammad Ali, often called the Alabaster Mosque.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Is there a dress code for the mosques?</strong>
-            <p>Yes, modest clothing is required. Women should bring a headscarf, and shoulders and knees should be covered. Your guide will assist with all necessary arrangements.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Can we go inside every mosque and church?</strong>
-            <p>Access to places of worship can be limited during prayers, church services or religious occasions. Your guide will adjust the order of visits so you can see as much as possible.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Is it safe to visit Old Cairo?</strong>
-            <p>Old Cairo's historic districts are visited by travelers every day. With a private licensed guide, you have someone by your side to help you navigate the busy streets and sites comfortably.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Can we visit Khan El Khalili bazaar during this tour?</strong>
-            <p>Yes, on request. Because the tour is private, a walk through the Khan El Khalili bazaar can be added at the end of the day, time permitting.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Can we do this tour on a Friday or a Sunday?</strong>
-            <p>Yes. Our guides plan the order of visits around Friday midday prayers and Sunday church services. Tell us your date and we will suggest the best sequence.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Does the tour run during Ramadan?</strong>
-            <p>Yes. Tours run as normal during Ramadan, with timings adjusted to the official opening hours of the sites.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Can we combine this tour with the pyramids?</strong>
-            <p>Each is a full day on its own. Many guests see the Giza Pyramids and the Grand Egyptian Museum on one day and historic Cairo on another. Ask us about our multi-day itineraries if you have two or more days.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Is the tour suitable for children?</strong>
-            <p>Yes. The pace and breaks are planned around your group. Child seats are available by prior arrangement, subject to availability, at an additional charge.</p>
-        </div>
-        <div class="faq-item">
-            <strong>How do we pay?</strong>
-            <p>No deposit is needed for standard private tours. You pay when you meet your guide, in cash or by bank transfer in USD, EUR or EGP.</p>
+    <section class="mr-faq mr-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="mr-faq-title">Tour Intelligence (FAQ)</h2>
+        <div class="mr-faq-list">
+            <div class="mr-faq-item">
+                <h3>Does the tour include the Saladin Citadel?</h3>
+                <p>Yes. The Islamic Cairo part of the tour includes the Citadel of Salah El-Din (Saladin Citadel) and the Mosque of Muhammad Ali, often called the Alabaster Mosque.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Is there a dress code for the mosques?</h3>
+                <p>Yes, modest clothing is required. Women should bring a headscarf, and shoulders and knees should be covered. Your guide will assist with all necessary arrangements.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Can we go inside every mosque and church?</h3>
+                <p>Access to places of worship can be limited during prayers, church services or religious occasions. Your guide will adjust the order of visits so you can see as much as possible.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Is it safe to visit Old Cairo?</h3>
+                <p>Old Cairo's historic districts are visited by travelers every day. With a private licensed guide, you have someone by your side to help you navigate the busy streets and sites comfortably.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Can we visit Khan El Khalili bazaar during this tour?</h3>
+                <p>Yes, on request. Because the tour is private, a walk through the Khan El Khalili bazaar can be added at the end of the day, time permitting.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Can we do this tour on a Friday or a Sunday?</h3>
+                <p>Yes. Our guides plan the order of visits around Friday midday prayers and Sunday church services. Tell us your date and we will suggest the best sequence.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Does the tour run during Ramadan?</h3>
+                <p>Yes. Tours run as normal during Ramadan, with timings adjusted to the official opening hours of the sites.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Can we combine this tour with the pyramids?</h3>
+                <p>Each is a full day on its own. Many guests see the Giza Pyramids and the Grand Egyptian Museum on one day and historic Cairo on another. Ask us about our multi-day itineraries if you have two or more days.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Is the tour suitable for children?</h3>
+                <p>Yes. The pace and breaks are planned around your group. Child seats are available by prior arrangement, subject to availability, at an additional charge.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>How do we pay?</h3>
+                <p>No deposit is needed for standard private tours. You pay when you meet your guide, in cash or by bank transfer in USD, EUR or EGP.</p>
+            </div>
         </div>
     </section>
 </main>
 
-<footer class="master-footer">
-    <div class="container footer-grid">
-        <div class="footer-col">
-            <div class="footer-brand"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" style="height: 50px; margin-bottom: 25px;" width="75" height="50" decoding="async"></div>
-            <p style="color: #777; font-size: 0.85rem; line-height: 1.8;">Official Licensed Private Tour Guides providing guided archaeological and cultural experiences across Egypt.</p>
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
+                <p>Official Licensed Private Tour Guides providing guided archaeological and cultural experiences across Egypt.</p>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://mmernaguide.info/">Home Page</a></li>
+                    <li><a href="/day-tours/">Daily Private Tours</a></li>
+                    <li><a href="/itineraries/">Multi-Day Programs</a></li>
+                    <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
+                    <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                    <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Explore</h2>
-            <ul class="footer-links">
-                <li><a href="https://mmernaguide.info/">Home Page</a></li>
-                <li><a href="/day-tours/">Daily Private Tours</a></li>
-                <li><a href="/itineraries/">Multi-Day Programs</a></li>
-                <li><a href="/transportation/">Private Transport</a></li>
-            </ul>
+        <div class="mr-footer-bottom">
+            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
         </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Planning</h2>
-            <ul class="footer-links">
-                <li><a href="/about/">Our Story</a></li>
-                <li><a href="/things-to-do-in-cairo/">Activities</a></li>
-                <li><a href="/process-policies/">Policies</a></li>
-                <li><a href="/contact/">Contact Us</a></li>
-                <li><a href="/privacy-policy/">Privacy Policy</a></li>
-                <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
-            </ul>
-        </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Social</h2>
-            <ul class="footer-links">
-                <li><a href="https://www.facebook.com/mmernaguide">Facebook</a></li>
-                <li><a href="https://www.instagram.com/mmerna.guide/">Instagram</a></li>
-                <li><a href="https://www.tiktok.com/@egyptiantour.guide">TikTok</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="copyright-center">
-        © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA & RANIA. ALL RIGHTS RESERVED.
     </div>
 </footer>
 
-<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)"><img src="/whatsapp-icon.svg" alt="" width="35" aria-hidden="true"></a></aside>
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)"><img src="/whatsapp-icon.svg" alt="" width="35" aria-hidden="true"></a></aside>
 
 <script>
     const hb = document.getElementById('hamburger');
@@ -535,6 +492,7 @@
             });
         })();
     </script>
+<script src="/wa-float.js?v=2" defer></script>
 <script src="/copyright-year.js" defer></script>
 </body>
 </html>

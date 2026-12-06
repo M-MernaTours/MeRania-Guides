@@ -349,285 +349,28 @@
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 600 900; size-adjust: 100.50%; ascent-override: 104.48%; descent-override: 34.83%; line-gap-override: 9.95%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
         @font-face { font-family: 'Playfair Display Fallback'; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold'); font-weight: 100 900; size-adjust: 105.54%; ascent-override: 102.52%; descent-override: 23.78%; line-gap-override: 0.00%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-        :root {
-            --gold: #C5A059;
-            --bg-dark: #0F0F0F;
-            --card-bg: #1A1A1A;
-            --surface: #151515;
-            --white: #FFFFFF;
-            --text-muted: #B8B8B8;
-            --transition: all 0.35s ease;
-        }
+        /* Page base. Components (header, hero, cards, sidebar, FAQ, footer) come from /components.css */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
         html { overflow-x: clip; scroll-behavior: smooth; }
-        body { background: var(--bg-dark); color: var(--white); overflow-x: clip; }
-
-        a { color: var(--gold); text-decoration: none; transition: var(--transition); }
-        a:hover { color: var(--white); }
-
-        .playfair { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
-        .gold-text { color: var(--gold); }
-        .container { max-width: 1300px; margin: 0 auto; width: 92%; }
-
-        /* Navigation (Unified) */
-        .main-header { background: rgba(15, 15, 15, 0.98); padding: 20px 0; border-bottom: 1px solid rgba(197, 160, 89, 0.12); position: sticky; top: 0; z-index: 4000; }
-        .header-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 50px; display: block; }
-        .nav-container { flex-grow: 1; display: flex; justify-content: center; }
-        .nav-menu { list-style: none; display: flex; gap: 30px; }
-        .nav-menu a { color: var(--white); font-size: 0.75rem; white-space: nowrap; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
-
-        .hamburger { display: none; cursor: pointer; background: none; border: none; z-index: 5000; }
-        .hamburger span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.4s; }
-
-        @media (max-width: 992px) {
-            .hamburger { display: block; }
-            .nav-container {
-                position: fixed; right: -100%; top: 0; width: 100%; height: 100vh;
-                background: #0A0A0A; flex-direction: column; justify-content: center;
-                transition: 0.5s; z-index: 4500; display: flex; visibility: hidden;
-            }
-            .nav-container.active { right: 0; visibility: visible; }
-            .nav-menu { flex-direction: column; align-items: center; gap: 30px; }
-            .nav-menu a { font-size: 1.45rem; }
-            .hamburger.open span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
-            .hamburger.open span:nth-child(2) { opacity: 0; }
-            .hamburger.open span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
-        }
-
-        /* Breadcrumbs & Hero */
-        .breadcrumbs { padding: 26px 0 12px; font-size: var(--mr-fs-crumb); color: #888; text-transform: uppercase; letter-spacing: var(--mr-ls-crumb); }
-        .breadcrumbs a { color: #b8b8b8; text-decoration: underline; text-underline-offset: 3px; }
-        .breadcrumbs a:hover { color: var(--gold); }
-
-        .hero-section { padding: 14px 0 36px; border-bottom: 1px solid rgba(197, 160, 89, 0.16); }
-        .hero-split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 42px; align-items: center; }
-        .hero-kicker { color: var(--gold); font-size: var(--mr-fs-label); letter-spacing: var(--mr-ls-kicker); text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
-        .hero-section h1 { color: var(--gold); font-size: var(--mr-fs-h1); line-height: var(--mr-lh-h1); margin-bottom: 18px; }
-        .hero-lead { color: #d6d6d6; font-size: var(--mr-fs-lead-hero); line-height: var(--mr-lh-lead); margin-bottom: 14px; }
-        .hero-sub { color: var(--text-muted); font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin-bottom: 24px; }
-
-        .facts-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-        .fact-pill { background: var(--surface); border: 1px solid rgba(197, 160, 89, 0.2); border-radius: 4px; padding: 14px; min-width: 0; }
-        .fact-label { display: block; color: var(--gold); font-size: var(--mr-fs-label); text-transform: uppercase; letter-spacing: var(--mr-ls-label); font-weight: 600; margin-bottom: 5px; }
-        .fact-val { color: #e2e2e2; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-
-        .hero-media { margin: 0; }
-        .hero-img {
-            width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%;
-            border: 1px solid rgba(197, 160, 89, 0.25); border-radius: 6px; display: block;
-        }
-
-        /* Main Two-Column Layout */
-        .tour-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 52px; margin: 56px 0 70px; align-items: start; }
-        .content-col { min-width: 0; }
-        .section-block { margin-bottom: 52px; }
-        .section-block:last-child { margin-bottom: 0; }
-        .section-block h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); margin-bottom: 20px; }
-        .section-block p { color: #cfcfcf; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin-bottom: 16px; max-width: var(--mr-measure); }
-        .section-block p:last-child { margin-bottom: 0; }
-        .internal-link { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
-        .internal-link:hover { color: var(--white); }
-
-        /* Site Cards */
-        .site-card {
-            background: var(--surface); border: 1px solid #242424; border-left: 3px solid var(--gold);
-            border-radius: 4px; padding: 30px 28px; margin-bottom: 22px;
-        }
-        .site-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); line-height: var(--mr-lh-card); margin-bottom: 14px; }
-        .site-media { margin-top: 18px; }
-        .site-media img {
-            width: 100%; max-width: 720px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%;
-            border-radius: 6px; border: 1px solid #2a2a2a; display: block;
-        }
-        .schedule-note {
-            background: rgba(197, 160, 89, 0.07); border: 1px solid rgba(197, 160, 89, 0.28);
-            border-radius: 4px; padding: 18px 20px; color: #dcdcdc; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small);
-        }
-
-        /* Photo Gallery (5 Real Tour Photos) */
-        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
-        .gallery-card { margin: 0; background: var(--surface); border: 1px solid #242424; border-radius: 6px; overflow: hidden; }
-        .gallery-card img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; display: block; transition: transform 0.35s ease; }
-        .gallery-card:hover img { transform: scale(1.02); }
-        .pos-top { object-position: center 20%; }
-        .pos-mid { object-position: center 38%; }
-        .pos-center { object-position: center center; }
-        .pos-bottom { object-position: center bottom; }
-
-        /* Lists & Info Cards */
-        .info-panel { background: var(--surface); border: 1px solid #242424; border-left: 3px solid var(--gold); border-radius: 4px; padding: 28px; }
-        .check-list { list-style: none; margin-bottom: 18px; }
-        .check-list:last-child { margin-bottom: 0; }
-        .check-list li { color: #d0d0d0; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); margin-bottom: 11px; display: flex; align-items: flex-start; gap: 12px; }
-        .check-list li::before { content: "✔"; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-        .callout-note {
-            background: #101010; border: 1px solid rgba(197, 160, 89, 0.25); border-radius: 4px;
-            padding: 16px 18px; color: #d6d6d6; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small);
-        }
-
-        .optional-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        .optional-card { background: var(--surface); border: 1px solid #242424; border-radius: 4px; padding: 22px; min-width: 0; }
-        .optional-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .optional-card p { font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); color: #c4c4c4; margin-bottom: 0; }
-
-        .policy-list { list-style: none; }
-        .policy-list li { color: #d0d0d0; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); margin-bottom: 12px; display: flex; align-items: flex-start; gap: 12px; }
-        .policy-list li::before { content: "✔"; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-
-        /* Sticky Booking Sidebar */
-        .booking-sidebar {
-            background: var(--card-bg); border: 1px solid var(--gold); border-radius: 4px;
-            padding: 36px 28px; position: sticky; top: 112px; text-align: center;
-        }
-        .booking-sidebar h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 12px; line-height: var(--mr-lh-card); }
-        .booking-sidebar p { color: #c2c2c2; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 22px; }
-        .sidebar-highlights { list-style: none; text-align: left; margin-bottom: 24px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
-        .sidebar-highlights li { color: #d0d0d0; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin-bottom: 9px; display: flex; align-items: flex-start; gap: 10px; }
-        .sidebar-highlights li::before { content: "✔"; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-
-        .book-btn {
-            display: block; width: 100%; max-width: 100%; padding: 16px 18px;
-            background: var(--gold); color: #0F0F0F; font-size: var(--mr-fs-btn); font-weight: var(--mr-fw-btn);
-            text-transform: uppercase; letter-spacing: var(--mr-ls-btn); border: 1px solid var(--gold); margin-bottom: 12px; line-height: var(--mr-lh-btn);
-        }
-        .book-btn:hover { background: #fff; border-color: #fff; color: #0F0F0F; }
-        .secondary-btn {
-            display: block; width: 100%; max-width: 100%; padding: 13px 18px;
-            background: transparent; color: var(--white); font-size: var(--mr-fs-btn); font-weight: var(--mr-fw-btn);
-            text-transform: uppercase; letter-spacing: var(--mr-ls-btn); border: 1px solid rgba(197, 160, 89, 0.55); line-height: var(--mr-lh-btn);
-        }
-        .secondary-btn:hover { background: var(--gold); color: #0F0F0F; border-color: var(--gold); }
-        .sidebar-note { margin-top: 14px; color: #9c9c9c; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-
-        /* FAQ */
-        .faq-section { padding: 56px 0 68px; border-top: 1px solid #222; }
-        .faq-section h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); text-align: center; margin-bottom: 34px; line-height: var(--mr-lh-h2); }
-        .faq-list { max-width: var(--mr-measure-faq); margin: 0 auto; }
-        .faq-item { border-bottom: 1px solid #222; padding: 22px 0; }
-        .faq-item h3 { color: var(--gold); font-size: var(--mr-fs-h3); font-weight: 600; margin-bottom: 10px; line-height: var(--mr-lh-h3); }
-        .faq-item p { color: #bdbdbd; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
-
-        /* Footer (Unified) */
-        .master-footer { background: #050505; padding: 90px 0 36px; border-top: 1px solid var(--gold); }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 54px; margin-bottom: 56px; }
-        .footer-brand img { height: 55px; margin-bottom: 24px; display: block; }
-        .footer-brand p { color: #777; font-size: 0.88rem; line-height: 1.8; max-width: 380px; }
-        .footer-head { color: var(--gold); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 26px; font-weight: 700; }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 14px; }
-        .footer-links a { color: #888; font-size: 0.9rem; }
-        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
-        .copyright-center { text-align: center; border-top: 1px solid #222; padding-top: 28px; color: #777; font-size: 0.8rem; letter-spacing: 1px; }
-
-        .wa-float { position: fixed; bottom: 30px; left: 30px; width: 62px; height: 62px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
-        .wa-float:hover { transform: scale(1.08); }
-
-        a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-
-        @media (max-width: 992px) {
-            .hero-split, .tour-grid { grid-template-columns: 1fr; gap: 32px; }
-            .booking-sidebar { position: static; }
-            .optional-grid { grid-template-columns: 1fr; }
-            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 768px) {
-            .facts-strip { grid-template-columns: 1fr; }
-            .site-card, .info-panel, .booking-sidebar { padding: 24px 20px; }
-            .footer-grid { grid-template-columns: 1fr; text-align: center; }
-            .footer-brand img { margin: 0 auto 20px; }
-            .footer-brand p { margin: 0 auto; }
-            .wa-float { bottom: 20px; left: 20px; width: 56px; height: 56px; }
-        }
-        @media (max-width: 480px) {
-            .gallery-grid { grid-template-columns: 1fr; }
-        }
+        body { background: #0F0F0F; color: #FFFFFF; overflow-x: clip; }
+        a { color: #C5A059; text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #FFFFFF; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #C5A059; outline-offset: 3px; }
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
-
-        /* NMEC page additions */
-        .info-panel h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin: 20px 0 12px; line-height: var(--mr-lh-card); }
-        .cross-list li::before { content: "✕"; color: #8a8a8a; }
-        .site-media.media-portrait img { max-width: 420px; aspect-ratio: 3 / 4; }
-        .obj-mid { object-position: center 45%; }
-        /* Booking assurances (shared trust pattern) */
-        p.tb-note { margin: 12px 0 0; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-        .tb-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-        /* GEM page additions */
-        .hero-cta { display: inline-block; width: auto; padding: 16px 30px; margin: 24px 0 0; text-align: center; }
-        .package-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-        .package-card { background: var(--surface); border: 1px solid #242424; border-top: 3px solid var(--gold); border-radius: 4px; padding: 26px 24px; min-width: 0; display: flex; flex-direction: column; }
-        .package-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .package-card p { color: #c4c4c4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 16px; }
-        .package-card .check-list li { font-size: var(--mr-fs-card-text); }
-        .package-note { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-        .wide-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid #2a2a2a; display: block; margin-top: 18px; }
-        .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-        .related-card { background: var(--surface); border: 1px solid #242424; border-radius: 4px; padding: 22px; min-width: 0; }
-        .related-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .related-card h3 a { color: var(--gold); }
-        .related-card h3 a:hover { color: var(--white); }
-        .related-card p { color: #c4c4c4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 0; }
-        .final-cta { text-align: center; padding: 56px 0 72px; border-top: 1px solid #222; }
-        .final-cta h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); margin-bottom: 14px; line-height: var(--mr-lh-h2); }
-        .final-cta p { color: #c2c2c2; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); max-width: var(--mr-measure); margin: 0 auto 24px; }
-        .final-cta .book-btn { display: inline-block; width: auto; padding: 16px 34px; }
-        .faq-item .internal-link { font-weight: 500; }
-        @media (max-width: 992px) { .related-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 768px) { .package-grid { grid-template-columns: 1fr; } .hero-cta { display: block; } }
-        /* Giza page additions */
-        .activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-        .activity-card { background: var(--surface); border: 1px solid #242424; border-radius: 6px; overflow: hidden; min-width: 0; display: flex; flex-direction: column; }
-        .activity-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-bottom: 1px solid #242424; }
-        .activity-body { padding: 22px; }
-        .activity-tag { display: inline-block; color: var(--gold); font-size: var(--mr-fs-label); letter-spacing: var(--mr-ls-label); text-transform: uppercase; font-weight: 600; border: 1px solid rgba(197, 160, 89, 0.4); border-radius: 3px; padding: 3px 8px; margin-bottom: 10px; }
-        .activity-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .activity-card p { color: #c4c4c4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 0; }
-        .gallery-grid.two-up { grid-template-columns: repeat(2, 1fr); }
-        .gallery-grid.two-up img { aspect-ratio: 4 / 3; }
-        @media (max-width: 768px) { .activity-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 480px) { .gallery-grid.two-up { grid-template-columns: 1fr; } }
-        /* Layover page additions */
-        .hero-img.hero-portrait { aspect-ratio: 3 / 4; max-width: 470px; margin: 0 auto; object-position: center center; }
-        .timeline { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; counter-reset: step; margin: 6px 0 20px; }
-        .timeline li { position: relative; background: var(--surface); border: 1px solid rgba(197, 160, 89, 0.25); border-radius: 4px; padding: 44px 12px 14px; text-align: center; color: #dcdcdc; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); counter-increment: step; min-width: 0; }
-        .timeline li::before { content: counter(step); position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: #0F0F0F; font-weight: 700; font-size: 0.8rem; line-height: 26px; }
-        .timeline li strong { display: block; color: var(--gold); font-size: var(--mr-fs-label); letter-spacing: var(--mr-ls-label); text-transform: uppercase; margin-bottom: 4px; }
-        .option-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-        .option-card { background: var(--surface); border: 1px solid #242424; border-left: 3px solid var(--gold); border-radius: 4px; padding: 22px; min-width: 0; }
-        .option-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .option-card p, .option-card li { color: #c4c4c4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); }
-        .option-card ul { margin: 0 0 10px 18px; }
-        .option-card p { margin-bottom: 10px; }
-        .option-card p:last-child { margin-bottom: 0; }
-        .gallery-grid.brand img { aspect-ratio: 4 / 3; }
-        .booking-list { margin: 0 0 0 20px; color: #d0d0d0; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); columns: 2; column-gap: 32px; }
-        @media (max-width: 992px) { .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 768px) { .option-grid { grid-template-columns: 1fr; } .booking-list { columns: 1; } }
-        @media (max-width: 480px) { .timeline { grid-template-columns: 1fr; } }
-        /* Hurghada page additions */
-        .table-wrap { overflow-x: auto; }
-        .vehicle-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid #242424; border-radius: 4px; }
-        .vehicle-table th, .vehicle-table td { padding: 14px 18px; text-align: left; border-bottom: 1px solid #242424; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); }
-        .vehicle-table th { color: var(--gold); font-size: var(--mr-fs-label); letter-spacing: var(--mr-ls-label); text-transform: uppercase; font-weight: 600; }
-        .vehicle-table td { color: #d6d6d6; }
-        .vehicle-table tr:last-child td { border-bottom: none; }
-        .area-list { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 4px 0 16px; }
-        .area-list li { background: var(--surface); border: 1px solid rgba(197, 160, 89, 0.3); border-radius: 30px; padding: 8px 16px; color: #e2e2e2; font-size: var(--mr-fs-card-text); }
-        .format-day { color: var(--gold); font-weight: 600; }
     </style>
+    <link rel="stylesheet" href="/components.css?v=4">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
-<body>
+<body class="mr-ds">
 
-<header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
-        <nav class="nav-container" id="nav-container" aria-label="Main">
-            <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/" class="active">Our Tours</a></li>
@@ -637,51 +380,42 @@
                 <li><a href="/blogs/">Travel Guide</a></li>
             </ul>
         </nav>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main id="main-content" class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="https://mmernaguide.info/">Home</a> › <a href="/day-tours/">Day Tours</a> › Day Trips from Hurghada
+<main id="main-content" class="mr-container">
+    <nav class="mr-breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://mmernaguide.info/">Home</a> › <a href="/day-tours/">Day Tours</a> › <span aria-current="page">Day Trips from Hurghada</span>
     </nav>
 
-    <section class="hero-section">
-        <div class="hero-split">
+    <section class="mr-tour-hero">
+        <div class="mr-hero-split">
             <div>
-                <p class="hero-kicker">Private Excursions from Hurghada &amp; the Red Sea Resorts</p>
-                <h1 class="playfair">Private Day Trips from Hurghada to Cairo and Luxor</h1>
-                <p class="hero-lead">Leave the beach for a day, or a few, and see the Pyramids of Giza, the Grand Egyptian Museum, or the temples and royal tombs of Luxor. Our private day trips from Hurghada combine a licensed tourist vehicle and professional drivers with a licensed Egyptologist guide at your destination.</p>
-                <p class="hero-sub">Hotel and resort pickup, required permits and Tourism Police notifications included, flexible day, overnight, or multi-day programs. No deposit and free cancellation.</p>
-                <div class="facts-strip">
-                    <div class="fact-pill">
-                        <span class="fact-label">Destinations</span>
-                        <span class="fact-val">Cairo, Giza &amp; Luxor</span>
-                    </div>
-                    <div class="fact-pill">
-                        <span class="fact-label">Tour Type</span>
-                        <span class="fact-val">100% Private — No Shared Buses</span>
-                    </div>
-                    <div class="fact-pill">
-                        <span class="fact-label">Book Ahead</span>
-                        <span class="fact-val">At least 48 hours before departure</span>
-                    </div>
-                </div>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20a%20private%20trip%20from%20Hurghada.%20Date%3A%20%20Hotel%3A%20%20Adults%2Fchildren%3A%20%20Destination%3A%20" target="_blank" rel="noopener noreferrer" class="book-btn hero-cta">Request a Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <p class="mr-kicker">Private Excursions from Hurghada &amp; the Red Sea Resorts</p>
+                <h1 class="mr-hero-title">Private Day Trips from Hurghada to Cairo and Luxor</h1>
+                <p class="mr-hero-lead">Leave the beach for a day, or a few, and see the Pyramids of Giza, the Grand Egyptian Museum, or the temples and royal tombs of Luxor. Our private day trips from Hurghada combine a licensed tourist vehicle and professional drivers with a licensed Egyptologist guide at your destination.</p>
+                <p class="mr-hero-sub">Hotel and resort pickup, required permits and Tourism Police notifications included, flexible day, overnight, or multi-day programs. No deposit and free cancellation.</p>
+                <ul class="mr-facts" role="list" aria-label="Quick tour information">
+                    <li class="mr-fact"><span class="mr-fact-label">Destinations</span><span class="mr-fact-value">Cairo, Giza &amp; Luxor</span></li>
+                    <li class="mr-fact"><span class="mr-fact-label">Tour Type</span><span class="mr-fact-value">100% Private — No Shared Buses</span></li>
+                    <li class="mr-fact"><span class="mr-fact-label">Book Ahead</span><span class="mr-fact-value">At least 48 hours before departure</span></li>
+                </ul>
+                <div class="mr-hero-cta"><a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20a%20private%20trip%20from%20Hurghada.%20Date%3A%20%20Hotel%3A%20%20Adults%2Fchildren%3A%20%20Destination%3A%20" target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Request a Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></div>
             </div>
-            <figure class="hero-media">
-                <img src="/three-women-smiling-giza-sphinx-pyramid.webp" alt="Licensed tour guide with two women travelers holding the Egyptian Tour Guide sign in front of the Great Sphinx at Giza" width="1600" height="1200" fetchpriority="high" decoding="async" class="hero-img">
+            <figure class="mr-hero-media">
+                <img src="/three-women-smiling-giza-sphinx-pyramid.webp" alt="Licensed tour guide with two women travelers holding the Egyptian Tour Guide sign in front of the Great Sphinx at Giza" width="1600" height="1200" fetchpriority="high" decoding="async">
             </figure>
         </div>
     </section>
 
-    <div class="tour-grid">
-        <div class="content-col">
-            <section class="section-block" aria-labelledby="overview-heading">
+    <div class="mr-tour-layout">
+        <div class="mr-tour-content">
+            <section class="mr-tour-section" aria-labelledby="overview-heading">
                 <h2 id="overview-heading">Tour Overview</h2>
                 <p>These private excursions from Hurghada are designed for travelers staying on the Red Sea who want to experience Egypt's great archaeological sites without joining a shared bus excursion. Every trip is arranged for your group alone and booked directly with the local tour provider.</p>
-                <div class="info-panel">
-                    <ul class="check-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li><span><strong>Completely private:</strong> your own licensed, air-conditioned tourist vehicle and professional drivers.</span></li>
                         <li><span><strong>Licensed Egyptologist guide</strong> who meets you at your destination.</span></li>
                         <li><span><strong>Hotel and resort pickup and return</strong> across the Red Sea resort areas.</span></li>
@@ -692,10 +426,10 @@
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="pickup-heading">
+            <section class="mr-tour-section" aria-labelledby="pickup-heading">
                 <h2 id="pickup-heading">Hotel &amp; Resort Pickup Areas</h2>
                 <p>We pick you up from, and return you to, hotels and resorts in:</p>
-                <ul class="area-list">
+                <ul class="mr-pill-list">
                     <li>Hurghada</li>
                     <li>El Gouna</li>
                     <li>Sahl Hasheesh</li>
@@ -708,92 +442,92 @@
                 <p>Transportation costs, departure times, and journey durations depend on your exact hotel location and destination, so a trip from Marsa Alam, for example, is quoted and timed differently from one in central Hurghada.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="cairo-heading">
+            <section class="mr-tour-section" aria-labelledby="cairo-heading">
                 <h2 id="cairo-heading">Private Cairo Day Trips from Hurghada</h2>
                 <p>Choose one of these independent options for your Hurghada to Cairo private day trip. Not every listed attraction is included in every itinerary.</p>
-                <div class="option-grid">
-                    <article class="option-card">
-                        <h3>Option A: Giza Pyramids &amp; Great Sphinx</h3>
-                        <p>A classic Hurghada to Pyramids private tour: the Great Pyramid of Khufu, the Pyramids of Khafre and Menkaure, the panoramic viewpoint, the Great Sphinx, and the Valley Temple. Entering the Great Pyramid is optional and requires a separate ticket. See our <a href="/giza-pyramids-sphinx-private-tour/" class="internal-link">Giza Pyramids &amp; Sphinx private tour</a>.</p>
+                <div class="mr-option-grid mr-option-grid-2">
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option A: Giza Pyramids &amp; Great Sphinx</h3>
+                        <p>A classic Hurghada to Pyramids private tour: the Great Pyramid of Khufu, the Pyramids of Khafre and Menkaure, the panoramic viewpoint, the Great Sphinx, and the Valley Temple. Entering the Great Pyramid is optional and requires a separate ticket. See our <a href="/giza-pyramids-sphinx-private-tour/" class="internal-link mr-link">Giza Pyramids &amp; Sphinx private tour</a>.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Option B: Grand Egyptian Museum</h3>
-                        <p>Explore the Grand Hall, the colossal statue of Ramesses II, the Grand Staircase, the main galleries, the Tutankhamun collection, and the Khufu Boats Museum, depending on opening hours, available time, and exhibition access. See our <a href="/grand-egyptian-museum-private-tour/" class="internal-link">Grand Egyptian Museum private tour</a>.</p>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option B: Grand Egyptian Museum</h3>
+                        <p>Explore the Grand Hall, the colossal statue of Ramesses II, the Grand Staircase, the main galleries, the Tutankhamun collection, and the Khufu Boats Museum, depending on opening hours, available time, and exhibition access. See our <a href="/grand-egyptian-museum-private-tour/" class="internal-link mr-link">Grand Egyptian Museum private tour</a>.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Option C: Giza Pyramids &amp; Grand Egyptian Museum</h3>
-                        <p>Combine the Giza Plateau and the Grand Egyptian Museum in one private excursion when it is operationally feasible. See our <a href="/giza-gem/" class="internal-link">Giza Pyramids &amp; GEM tour</a>.</p>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option C: Giza Pyramids &amp; Grand Egyptian Museum</h3>
+                        <p>Combine the Giza Plateau and the Grand Egyptian Museum in one private excursion when it is operationally feasible. See our <a href="/giza-gem/" class="internal-link mr-link">Giza Pyramids &amp; GEM tour</a>.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Option D: Memphis, Saqqara &amp; Dahshur</h3>
-                        <p>Visit ancient Memphis with its colossal statue of Ramesses II and alabaster sphinx, the Step Pyramid of Djoser complex and the Pyramid of Unas at Saqqara, and the Red and Bent Pyramids at Dahshur. Pyramid interiors and individual monuments depend on opening hours, tickets, and your preferences. See our <a href="/memphis-saqqara-dahshur/" class="internal-link">Memphis, Saqqara &amp; Dahshur tour</a>.</p>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option D: Memphis, Saqqara &amp; Dahshur</h3>
+                        <p>Visit ancient Memphis with its colossal statue of Ramesses II and alabaster sphinx, the Step Pyramid of Djoser complex and the Pyramid of Unas at Saqqara, and the Red and Bent Pyramids at Dahshur. Pyramid interiors and individual monuments depend on opening hours, tickets, and your preferences. See our <a href="/memphis-saqqara-dahshur/" class="internal-link mr-link">Memphis, Saqqara &amp; Dahshur tour</a>.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Option E: Islamic &amp; Coptic Cairo</h3>
-                        <p>Discover historic Islamic architecture, selected mosques and monuments, the Cairo Citadel, Al-Muizz Street, Khan El Khalili, and historic Coptic churches and religious sites. The exact itinerary depends on available time and opening hours. See our <a href="/islamic-coptic-cairo/" class="internal-link">Islamic &amp; Coptic Cairo tour</a>.</p>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option E: Islamic &amp; Coptic Cairo</h3>
+                        <p>Discover historic Islamic architecture, selected mosques and monuments, the Cairo Citadel, Al-Muizz Street, Khan El Khalili, and historic Coptic churches and religious sites. The exact itinerary depends on available time and opening hours. See our <a href="/islamic-coptic-cairo/" class="internal-link mr-link">Islamic &amp; Coptic Cairo tour</a>.</p>
                     </article>
                 </div>
-                <div class="gallery-grid two-up" style="margin-top: 18px;">
-                    <figure class="gallery-card">
-                        <img src="/giza-pyramids-private-tour-guests.webp" alt="Four guests holding the Egyptian Tour Guide sign with the Giza Pyramids behind them" width="739" height="420" loading="lazy" decoding="async" class="pos-center">
+                <div class="mr-photo-grid mr-photo-grid-2" style="margin-top: 18px;">
+                    <figure class="mr-card mr-photo">
+                        <img src="/giza-pyramids-private-tour-guests.webp" alt="Four guests holding the Egyptian Tour Guide sign with the Giza Pyramids behind them" width="739" height="420" loading="lazy" decoding="async" class="mr-pos-center">
                     </figure>
-                    <figure class="gallery-card">
+                    <figure class="mr-card mr-photo">
                         <img src="/grand-egyptian-museum-ramses-ii-tour-group.webp" alt="Tour group holding the Egyptian Tour Guide sign beneath the colossal statue of Ramesses II at the Grand Egyptian Museum" width="1200" height="1600" loading="lazy" decoding="async" style="object-position: center 55%;">
                     </figure>
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="luxor-heading">
+            <section class="mr-tour-section" aria-labelledby="luxor-heading">
                 <h2 id="luxor-heading">Private Luxor Day Trips from Hurghada</h2>
                 <p>Ancient Thebes, today's Luxor, is one of Egypt's richest archaeological areas and part of the UNESCO World Heritage Site of Ancient Thebes with its Necropolis.</p>
-                <div class="option-grid">
-                    <article class="option-card">
-                        <h3>Option F: Luxor East Bank</h3>
-                        <p>Explore Karnak Temple, one of the largest religious complexes ever built, with its Great Hypostyle Hall, and Luxor Temple, built mainly by Amenhotep III and enlarged by Ramses II. See our <a href="/luxor-east-bank-tour/" class="internal-link">Luxor East Bank private tour</a>.</p>
+                <div class="mr-option-grid mr-option-grid-2">
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option F: Luxor East Bank</h3>
+                        <p>Explore Karnak Temple, one of the largest religious complexes ever built, with its Great Hypostyle Hall, and Luxor Temple, built mainly by Amenhotep III and enlarged by Ramses II. See our <a href="/luxor-east-bank-tour/" class="internal-link mr-link">Luxor East Bank private tour</a>.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Option G: Luxor West Bank</h3>
-                        <p>Enter royal tombs in the Valley of the Kings, visit the terraced Temple of Hatshepsut at Deir el-Bahari, and see the Colossi of Memnon. Special tomb tickets, such as Tutankhamun's tomb, are optional and separately charged. A popular Hurghada to Valley of the Kings tour; see our <a href="/luxor-west-bank-tour/" class="internal-link">Luxor West Bank private tour</a>.</p>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option G: Luxor West Bank</h3>
+                        <p>Enter royal tombs in the Valley of the Kings, visit the terraced Temple of Hatshepsut at Deir el-Bahari, and see the Colossi of Memnon. Special tomb tickets, such as Tutankhamun's tomb, are optional and separately charged. A popular Hurghada to Valley of the Kings tour; see our <a href="/luxor-west-bank-tour/" class="internal-link mr-link">Luxor West Bank private tour</a>.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Option H: Luxor East &amp; West Bank</h3>
-                        <p>Combine selected East Bank and West Bank sites in one private day trip. The final selection depends on available sightseeing time, opening hours, and your preferences, so we cannot guarantee visits to every monument on both banks. For an idea of how one day can cover both banks, read our <a href="/post-luxor-express/" class="internal-link">one-day Luxor guide</a>.</p>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option H: Luxor East &amp; West Bank</h3>
+                        <p>Combine selected East Bank and West Bank sites in one private day trip. The final selection depends on available sightseeing time, opening hours, and your preferences, so we cannot guarantee visits to every monument on both banks. For an idea of how one day can cover both banks, read our <a href="/post-luxor-express/" class="internal-link mr-link">one-day Luxor guide</a>.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Option I: Customized Private Excursion</h3>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option I: Customized Private Excursion</h3>
                         <p>Request a customized Cairo or Luxor itinerary based on your interests, archaeological and cultural preferences, family or mobility requirements, available time, and preferred activities. The final itinerary is confirmed before booking.</p>
                     </article>
                 </div>
-                <div class="gallery-grid two-up" style="margin-top: 18px;">
-                    <figure class="gallery-card">
-                        <img src="/luxor-karnak-temple-ram-statues-tour-group.webp" alt="Private tour group holding the Egyptian Tour Guide sign among the ram-headed sphinx statues at Karnak Temple in Luxor" width="730" height="698" loading="lazy" decoding="async" class="pos-center">
+                <div class="mr-photo-grid mr-photo-grid-2" style="margin-top: 18px;">
+                    <figure class="mr-card mr-photo">
+                        <img src="/luxor-karnak-temple-ram-statues-tour-group.webp" alt="Private tour group holding the Egyptian Tour Guide sign among the ram-headed sphinx statues at Karnak Temple in Luxor" width="730" height="698" loading="lazy" decoding="async" class="mr-pos-center">
                     </figure>
-                    <figure class="gallery-card">
-                        <img src="/Valleyofthekingwest.webp" alt="Private tour group holding the Egyptian Tour Guide sign in the Valley of the Kings on Luxor&#x27;s West Bank" width="727" height="673" loading="lazy" decoding="async" class="pos-center">
+                    <figure class="mr-card mr-photo">
+                        <img src="/Valleyofthekingwest.webp" alt="Private tour group holding the Egyptian Tour Guide sign in the Valley of the Kings on Luxor&#x27;s West Bank" width="727" height="673" loading="lazy" decoding="async" class="mr-pos-center">
                     </figure>
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="formats-heading">
+            <section class="mr-tour-section" aria-labelledby="formats-heading">
                 <h2 id="formats-heading">Day Trips, Overnight &amp; Multi-Day Tours</h2>
-                <div class="option-grid">
-                    <article class="option-card">
-                        <h3>Private Day Trip</h3>
+                <div class="mr-option-grid mr-option-grid-2">
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Private Day Trip</h3>
                         <p>Travel from your hotel or resort to Cairo or Luxor, complete the agreed sightseeing program, and return to your hotel on the same day.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Two-Day Overnight Tour</h3>
-                        <p><span class="format-day">Cairo example:</span> Day 1, travel from Hurghada and visit the Giza Pyramids and Grand Egyptian Museum, then stay overnight in Cairo. Day 2, visit Memphis, Saqqara and Dahshur, or Islamic and Coptic Cairo, before the return journey.</p>
-                        <p><span class="format-day">Luxor example:</span> Day 1, travel to Luxor and explore the East Bank, then stay overnight in Luxor. Day 2, explore the West Bank and return to your resort.</p>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Two-Day Overnight Tour</h3>
+                        <p><span class="mr-label-inline">Cairo example:</span> Day 1, travel from Hurghada and visit the Giza Pyramids and Grand Egyptian Museum, then stay overnight in Cairo. Day 2, visit Memphis, Saqqara and Dahshur, or Islamic and Coptic Cairo, before the return journey.</p>
+                        <p><span class="mr-label-inline">Luxor example:</span> Day 1, travel to Luxor and explore the East Bank, then stay overnight in Luxor. Day 2, explore the West Bank and return to your resort.</p>
                         <p>These are flexible examples, not fixed itineraries.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Customized Multi-Day Tour</h3>
-                        <p>Programs of three days or longer, including combinations of Cairo and Luxor, starting at your hotel in the Hurghada region and returning you to the same hotel. For ideas, see our <a href="/itinerary-5-days-cairo-luxor/" class="internal-link">five-day Cairo and Luxor tour</a> or our <a href="/itineraries/" class="internal-link">multi-day Egypt itineraries</a>.</p>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Customized Multi-Day Tour</h3>
+                        <p>Programs of three days or longer, including combinations of Cairo and Luxor, starting at your hotel in the Hurghada region and returning you to the same hotel. For ideas, see our <a href="/itinerary-5-days-cairo-luxor/" class="internal-link mr-link">five-day Cairo and Luxor tour</a> or our <a href="/itineraries/" class="internal-link mr-link">multi-day Egypt itineraries</a>.</p>
                         <p>Hotel accommodation can be arranged at additional cost or booked independently by you. We do not guarantee a specific hotel category.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Which Option Suits You?</h3>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Which Option Suits You?</h3>
                         <ul>
                             <li><strong>One free day and comfortable with an early start:</strong> a private day trip by road. Luxor is the shorter drive (about 4–5 hours each way, departing around 5–6 AM); Cairo is longer (about 5–6 hours each way, departing around 2–3 AM).</li>
                             <li><strong>Prefer not to make both long drives on the same day:</strong> a two-day overnight tour. Hotel accommodation is at additional cost, or you can book it yourself.</li>
@@ -805,38 +539,38 @@
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="transport-heading">
+            <section class="mr-tour-section" aria-labelledby="transport-heading">
                 <h2 id="transport-heading">Road Transportation or Domestic Flights</h2>
-                <h3 class="format-day" style="margin-bottom: 10px;">Standard: private road travel</h3>
+                <h3 class="mr-label-inline" style="margin-bottom: 10px;">Standard: private road travel</h3>
                 <p>The standard option is a private, licensed, air-conditioned tourist vehicle. Your driver collects you from your hotel or resort and takes you to Cairo or Luxor, where your licensed tour guide meets you and accompanies you throughout the agreed sightseeing program. The guide does not normally travel with you from Hurghada. After sightseeing, your driver returns you to your hotel or resort. You never share the vehicle with unrelated travelers.</p>
-                <h3 class="format-day" style="margin: 18px 0 10px;">Optional: domestic flight upgrade</h3>
+                <h3 class="mr-label-inline" style="margin: 18px 0 10px;">Optional: domestic flight upgrade</h3>
                 <p>You can upgrade to domestic air travel at additional cost, subject to suitable flight routes, schedules, and availability. We only offer air travel where suitable flight connections exist, and we do not publish flight prices or guarantee flight availability.</p>
-                <div class="option-grid">
-                    <article class="option-card">
-                        <h3>Full Flight Arrangement</h3>
+                <div class="mr-option-grid mr-option-grid-2">
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Full Flight Arrangement</h3>
                         <p>We can arrange domestic flight tickets, hotel-to-airport transportation, airport pickup at your destination, private sightseeing transportation, a licensed tour guide, return airport transportation, and airport-to-hotel transportation back at your resort. The exact services depend on your agreed quotation.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Self-Booked Flights</h3>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Self-Booked Flights</h3>
                         <p>Buy your own domestic flight tickets, and we arrange the airport pickup, private sightseeing, a licensed guide, and return airport transportation at your destination.</p>
                     </article>
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="timing-heading">
+            <section class="mr-tour-section" aria-labelledby="timing-heading">
                 <h2 id="timing-heading">Estimated Departure Times &amp; Travel Durations</h2>
                 <p>These are indicative estimates for departures from Hurghada itself, not guaranteed timings.</p>
-                <div class="option-grid">
-                    <article class="option-card">
-                        <h3>Cairo Day Trip by Car</h3>
+                <div class="mr-option-grid mr-option-grid-2">
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Cairo Day Trip by Car</h3>
                         <ul>
                             <li>Typical hotel departure: approximately 2:00–3:00 AM</li>
                             <li>Estimated road travel: approximately 5–6 hours each way</li>
                             <li>Return to your hotel the same day, potentially late at night or around midnight</li>
                         </ul>
                     </article>
-                    <article class="option-card">
-                        <h3>Luxor Day Trip by Car</h3>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Luxor Day Trip by Car</h3>
                         <ul>
                             <li>Typical hotel departure: approximately 5:00–6:00 AM</li>
                             <li>Estimated road travel: approximately 4–5 hours each way</li>
@@ -844,13 +578,13 @@
                         </ul>
                     </article>
                 </div>
-                <p class="schedule-note" style="margin-top: 18px;"><strong>What affects timing:</strong> your hotel location, road conditions, traffic, required checkpoints and official procedures, rest stops, attraction opening hours, and the agreed itinerary. More distant resorts, particularly Marsa Alam, may need different departure times and longer journeys, so these Hurghada estimates do not apply to every pickup location.</p>
+                <p class="mr-note"><strong>What affects timing:</strong> your hotel location, road conditions, traffic, required checkpoints and official procedures, rest stops, attraction opening hours, and the agreed itinerary. More distant resorts, particularly Marsa Alam, may need different departure times and longer journeys, so these Hurghada estimates do not apply to every pickup location.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="comfort-heading">
+            <section class="mr-tour-section" aria-labelledby="comfort-heading">
                 <h2 id="comfort-heading">Professional Drivers &amp; Travel Comfort</h2>
-                <div class="info-panel">
-                    <ul class="check-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li><span><strong>Cairo same-day road trips:</strong> two professional drivers who alternate driving during the long journey.</span></li>
                         <li><span><strong>Luxor road trips:</strong> one professional driver with appropriate rest stops.</span></li>
                         <li><span>Licensed, air-conditioned tourist vehicles.</span></li>
@@ -858,15 +592,15 @@
                         <li><span>Flexible stops for passenger needs where operationally appropriate, with particular attention to families with children and senior travelers.</span></li>
                     </ul>
                 </div>
-                <figure class="site-media">
+                <figure class="mr-attraction-media">
                     <img src="/private-transportation-egypt.webp" alt="White private minivan with the Egyptian Tour Guide Merna and Rania logo parked in front of Cairo International Airport" width="1483" height="1536" loading="lazy" decoding="async" style="aspect-ratio: 4 / 3; object-position: center 60%;">
                 </figure>
             </section>
 
-            <section class="section-block" aria-labelledby="vehicles-heading">
+            <section class="mr-tour-section" aria-labelledby="vehicles-heading">
                 <h2 id="vehicles-heading">Private Vehicle Categories</h2>
-                <div class="table-wrap">
-                    <table class="vehicle-table">
+                <div class="mr-table-wrap">
+                    <table class="mr-table">
                         <thead>
                             <tr><th scope="col">Vehicle Type</th><th scope="col">Guest Capacity</th></tr>
                         </thead>
@@ -879,17 +613,17 @@
                         </tbody>
                     </table>
                 </div>
-                <p style="margin-top: 16px;">The final vehicle also depends on your luggage and the vehicle's licensed seating capacity. All vehicles are private, licensed for tourist transportation, and air-conditioned. All passenger seats have seat belts. Child car seats are available by prior arrangement, subject to availability, at an additional charge. Learn more about our <a href="/transportation/" class="internal-link">private transportation in Egypt</a>.</p>
+                <p style="margin-top: 16px;">The final vehicle also depends on your luggage and the vehicle's licensed seating capacity. All vehicles are private, licensed for tourist transportation, and air-conditioned. All passenger seats have seat belts. Child car seats are available by prior arrangement, subject to availability, at an additional charge. Learn more about our <a href="/transportation/" class="internal-link mr-link">private transportation in Egypt</a>.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="packages-heading">
+            <section class="mr-tour-section" aria-labelledby="packages-heading">
                 <h2 id="packages-heading">Choose Your Private Tour Package</h2>
                 <p>Both packages are fully private and can be customized. Contact us for a personalized quotation.</p>
-                <div class="package-grid">
-                    <article class="package-card">
-                        <h3>Full Package</h3>
+                <div class="mr-package-grid">
+                    <article class="mr-card mr-card-accent-top mr-package">
+                        <h3 class="mr-card-title">Full Package</h3>
                         <p>Everything arranged for you, including standard entrance tickets.</p>
-                        <ul class="check-list">
+                        <ul class="mr-check-list">
                             <li>Private licensed air-conditioned tourist vehicle</li>
                             <li>Hotel pickup and return</li>
                             <li>Professional driver arrangements</li>
@@ -900,12 +634,12 @@
                             <li>Waiting charges within the agreed itinerary</li>
                             <li>Required tourism permits and Tourism Police notifications</li>
                         </ul>
-                        <p class="package-note">Ideal if you prefer a fully arranged trip with standard tickets handled for you.</p>
+                        <p class="mr-package-note">Ideal if you prefer a fully arranged trip with standard tickets handled for you.</p>
                     </article>
-                    <article class="package-card">
-                        <h3>Guide &amp; Transportation</h3>
+                    <article class="mr-card mr-card-accent-top mr-package">
+                        <h3 class="mr-card-title">Guide &amp; Transportation</h3>
                         <p>Your private vehicle, drivers, and guide, with tickets purchased by you.</p>
-                        <ul class="check-list">
+                        <ul class="mr-check-list">
                             <li>Private licensed air-conditioned tourist vehicle</li>
                             <li>Hotel pickup and return</li>
                             <li>Professional driver arrangements</li>
@@ -915,12 +649,12 @@
                             <li>Waiting charges within the agreed itinerary</li>
                             <li>Required tourism permits and Tourism Police notifications</li>
                         </ul>
-                        <p class="package-note">Entrance tickets are not included in this package. You may purchase official tickets yourself or ask us for help with ticket arrangements.</p>
+                        <p class="mr-package-note">Entrance tickets are not included in this package. You may purchase official tickets yourself or ask us for help with ticket arrangements.</p>
                     </article>
                 </div>
-                <div class="info-panel" style="margin-top: 18px;">
+                <div class="mr-card mr-card-accent mr-card-pad" style="margin-top: 18px;">
                     <h3 style="margin-top: 0;">Not Included in Either Package</h3>
-                    <ul class="check-list cross-list">
+                    <ul class="mr-cross-list">
                         <li>Meals.</li>
                         <li>Optional domestic flights.</li>
                         <li>Hotel accommodation.</li>
@@ -929,17 +663,17 @@
                         <li>Personal expenses.</li>
                         <li>Additional services outside the agreed itinerary.</li>
                     </ul>
-                    <p class="callout-note">All additional services and charges are agreed with you in advance.</p>
+                    <p class="mr-note mr-note-dark">All additional services and charges are agreed with you in advance.</p>
                 </div>
-                <h3 class="format-day" style="margin: 22px 0 10px;">How children and private groups are priced</h3>
+                <h3 class="mr-label-inline" style="margin: 22px 0 10px;">How children and private groups are priced</h3>
                 <p>Transportation and guide costs are calculated for your private group rather than charged to each traveler. Your quotation depends on group size, the required vehicle, your hotel location, the destination, the itinerary, entrance ticket requirements, and any optional services. Attraction tickets are calculated by the number of adults and children under the applicable official age-based ticket categories.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="optional-heading">
+            <section class="mr-tour-section" aria-labelledby="optional-heading">
                 <h2 id="optional-heading">Optional Experiences</h2>
-                <div class="option-grid">
-                    <article class="option-card">
-                        <h3>In Cairo</h3>
+                <div class="mr-option-grid mr-option-grid-2">
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">In Cairo</h3>
                         <ul>
                             <li>Camel riding or horse riding</li>
                             <li>Entering the Great Pyramid of Khufu</li>
@@ -947,10 +681,10 @@
                             <li>Traditional Egyptian meals</li>
                             <li>Nile felucca sailing or a sailing Nile dinner cruise</li>
                         </ul>
-                        <p>See our <a href="/camel-ride-pyramids/" class="internal-link">camel ride at the Pyramids</a> and <a href="/nile-felucca-ride/" class="internal-link">Nile felucca ride</a>.</p>
+                        <p>See our <a href="/camel-ride-pyramids/" class="internal-link mr-link">camel ride at the Pyramids</a> and <a href="/nile-felucca-ride/" class="internal-link mr-link">Nile felucca ride</a>.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>In Luxor</h3>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">In Luxor</h3>
                         <ul>
                             <li>A hot air balloon experience, where the itinerary and operating schedule allow</li>
                             <li>Nile felucca sailing</li>
@@ -963,11 +697,11 @@
                 <p style="margin-top: 16px;">All optional experiences are subject to availability and additional charges agreed in advance. Shopping stops are optional and only arranged with your consent: there is no forced shopping.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="permits-heading">
+            <section class="mr-tour-section" aria-labelledby="permits-heading">
                 <h2 id="permits-heading">Tourism Permits &amp; Police Notifications</h2>
                 <p>We arrange the required tourism permits and Tourism Police notifications for tourist transportation between governorates. These arrangements are included in both packages, with no separate permit charges.</p>
-                <div class="info-panel">
-                    <ul class="policy-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li><span><strong>Book at least 48 hours before the tour.</strong></span></li>
                         <li><span><strong>Passport copies</strong> for all participating travelers, including children, must be provided at least 48 hours before departure so the necessary arrangements can be made.</span></li>
                     </ul>
@@ -975,11 +709,11 @@
                 <p style="margin-top: 16px;">This 48-hour requirement applies to trips from the Red Sea resorts. It is stricter than the more flexible booking arrangements for our local Cairo tours.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="booking-heading">
+            <section class="mr-tour-section" aria-labelledby="booking-heading">
                 <h2 id="booking-heading">Booking Requirements</h2>
                 <p>For a personalized quotation, please send us:</p>
-                <div class="info-panel">
-                    <ol class="booking-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ol class="mr-columns-list">
                         <li>Preferred tour date</li>
                         <li>Hotel or resort name and location</li>
                         <li>Number of adults</li>
@@ -993,258 +727,265 @@
                         <li>Any mobility or accessibility requirements</li>
                     </ol>
                 </div>
-                <p class="callout-note" style="margin-top: 16px;"><strong>Passport copies:</strong> please do not include passport details in your first message. Once your booking arrangements are agreed, we will coordinate how to send the passport copies privately through our direct contact channels, at least 48 hours before departure.</p>
+                <p class="mr-note mr-note-dark"><strong>Passport copies:</strong> please do not include passport details in your first message. Once your booking arrangements are agreed, we will coordinate how to send the passport copies privately through our direct contact channels, at least 48 hours before departure.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="families-heading">
+            <section class="mr-tour-section" aria-labelledby="families-heading">
                 <h2 id="families-heading">Families, Seniors &amp; Accessibility</h2>
-                <p>Private tours can be adapted for solo travelers, couples, families with children, senior travelers, small and large private groups, and guests with mobility requirements. Guides can tailor historical explanations for children and adjust the sightseeing pace. Wheelchair arrangements may be requested, subject to availability and the accessibility of the attractions, which varies between sites. If you prefer a less demanding schedule, we recommend an overnight tour instead of a same-day return. Traveling with children? See our <a href="/family-private-tours-egypt/" class="internal-link">family-friendly private tours</a>.</p>
+                <p>Private tours can be adapted for solo travelers, couples, families with children, senior travelers, small and large private groups, and guests with mobility requirements. Guides can tailor historical explanations for children and adjust the sightseeing pace. Wheelchair arrangements may be requested, subject to availability and the accessibility of the attractions, which varies between sites. If you prefer a less demanding schedule, we recommend an overnight tour instead of a same-day return. Traveling with children? See our <a href="/family-private-tours-egypt/" class="internal-link mr-link">family-friendly private tours</a>.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="guides-heading">
+            <section class="mr-tour-section" aria-labelledby="guides-heading">
                 <h2 id="guides-heading">Licensed Guides &amp; Languages</h2>
-                <p>All sightseeing tours are accompanied by licensed professional tour guides. On Cairo trips you can request Merna or Rania personally, subject to availability. Luxor trips are guided by licensed members of our team of 32 male and female guides, and a female guide can be requested, subject to availability. If you prefer a female guide, read about our <a href="/female-tour-guides-egypt/" class="internal-link">female tour guides in Egypt</a>.</p>
+                <p>All sightseeing tours are accompanied by licensed professional tour guides. On Cairo trips you can request Merna or Rania personally, subject to availability. Luxor trips are guided by licensed members of our team of 32 male and female guides, and a female guide can be requested, subject to availability. If you prefer a female guide, read about our <a href="/female-tour-guides-egypt/" class="internal-link mr-link">female tour guides in Egypt</a>.</p>
                 <p>Available languages include Arabic, English, Chinese, Italian, Japanese, French, German, Spanish, and Greek. Guide and language availability is confirmed for your date and destination.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="payment-heading">
+            <section class="mr-tour-section" aria-labelledby="payment-heading">
                 <h2 id="payment-heading">Payment &amp; Cancellation Policy</h2>
-                <div class="info-panel">
-                    <ul class="policy-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li><span><strong>No Deposit Required:</strong> Pay in cash when meeting your guide or by bank transfer in <strong>USD, EUR, or EGP</strong>.</span></li>
                         <li><span><strong>Free Cancellation:</strong> Cancellation of the standard tour is free, including cancellations less than 48 hours before departure. We kindly ask for 48 hours' notice whenever possible.</span></li>
                         <li><span><strong>Flights &amp; Hotels:</strong> Optional flights and hotel reservations may have their own supplier conditions, which we confirm with you before booking them.</span></li>
                         <li><span><strong>No Forced Shopping:</strong> Shopping stops happen only if you ask for them.</span></li>
                     </ul>
-                    <p style="margin-top: 14px; font-size: 0.92rem; color: #bdbdbd;">The 48-hour minimum booking requirement is separate from the cancellation policy. Full details are on our <a href="/process-policies/" class="internal-link">Booking Process &amp; Tour Policies</a> page.</p>
+                    <p style="margin-top: 14px; font-size: 0.92rem; color: #bdbdbd;">The 48-hour minimum booking requirement is separate from the cancellation policy. Full details are on our <a href="/process-policies/" class="internal-link mr-link">Booking Process &amp; Tour Policies</a> page.</p>
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="why-heading">
+            <section class="mr-tour-section" aria-labelledby="why-heading">
                 <h2 id="why-heading">Why Choose Egyptian Tour Guide – Merna &amp; Rania?</h2>
-                <div class="info-panel">
-                    <ul class="policy-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li><span><strong>Direct Booking:</strong> Plan your trip directly with the local tour provider.</span></li>
                         <li><span><strong>Completely Private:</strong> Your own vehicle, drivers, and licensed guide.</span></li>
                         <li><span><strong>Permits Handled:</strong> Required tourism permits and Tourism Police notifications included.</span></li>
                         <li><span><strong>Flexible Programs:</strong> Day, overnight, or multi-day, by road or with an optional flight upgrade.</span></li>
                     </ul>
-                    <p style="margin-top: 14px; font-size: 0.92rem; color: #bdbdbd;">Read what past guests say on our <a href="/egypt-tour-reviews/" class="internal-link">tour reviews page</a>, or browse all <a href="/day-tours/" class="internal-link">private day tours</a>.</p>
+                    <p style="margin-top: 14px; font-size: 0.92rem; color: #bdbdbd;">Read what past guests say on our <a href="/egypt-tour-reviews/" class="internal-link mr-link">tour reviews page</a>, or browse all <a href="/day-tours/" class="internal-link mr-link">private day tours</a>.</p>
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="gallery-heading">
+            <section class="mr-tour-section" aria-labelledby="gallery-heading">
                 <h2 id="gallery-heading">Real Guests with Our Company Sign in Cairo &amp; Luxor</h2>
                 <p>Photos from our private tours in Cairo, Giza, Saqqara, and Luxor.</p>
-                <div class="gallery-grid brand">
-                    <figure class="gallery-card">
-                        <img src="/grand-egyptian-museum-private-tour-group.webp" alt="Private tour guests holding the Egyptian Tour Guide sign in front of a large kneeling royal statue at the Grand Egyptian Museum" width="1080" height="886" loading="lazy" decoding="async" class="pos-center">
+                <div class="mr-photo-grid mr-photo-grid-wide">
+                    <figure class="mr-card mr-photo">
+                        <img src="/grand-egyptian-museum-private-tour-group.webp" alt="Private tour guests holding the Egyptian Tour Guide sign in front of a large kneeling royal statue at the Grand Egyptian Museum" width="1080" height="886" loading="lazy" decoding="async" class="mr-pos-center">
                     </figure>
-                    <figure class="gallery-card">
+                    <figure class="mr-card mr-photo">
                         <img src="/muhammad-ali-mosque-private-tour-guests-company-sign.webp" alt="Two guests holding the Egyptian Tour Guide sign inside the Mosque of Muhammad Ali at the Cairo Citadel" width="1440" height="1920" loading="lazy" decoding="async" style="object-position: center 75%;">
                     </figure>
-                    <figure class="gallery-card">
-                        <img src="/child-tour-guide-banner-saqqara-pyramid.webp" alt="Young traveler holding the Egyptian Tour Guide Merna and Rania banner in front of the Step Pyramid of Djoser at Saqqara" width="962" height="912" loading="lazy" decoding="async" class="pos-center">
+                    <figure class="mr-card mr-photo">
+                        <img src="/child-tour-guide-banner-saqqara-pyramid.webp" alt="Young traveler holding the Egyptian Tour Guide Merna and Rania banner in front of the Step Pyramid of Djoser at Saqqara" width="962" height="912" loading="lazy" decoding="async" class="mr-pos-center">
                     </figure>
-                    <figure class="gallery-card">
+                    <figure class="mr-card mr-photo">
                         <img src="/gem-khufu-solar-boat-visitor.webp" alt="Smiling visitor holding an Egyptian Tour Guide flag on a balcony above Khufu&#x27;s ancient wooden boat in the Khufu Boats Museum at the Grand Egyptian Museum" width="1152" height="1536" loading="lazy" decoding="async" style="object-position: center 40%;">
                     </figure>
-                    <figure class="gallery-card">
+                    <figure class="mr-card mr-photo">
                         <img src="/Luxor.webp" alt="Private tour group holding the Egyptian Tour Guide sign in front of the entrance pylon and obelisk of Luxor Temple" width="592" height="953" loading="lazy" decoding="async" style="object-position: center 75%;">
                     </figure>
-                    <figure class="gallery-card">
-                        <img src="/Hatshebsut.webp" alt="Private tour guests holding the Egyptian Tour Guide sign in front of the Temple of Hatshepsut in Luxor" width="1166" height="584" loading="lazy" decoding="async" class="pos-center">
+                    <figure class="mr-card mr-photo">
+                        <img src="/Hatshebsut.webp" alt="Private tour guests holding the Egyptian Tour Guide sign in front of the Temple of Hatshepsut in Luxor" width="1166" height="584" loading="lazy" decoding="async" class="mr-pos-center">
                     </figure>
                 </div>
             </section>
         </div>
 
-        <aside>
-            <div class="booking-sidebar">
-                <h2>Request Your Private Trip Quote</h2>
-                <p>Tell us your date, hotel, group size, and destination, and we will suggest a realistic plan. We reply directly 24/7.</p>
-                <ul class="sidebar-highlights">
+        <aside aria-label="Booking">
+            <div class="mr-card mr-card-feature mr-sidebar">
+                <h2 class="mr-sidebar-title">Request Your Private Trip Quote</h2>
+                <p class="mr-sidebar-text">Tell us your date, hotel, group size, and destination, and we will suggest a realistic plan. We reply directly 24/7.</p>
+                <ul class="mr-trust-list mr-sidebar-highlights" role="list" aria-label="Tour highlights">
                     <li>Hotel and resort pickup included</li>
                     <li>Permits and police notifications included</li>
                     <li>No deposit required to reserve</li>
                     <li>Free cancellation of the standard tour</li>
                 </ul>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20a%20private%20trip%20from%20Hurghada.%20Date%3A%20%20Hotel%3A%20%20Adults%2Fchildren%3A%20%20Destination%3A%20" target="_blank" rel="noopener noreferrer" class="book-btn">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <a href="/contact/" class="secondary-btn">Contact Us</a>
-                <p class="sidebar-note">Please book at least 48 hours before departure.</p>
-                <p class="tb-note">Standard private tour terms. <a href="/process-policies/">Booking policies</a></p>
+                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20a%20private%20trip%20from%20Hurghada.%20Date%3A%20%20Hotel%3A%20%20Adults%2Fchildren%3A%20%20Destination%3A%20" target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary mr-btn-block">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="/contact/" class="mr-btn mr-btn-secondary mr-btn-block">Contact Us</a>
+                <p class="mr-trust-note">Please book at least 48 hours before departure.</p>
+                <p class="mr-trust-note">Standard private tour terms. <a href="/process-policies/">Booking policies</a></p>
             </div>
         </aside>
     </div>
 
-    <section class="faq-section" aria-labelledby="faq-heading">
-        <h2 id="faq-heading">Day Trips from Hurghada FAQ</h2>
-        <div class="faq-list">
-            <div class="faq-item">
+    <section class="mr-faq mr-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="mr-faq-title">Day Trips from Hurghada FAQ</h2>
+        <div class="mr-faq-list">
+            <div class="mr-faq-item">
                 <h3>Can I visit Cairo from Hurghada in one day?</h3>
                 <p>Yes. A private Cairo day trip from Hurghada by car usually leaves your hotel at about 2:00–3:00 AM and returns the same day, potentially late at night or around midnight. It is a long day, so we also offer overnight options.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I visit Luxor from Hurghada in one day?</h3>
                 <p>Yes. A private Luxor excursion from Hurghada usually leaves your hotel at about 5:00–6:00 AM and returns to your hotel after the sightseeing program on the same day.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>How long is the drive from Hurghada to Cairo?</h3>
                 <p>From Hurghada itself, the road journey is approximately 5–6 hours each way. Actual timing depends on your hotel location, road conditions, traffic, checkpoints, and rest stops.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>How long is the drive from Hurghada to Luxor?</h3>
                 <p>From Hurghada itself, the road journey is approximately 4–5 hours each way, depending on your hotel location, road conditions, checkpoints, and rest stops.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>What time does the tour start?</h3>
                 <p>From Hurghada, Cairo day trips typically depart at about 2:00–3:00 AM and Luxor day trips at about 5:00–6:00 AM. These are estimates, and more distant resorts such as Marsa Alam may need earlier departures and longer journeys.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Is hotel pickup included?</h3>
                 <p>Yes. Pickup and return at your hotel or resort are included in both packages.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Do you offer pickup from El Gouna, Makadi Bay, Soma Bay, Safaga and Marsa Alam?</h3>
                 <p>Yes. We pick up from hotels and resorts in Hurghada, El Gouna, Sahl Hasheesh, Makadi Bay, Soma Bay, Safaga, Marsa Alam, and other surrounding resort areas on request. Costs, departure times, and journey durations depend on your exact hotel location.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Are the tours completely private?</h3>
                 <p>Yes. Every tour is completely private. You never share a vehicle or a guide with unrelated travelers, and this is not a shared bus excursion.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I visit the Pyramids and Grand Egyptian Museum on the same day?</h3>
                 <p>Yes, when it is operationally feasible. We plan the visit around opening hours and your available sightseeing time, and an overnight tour gives you more time at both.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I visit both banks of Luxor in one day?</h3>
                 <p>Yes, a private day trip can combine selected East Bank and West Bank sites. The final selection depends on available time, opening hours, and your preferences, so we cannot guarantee every monument on both banks.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I travel to Cairo by plane instead of by road?</h3>
                 <p>Yes. You can upgrade to domestic air travel at additional cost, subject to suitable flight routes, schedules, and availability. We only offer air travel where suitable flight connections exist.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can you arrange domestic flight tickets?</h3>
                 <p>Yes. We can arrange domestic flight tickets and all related transfers, or you can book your own flights and we arrange the airport pickup, private sightseeing, guide, and return airport transportation at the destination. Flight prices and availability are not guaranteed.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I book a two-day overnight tour?</h3>
                 <p>Yes. For example, you can visit the Giza Pyramids and Grand Egyptian Museum on day one, stay overnight in Cairo, and see Memphis, Saqqara and Dahshur or Islamic and Coptic Cairo on day two. Similar two-day programs are available for Luxor.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I combine Cairo and Luxor in a multi-day tour?</h3>
                 <p>Yes. We create customized programs of three days or longer that can combine Cairo and Luxor, starting and ending at your hotel in the Hurghada region.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Are the vehicles licensed and air-conditioned?</h3>
                 <p>Yes. All vehicles are private, licensed for tourist transportation, and air-conditioned. All passenger seats have seat belts. Child car seats are available by prior arrangement, subject to availability, at an additional charge.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>How many drivers are provided for long-distance trips?</h3>
                 <p>Same-day Cairo road trips have two professional drivers who alternate driving. Luxor road trips have one professional driver with appropriate rest stops.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Does the guide travel with us from Hurghada?</h3>
                 <p>Normally, no. Your driver collects you from your hotel, and your licensed tour guide meets you at your destination and accompanies you throughout the sightseeing program.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Are entrance tickets included?</h3>
                 <p>Standard entrance tickets to the agreed attractions are included in the Full Package. They are not included in the Guide &amp; Transportation package, where you can buy official tickets yourself or ask us for help with ticket arrangements.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Are tourism permits included?</h3>
                 <p>Yes. We arrange the required tourism permits and Tourism Police notifications for travel between governorates, and they are included in both packages without separate permit charges.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Why must I book at least 48 hours in advance?</h3>
                 <p>Because the required tourism permits and Tourism Police notifications must be arranged before departure. This is different from our local Cairo tours, which can be booked more flexibly.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Why are passport copies required?</h3>
                 <p>Passport copies for all participating travelers, including children, are needed at least 48 hours before departure to arrange the required permits and notifications. Please send them privately after your booking is agreed, never through a public form or a prefilled message.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Are the tours suitable for children and seniors?</h3>
                 <p>Yes. Guides adapt explanations for children and adjust the pace, and our drivers make rest and restroom stops. For a less demanding schedule, we recommend an overnight tour.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>How are children and private groups priced?</h3>
                 <p>Transportation and guide costs are calculated for your private group, not per traveler. Attraction tickets are calculated by the number of adults and children under the official age-based ticket categories.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I request a specific guide or language?</h3>
                 <p>Yes. On Cairo trips you can request Merna or Rania personally, subject to availability. Luxor trips are guided by licensed members of our team of 32 male and female guides, and a female guide can be requested, subject to availability. Languages include Arabic, English, Chinese, Italian, Japanese, French, German, Spanish, and Greek, subject to availability for your date and destination.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Are meals and optional activities included?</h3>
                 <p>No. Meals, optional activities, optional domestic flights, hotel accommodation, and special entrance tickets are not included in either package. Any additional services and charges are agreed with you in advance.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Do I need to pay a deposit?</h3>
                 <p>No deposit is required. You pay in cash when meeting your guide or by bank transfer, in USD, EUR, or EGP.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>What is the cancellation policy?</h3>
-                <p>Cancellation of the standard tour is free, including cancellations less than 48 hours before departure, and we kindly ask for 48 hours' notice whenever possible. Optional flights and hotels may have their own supplier conditions, which we confirm with you before booking them. See our <a href="/process-policies/" class="internal-link">Booking Process &amp; Tour Policies</a>.</p>
+                <p>Cancellation of the standard tour is free, including cancellations less than 48 hours before departure, and we kindly ask for 48 hours' notice whenever possible. Optional flights and hotels may have their own supplier conditions, which we confirm with you before booking them. See our <a href="/process-policies/" class="internal-link mr-link">Booking Process &amp; Tour Policies</a>.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I customize my itinerary?</h3>
                 <p>Yes. Tell us your interests, family or mobility needs, available time, and preferred activities, and we will suggest a private Cairo or Luxor itinerary. The final itinerary is confirmed before booking.</p>
             </div>
         </div>
     </section>
 
-    <section class="final-cta" aria-labelledby="final-cta-heading">
+    <section class="mr-final-cta mr-section" aria-labelledby="final-cta-heading">
         <h2 id="final-cta-heading">Plan Your Private Trip from Hurghada</h2>
         <p>Send us your preferred date, hotel, group size, and destination on WhatsApp, and we will prepare a personalized quotation. No deposit is required, and cancellation of the standard tour is free.</p>
-        <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20a%20private%20trip%20from%20Hurghada.%20Date%3A%20%20Hotel%3A%20%20Adults%2Fchildren%3A%20%20Destination%3A%20" target="_blank" rel="noopener noreferrer" class="book-btn">Request a Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20a%20private%20trip%20from%20Hurghada.%20Date%3A%20%20Hotel%3A%20%20Adults%2Fchildren%3A%20%20Destination%3A%20" target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Request a Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
     </section>
 </main>
 
-<footer class="master-footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" decoding="async">
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
                 <p>Official Licensed Private Tour Guides providing authentic archaeological and cultural experiences across Egypt.</p>
             </div>
             <div>
-                <h2 class="footer-head">Explore</h2>
-                <ul class="footer-links">
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
                     <li><a href="https://mmernaguide.info/">Home Page</a></li>
                     <li><a href="/day-tours/">Daily Private Tours</a></li>
                     <li><a href="/itineraries/">Multi-Day Programs</a></li>
                     <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-head">Planning</h2>
-                <ul class="footer-links">
-                    <li><a href="/about/">Our Story</a></li>
-                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
-                    <li><a href="/process-policies/">Policies</a></li>
-                    <li><a href="/contact/">Contact Us</a></li>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
                     <li><a href="/privacy-policy/">Privacy Policy</a></li>
                     <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-head">Social</h2>
-                <ul class="footer-links">
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
                     <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                     <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                     <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 </ul>
             </div>
         </div>
-        <div class="copyright-center">
+        <div class="mr-footer-bottom">
             © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
         </div>
     </div>
 </footer>
 
-<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
     <img src="/whatsapp-icon.svg" alt="" width="35" height="35" aria-hidden="true">
 </a></aside>
 
@@ -1295,6 +1036,7 @@
             });
         })();
     </script>
+<script src="/wa-float.js?v=2" defer></script>
 <script src="/copyright-year.js" defer></script>
 </body>
 </html>

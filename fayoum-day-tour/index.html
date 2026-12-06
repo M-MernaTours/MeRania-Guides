@@ -203,117 +203,28 @@
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 600 900; size-adjust: 100.50%; ascent-override: 104.48%; descent-override: 34.83%; line-gap-override: 9.95%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
         @font-face { font-family: 'Playfair Display Fallback'; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold'); font-weight: 100 900; size-adjust: 105.54%; ascent-override: 102.52%; descent-override: 23.78%; line-gap-override: 0.00%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-        :root { --gold: #C5A059; --bg-dark: #0F0F0F; --card-bg: #1A1A1A; --white: #FFFFFF; --text-gray: #A0A0A0; --transition: all 0.4s ease; }
+        /* Page base. Components (header, hero, cards, sidebar, FAQ, footer) come from /components.css */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
-        body { background: var(--bg-dark); color: var(--white); overflow-x: hidden; scroll-behavior: smooth; }
-        
-        /* Links Correction - Pure Gold & No Blue */
-        a { color: var(--gold); text-decoration: none; transition: var(--transition); }
-        a:hover { color: var(--white); }
-
-        .playfair { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
-        .container { max-width: 1300px; margin: 0 auto; width: 92%; }
-        
-        /* Navigation */
-        .main-header { background: rgba(15, 15, 15, 0.98); padding: 20px 0; border-bottom: 1px solid rgba(197, 160, 89, 0.1); position: sticky; top: 0; z-index: 4000; }
-        .header-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 50px; display: block; margin-bottom: 7px; }
-        .nav-container { flex-grow: 1; display: flex; justify-content: center; }
-        .nav-menu { list-style: none; display: flex; gap: 30px; }
-        .nav-menu a { color: var(--white); font-size: 0.75rem; white-space: nowrap; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
-
-        .hamburger { display: none; cursor: pointer; background: none; border: none; z-index: 5000; }
-        .hamburger span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.4s; }
-
-        @media (max-width: 992px) {
-            .hamburger { display: block; }
-            .nav-container { position: fixed; right: -100%; top: 0; width: 100%; height: 100vh; background: #0A0A0A; flex-direction: column; justify-content: center; transition: 0.5s; z-index: 4500; visibility: hidden; }
-            .nav-container.active { right: 0; visibility: visible; }
-            .nav-menu { flex-direction: column; align-items: center; gap: 30px; }
-            .nav-menu a { font-size: 1.5rem; }
-            .hamburger.open span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
-            .hamburger.open span:nth-child(2) { opacity: 0; }
-            .hamburger.open span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+        html { overflow-x: clip; scroll-behavior: smooth; }
+        body { background: #0F0F0F; color: #FFFFFF; overflow-x: clip; }
+        a { color: #C5A059; text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #FFFFFF; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #C5A059; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
-
-        /* Hero & Content */
-        .breadcrumbs { padding: 30px 0 10px; font-size: var(--mr-fs-crumb); color: #7d7d7d; text-transform: uppercase; letter-spacing: var(--mr-ls-crumb); }
-        .breadcrumbs a { text-decoration: underline; text-underline-offset: 3px; }
-        .hero-banner { text-align: center; padding-bottom: 40px; }
-        .main-hero-img { width: 100%; height: 550px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(197,160,89,0.1); margin: 20px 0; }
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 40px 0; }
-        .gallery-grid img { width: 100%; height: 220px; object-fit: cover; border: 1px solid #222; border-radius: 8px; transition: 0.3s ease; }
-        .gallery-grid img:hover { border-color: var(--gold); transform: scale(1.02); }
-
-        .tour-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 60px; margin: 80px 0; }
-        /* Typography Phase 1: the H1 sits in .hero-banner (the old .info-block h1 selector never matched). */
-        .hero-banner h1 { font-size: var(--mr-fs-h1); line-height: var(--mr-lh-h1); text-wrap: balance; }
-        .faq-wrap h2 { font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); }
-        .info-block p { line-height: var(--mr-lh-body); color: #ccc; margin-bottom: 25px; font-size: var(--mr-fs-body); max-width: var(--mr-measure); }
-        .internal-link { color: var(--gold); text-decoration: underline; font-weight: 600; }
-
-        /* Separate Lists Boxes */
-        .details-flex { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin: 40px 0; }
-        .list-box { background: #151515; padding: 35px; border-radius: 4px; border-left: 3px solid var(--gold); }
-        .list-box h3 { color: var(--gold); margin-bottom: 20px; font-size: var(--mr-fs-h3); text-transform: uppercase; letter-spacing: 2px; line-height: var(--mr-lh-h3); }
-        .list-style { list-style: none; }
-        .list-style li { margin-bottom: 15px; display: flex; align-items: center; gap: 15px; color: #aaa; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); }
-        .inc li::before { content: "✔"; color: var(--gold); font-weight: bold; }
-        .exc li::before { content: "✕"; color: #777; font-weight: bold; }
-
-        .booking-sidebar { background: var(--card-bg); border: 1px solid var(--gold); padding: 45px; position: sticky; top: 120px; text-align: center; }
-        .book-btn { display: block; width: 100%; padding: 18px; background: var(--gold); color: #000; text-decoration: none; font-weight: var(--mr-fw-btn); text-transform: uppercase; letter-spacing: var(--mr-ls-btn); transition: 0.3s; font-size: var(--mr-fs-btn); line-height: var(--mr-lh-btn); }
-        .book-btn:hover { background: #fff; }
-
-        /* FAQ */
-        .faq-wrap { padding: 80px 0; border-top: 1px solid #222; }
-        .faq-item { border-bottom: 1px solid #222; padding: 25px 0; max-width: var(--mr-measure-faq); margin-left: auto; margin-right: auto; }
-        .faq-item h3 { color: var(--gold); display: block; margin-bottom: 10px; font-size: var(--mr-fs-h3); font-weight: 600; line-height: var(--mr-lh-h3); }
-        .faq-title { text-align: center; margin-bottom: 50px; }
-        .hero-sub { color: #999; font-size: var(--mr-fs-lead); margin-top: 10px; line-height: var(--mr-lh-lead); }
-        .main-hero-img { object-position: 50% 45%; }
-        .gallery-grid img.pos-low { object-position: 50% 70%; }
-        .gallery-grid img.pos-mid { object-position: 50% 40%; }
-        .sidebar-title { font-size: var(--mr-fs-card); margin-bottom: 15px; line-height: var(--mr-lh-card); }
-        .sidebar-note { color: #999; font-size: var(--mr-fs-small); margin-bottom: 25px; line-height: var(--mr-lh-small); }
-        .sidebar-links { margin-top: 20px; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-        .info-block h2 { color: var(--gold); font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); margin-bottom: 20px; }
-        a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-        .faq-item p { color: #888; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
-
-        /* Footer Repair */
-        .master-footer { background: #050505; padding: 100px 0 40px; border-top: 1px solid var(--gold); }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
-        .footer-head { color: var(--gold); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px; font-weight: 700; }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 15px; }
-        .footer-links a { color: #888; text-decoration: none; font-size: 0.9rem; }
-        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
-        
-        .copyright-center { text-align: center; border-top: 1px solid #222; padding-top: 30px; color: #777; font-size: 0.8rem; letter-spacing: 1px; }
-
-        @media (max-width: 992px) { 
-            .tour-grid, .details-flex, .footer-grid { grid-template-columns: 1fr; text-align: center; } 
-            .booking-sidebar { position: static; margin-top: 40px; }
-            .main-hero-img { height: auto; }
-        }
-        .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
-        .wa-float:hover { transform: scale(1.1); }
-        /* Booking assurances (shared trust pattern) */
-        .tb-list { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,0.08); text-align: left; }
-        .tb-list li { display: flex; align-items: flex-start; gap: 10px; color: #d0d0d0; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin: 0 0 8px; }
-        .tb-list li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; flex-shrink: 0; }
     </style>
+    <link rel="stylesheet" href="/components.css?v=4">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
-<body>
+<body class="mr-ds">
 
-<header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
-        <nav class="nav-container" id="nav-container" aria-label="Main">
-            <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/" class="active">Our Tours</a></li>
@@ -323,194 +234,234 @@
                 <li><a href="/blogs/">Travel Guide</a></li>
             </ul>
         </nav>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main id="main-content" class="container">
-    <div class="breadcrumbs">
-        <a href="https://mmernaguide.info/">Home</a> › <a href="/day-tours/">Day Tours</a> › Fayoum Day Tour
-    </div>
+<main id="main-content" class="mr-container">
+    <nav class="mr-breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://mmernaguide.info/">Home</a> › <a href="/day-tours/">Day Tours</a> › <span aria-current="page">Fayoum Day Tour</span>
+    </nav>
 
-    <section class="hero-banner">
-        <h1 class="playfair gold-text">Private Fayoum Day Tour: Wadi El-Hitan &amp; Desert Safari</h1>
-        <p class="hero-sub">Swap the city for desert lakes, golden dunes, and the whale fossils of Wadi El-Hitan on a private day trip from Cairo.</p>
-        <img src="/fayoum-desert-lake-private-tour-group.webp" alt="Private tour group smiling beside a desert lake with sand dunes in Fayoum" class="main-hero-img" srcset="/fayoum-desert-lake-private-tour-group-800w.webp 800w, /fayoum-desert-lake-private-tour-group.webp 1600w" sizes="(max-width: 1414px) 92vw, 1300px" width="1600" height="1086" fetchpriority="high" decoding="async">
+    <section class="mr-tour-hero">
+        <div class="mr-hero-split">
+            <div>
+                <h1 class="mr-hero-title">Private Fayoum Day Tour: Wadi El-Hitan &amp; Desert Safari</h1>
+                <p class="mr-hero-lead">Swap the city for desert lakes, golden dunes, and the whale fossils of Wadi El-Hitan on a private day trip from Cairo.</p>
+                <ul class="mr-facts" role="list" aria-label="Quick tour information">
+                    <li class="mr-fact"><span class="mr-fact-label">Duration</span><span class="mr-fact-value">A full day of about 10 hours from Cairo or Giza</span></li>
+                    <li class="mr-fact"><span class="mr-fact-label">Safari</span><span class="mr-fact-value">Private 4x4 desert safari with a local Bedouin driver</span></li>
+                    <li class="mr-fact"><span class="mr-fact-label">Pickup</span><span class="mr-fact-value">Private transport with hotel pickup in Cairo or Giza</span></li>
+                </ul>
+                <div class="mr-hero-cta"><a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20the%20private%20Fayoum%20Day%20Tour%20(Wadi%20El-Hitan%20%26%20Desert%20Safari)." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Request a Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></div>
+            </div>
+            <figure class="mr-hero-media mr-hero-media-natural">
+                <img src="/fayoum-desert-lake-private-tour-group.webp" alt="Private tour group smiling beside a desert lake with sand dunes in Fayoum" srcset="/fayoum-desert-lake-private-tour-group-800w.webp 800w, /fayoum-desert-lake-private-tour-group.webp 1600w" sizes="(max-width: 1414px) 92vw, 1300px" width="1600" height="1086" fetchpriority="high" decoding="async">
+            </figure>
+        </div>
+        <div class="mr-gallery mr-gallery-4">
+            <img src="/fayoum-desert-lake-panoramic-view.webp" alt="Desert lake surrounded by sand and rocky terrain in Fayoum, seen from a high viewpoint" class="mr-pos-low" width="1200" height="1415" loading="lazy" decoding="async">
+            <img src="/fayoum-desert-safari-private-tour-group.webp" alt="Private tour group posing together among the sand dunes of the Fayoum desert" width="1032" height="774" loading="lazy" decoding="async">
+            <img src="/fayoum-desert-sandboarding-guest.webp" alt="Tour guest carrying a sandboard while walking across the Fayoum sand dunes" class="mr-pos-mid" width="960" height="1280" loading="lazy" decoding="async">
+            <img src="/fayoum-family-tour-lakeside-photo.webp" alt="Woman photographing a family on the shore of a desert lake in Fayoum" class="mr-pos-mid" width="1200" height="1211" loading="lazy" decoding="async">
+        </div>
     </section>
 
-    <div class="gallery-grid">
-        <img src="/fayoum-desert-lake-panoramic-view.webp" alt="Desert lake surrounded by sand and rocky terrain in Fayoum, seen from a high viewpoint" class="pos-low" width="1200" height="1415" loading="lazy" decoding="async">
-        <img src="/fayoum-desert-safari-private-tour-group.webp" alt="Private tour group posing together among the sand dunes of the Fayoum desert" width="1032" height="774" loading="lazy" decoding="async">
-        <img src="/fayoum-desert-sandboarding-guest.webp" alt="Tour guest carrying a sandboard while walking across the Fayoum sand dunes" class="pos-mid" width="960" height="1280" loading="lazy" decoding="async">
-        <img src="/fayoum-family-tour-lakeside-photo.webp" alt="Woman photographing a family on the shore of a desert lake in Fayoum" class="pos-mid" width="1200" height="1211" loading="lazy" decoding="async">
-    </div>
 
-    <div class="tour-grid">
-        <div class="info-block">
-            <h2 class="playfair">Your Day in Fayoum</h2>
-            <p>Fayoum is one of the easiest ways to see a completely different side of Egypt in a single day. After a private pickup from your hotel in Cairo or Giza, you drive southwest into the desert, usually about two hours each way depending on traffic. For guests who have already explored the <a href="/giza-gem/" class="internal-link">Giza Pyramids</a>, it is a striking contrast to the stone monuments of the Nile Valley.</p>
+    <div class="mr-tour-layout">
+        <div class="mr-tour-content">
+            <section class="mr-tour-section" aria-labelledby="your-day-in-fayoum-heading">
+                <h2 id="your-day-in-fayoum-heading">Your Day in Fayoum</h2>
+            <p>Fayoum is one of the easiest ways to see a completely different side of Egypt in a single day. After a private pickup from your hotel in Cairo or Giza, you drive southwest into the desert, usually about two hours each way depending on traffic. For guests who have already explored the <a href="/giza-gem/" class="internal-link mr-link">Giza Pyramids</a>, it is a striking contrast to the stone monuments of the Nile Valley.</p>
 
             <p>Your day includes the protected area of <strong>Wadi El-Rayan</strong>, known for its desert lakes linked by small waterfalls and surrounded by sand dunes, and a private 4x4 desert safari to <strong>Wadi El-Hitan</strong> (Valley of the Whales). Inscribed as a UNESCO World Heritage Site in 2005, Wadi El-Hitan preserves fossils of early whales, around 40 million years old, that show how these animals evolved from land-dwelling mammals into ocean-going whales.</p>
 
             <p>The standard programme also includes <strong>Magic Lake</strong>, <strong>Lake Qarun</strong> and <strong>Tunis Village</strong>, as well as sandboarding on the dunes. The order of the stops is flexible and planned with you on the day.</p>
 
-            <p>Enjoy a private 4x4 desert safari with an experienced local Bedouin driver who brings extensive knowledge of the desert routes, landscape, and local conditions. The off-road sections can be kept smooth and relaxed or made more adventurous, according to your preference, and a licensed Egyptologist from our team can accompany your journey according to your agreed quotation. To learn more about the landscapes before you go, <a href="/post-fayoum-safari/" class="internal-link">explore our Fayoum desert safari guide</a>.</p>
+            <p>Enjoy a private 4x4 desert safari with an experienced local Bedouin driver who brings extensive knowledge of the desert routes, landscape, and local conditions. The off-road sections can be kept smooth and relaxed or made more adventurous, according to your preference, and a licensed Egyptologist from our team can accompany your journey according to your agreed quotation. To learn more about the landscapes before you go, <a href="/post-fayoum-safari/" class="internal-link mr-link">explore our Fayoum desert safari guide</a>.</p>
+            </section>
 
-            <h2 class="playfair" id="fayoum-itinerary-heading">Your Day, Step by Step</h2>
+            <section class="mr-tour-section" aria-labelledby="fayoum-itinerary-heading">
+                <h2 id="fayoum-itinerary-heading">Your Day, Step by Step</h2>
             <p><em>A full day of about 10 hours from Cairo or Giza. The order of the stops is flexible and planned with you on the day; the sequence below is one typical route.</em></p>
-            <p><strong>1. Early hotel pickup in Cairo or Giza</strong> and a drive of about two hours southwest to Fayoum, depending on traffic.</p>
-            <p><strong>2. Meet your 4x4 and your Bedouin driver.</strong> Your private 4x4 desert safari begins as you leave the paved road for the desert.</p>
-            <p><strong>3. Wadi El-Rayan.</strong> Stop at the desert lakes linked by small waterfalls and surrounded by sand dunes, in a protected area.</p>
-            <p><strong>4. Wadi El-Hitan (Valley of the Whales).</strong> Walk among fossils of early whales around 40 million years old in this UNESCO World Heritage Site, and see how these animals evolved from land-dwelling mammals into ocean-going whales.</p>
-            <p><strong>5. Magic Lake and sandboarding.</strong> Continue to Magic Lake, surrounded by dunes, and try sandboarding on the slopes where conditions allow.</p>
-            <p><strong>6. Lake Qarun.</strong> Pause by the large lake on the northern edge of Fayoum.</p>
-            <p><strong>7. Tunis Village.</strong> Finish in the village known for its pottery and countryside setting, before the drive back.</p>
-            <p><strong>8. Return to your hotel in Cairo or Giza.</strong></p>
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ol class="mr-steps">
+                        <li><strong>1. Early hotel pickup in Cairo or Giza</strong> and a drive of about two hours southwest to Fayoum, depending on traffic.</li>
+                        <li><strong>2. Meet your 4x4 and your Bedouin driver.</strong> Your private 4x4 desert safari begins as you leave the paved road for the desert.</li>
+                        <li><strong>3. Wadi El-Rayan.</strong> Stop at the desert lakes linked by small waterfalls and surrounded by sand dunes, in a protected area.</li>
+                        <li><strong>4. Wadi El-Hitan (Valley of the Whales).</strong> Walk among fossils of early whales around 40 million years old in this UNESCO World Heritage Site, and see how these animals evolved from land-dwelling mammals into ocean-going whales.</li>
+                        <li><strong>5. Magic Lake and sandboarding.</strong> Continue to Magic Lake, surrounded by dunes, and try sandboarding on the slopes where conditions allow.</li>
+                        <li><strong>6. Lake Qarun.</strong> Pause by the large lake on the northern edge of Fayoum.</li>
+                        <li><strong>7. Tunis Village.</strong> Finish in the village known for its pottery and countryside setting, before the drive back.</li>
+                        <li><strong>8. Return to your hotel in Cairo or Giza.</strong></li>
+                    </ol>
+                </div>
 
-            <h2 class="playfair" id="fayoum-roles-heading">Your Guide and Your Desert Driver</h2>
+            </section>
+
+            <section class="mr-tour-section" aria-labelledby="fayoum-roles-heading">
+                <h2 id="fayoum-roles-heading">Your Guide and Your Desert Driver</h2>
             <p>Desert driving and licensed guiding are separate roles, and it helps to know who does what.</p>
-            <ul class="list-style inc">
+            <ul class="mr-check-list">
                 <li><span><strong>Your desert driver:</strong> an experienced local Bedouin driver who handles the 4x4 off-road sections, knows the desert routes, the terrain and local conditions, and keeps the drive smooth and relaxed or more adventurous, according to your preference.</span></li>
                 <li><span><strong>Your licensed guide:</strong> a licensed Egyptologist from our team, who accompanies your journey according to your agreed quotation and explains the history and landscapes of Fayoum, including the story of the Wadi El-Hitan fossils. In Fayoum, you can request Merna or Rania personally, subject to availability.</span></li>
             </ul>
             <p>If you would like a licensed guide with you for the day, tell us when you request your quotation, and your agreed quotation will state clearly what is included.</p>
+            </section>
 
-            <h2 class="playfair" id="fayoum-practical-heading">Good to Know Before You Go</h2>
-            <ul class="list-style inc">
+            <section class="mr-tour-section" aria-labelledby="fayoum-practical-heading">
+                <h2 id="fayoum-practical-heading">Good to Know Before You Go</h2>
+            <ul class="mr-check-list">
                 <li><span><strong>Pickup:</strong> private transport with hotel pickup in Cairo or Giza.</span></li>
                 <li><span><strong>Entrance fees:</strong> fees for Wadi El-Hitan and the protected areas are not automatically included; any fees included in your tour are stated clearly in your agreed quotation.</span></li>
                 <li><span><strong>Food:</strong> refreshments and bottled water are provided. Lunch is not included, and a meal can be arranged on request.</span></li>
                 <li><span><strong>Comfort:</strong> the 4x4 sections can be kept smooth for older travelers or families, or made more adventurous on request.</span></li>
                 <li><span><strong>What to bring:</strong> comfortable closed shoes, a hat, sunglasses and sunscreen, and a light layer for the early start.</span></li>
             </ul>
+            </section>
 
-            <h2 class="playfair" id="fayoum-suits-heading">Who This Day Suits</h2>
-            <ul class="list-style inc">
-                <li><span>Guests who have already seen the <a href="/giza-pyramids-sphinx-private-tour/" class="internal-link">Giza Pyramids</a> and want a completely different side of Egypt.</span></li>
+            <section class="mr-tour-section" aria-labelledby="fayoum-suits-heading">
+                <h2 id="fayoum-suits-heading">Who This Day Suits</h2>
+            <ul class="mr-check-list">
+                <li><span>Guests who have already seen the <a href="/giza-pyramids-sphinx-private-tour/" class="internal-link mr-link">Giza Pyramids</a> and want a completely different side of Egypt.</span></li>
                 <li><span>Families and friends looking for a private desert day with sandboarding and open landscapes.</span></li>
                 <li><span>Nature and science lovers interested in the Wadi El-Hitan whale fossils.</span></li>
                 <li><span>Older travelers who prefer a gentler 4x4 drive, planned at a relaxed pace.</span></li>
             </ul>
             <p>Share your date, hotel and group size, and tell us whether you would like a licensed guide with you for the day.</p>
-            <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20the%20private%20Fayoum%20Day%20Tour%20(Wadi%20El-Hitan%20%26%20Desert%20Safari)." target="_blank" rel="noopener noreferrer" class="book-btn" style="display: inline-block; width: auto; padding: 16px 30px;">Request a Fayoum Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20the%20private%20Fayoum%20Day%20Tour%20(Wadi%20El-Hitan%20%26%20Desert%20Safari)." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary mr-inline-cta">Request a Fayoum Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </section>
 
-            <div class="details-flex">
-                <div class="list-box">
-                    <h3>Included</h3>
-                    <ul class="list-style inc">
-                        <li>Private 4x4 desert safari with an experienced, knowledgeable local Bedouin driver</li>
-                        <li>Licensed Egyptologist guide, if included in your agreed quotation</li>
-                        <li>Private transport with hotel pickup in Cairo or Giza</li>
-                        <li>Guidance on official entrance tickets</li>
-                        <li>Refreshments and bottled water</li>
-                    </ul>
+            <section class="mr-tour-section">
+                <div class="mr-incl-grid">
+                    <div class="mr-card mr-card-accent-top mr-card-pad">
+                        <h3 class="mr-card-title">Included</h3>
+                        <ul class="mr-check-list">
+                            <li>Private 4x4 desert safari with an experienced, knowledgeable local Bedouin driver</li>
+                            <li>Licensed Egyptologist guide, if included in your agreed quotation</li>
+                            <li>Private transport with hotel pickup in Cairo or Giza</li>
+                            <li>Guidance on official entrance tickets</li>
+                            <li>Refreshments and bottled water</li>
+                        </ul>
+                    </div>
+                    <div class="mr-card mr-card-pad">
+                        <h3 class="mr-card-title">Not Included</h3>
+                        <ul class="mr-cross-list">
+                            <li>Wadi El-Hitan and applicable protected-area entry fees, unless included in your agreed quotation</li>
+                            <li>Lunch and personal beverages (a meal can be arranged on request)</li>
+                            <li>Gratuities for your guide and driver (optional)</li>
+                            <li>Personal expenses</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="list-box">
-                    <h3>Not Included</h3>
-                    <ul class="list-style exc">
-                        <li>Wadi El-Hitan and applicable protected-area entry fees, unless included in your agreed quotation</li>
-                        <li>Lunch and personal beverages (a meal can be arranged on request)</li>
-                        <li>Gratuities for your guide and driver (optional)</li>
-                        <li>Personal expenses</li>
-                    </ul>
-                </div>
-            </div>
+            </section>
         </div>
 
-        <aside>
-            <div class="booking-sidebar">
-                <h2 class="playfair sidebar-title">Request a Private Quote</h2>
-                <p class="sidebar-note">A full day of about 10 hours from Cairo or Giza. Share your date, hotel, and group size, and we will send a personalized quotation.</p>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20the%20private%20Fayoum%20Day%20Tour%20(Wadi%20El-Hitan%20%26%20Desert%20Safari)." target="_blank" rel="noopener noreferrer" class="book-btn">Request a Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <ul class="tb-list" role="list" aria-label="Booking assurances">
+        <aside aria-label="Booking">
+            <div class="mr-card mr-card-feature mr-sidebar">
+                <h2 class="mr-sidebar-title">Request a Private Quote</h2>
+                <p class="mr-sidebar-text">A full day of about 10 hours from Cairo or Giza. Share your date, hotel, and group size, and we will send a personalized quotation.</p>
+                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20the%20private%20Fayoum%20Day%20Tour%20(Wadi%20El-Hitan%20%26%20Desert%20Safari)." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary mr-btn-block">Request a Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <ul class="mr-trust-list" role="list" aria-label="Booking assurances">
                     <li>No deposit</li>
                     <li>Free cancellation</li>
                     <li>Pay in cash on the day, or by agreed bank transfer</li>
                     <li>Hotel pickup in Cairo or Giza</li>
                 </ul>
-                <p class="sidebar-links"><a href="/process-policies/">Booking Process &amp; Policies</a> · <a href="/contact/">Contact Us</a></p>
+                <p class="mr-trust-note"><a href="/process-policies/">Booking Process &amp; Policies</a> · <a href="/contact/">Contact Us</a></p>
             </div>
         </aside>
     </div>
 
-    <section class="faq-wrap">
-        <h2 class="playfair gold-text faq-title">Fayoum Day Tour FAQ</h2>
-        <div class="faq-item">
-            <h3>How long is the Fayoum day tour from Cairo?</h3>
-            <p>The full day takes approximately 10 hours, including a drive of about two hours each way from Cairo or Giza, depending on traffic.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Is the 4x4 desert safari included?</h3>
-            <p>Yes. The tour includes a private 4x4 desert safari to Wadi El-Hitan with an experienced local Bedouin driver who knows the desert routes and terrain.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Is the Fayoum safari suitable for older travelers?</h3>
-            <p>Yes. The safari takes place in a 4x4 vehicle, and we can keep the dune driving as smooth or as adventurous as you prefer.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Is sandboarding included?</h3>
-            <p>Yes. Sandboarding on the dunes is part of the standard Fayoum programme, where conditions allow.</p>
-        </div>
-        <div class="faq-item">
-            <h3>How are Wadi El-Hitan entrance fees handled?</h3>
-            <p>Entrance and protected-area fees for Wadi El-Hitan and Wadi El-Rayan are handled according to official site procedures. They are not automatically included; any fees included in your tour will be clearly stated in your agreed personalized quotation.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Is a licensed tour guide included on the Fayoum tour?</h3>
-            <p>A licensed Egyptologist from our team can accompany your journey according to your agreed quotation. Your 4x4 desert driver is an experienced local Bedouin driver who handles the off-road sections, while your licensed guide explains the history and landscapes of Fayoum. Tell us when you request your quote, and it will state clearly what is included.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Which places does the Fayoum day tour include?</h3>
-            <p>The standard programme includes Wadi El-Rayan, a private 4x4 desert safari to Wadi El-Hitan (Valley of the Whales), Magic Lake, Lake Qarun and Tunis Village, as well as sandboarding on the dunes where conditions allow. The order of the stops is flexible and planned with you on the day.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Is lunch included?</h3>
-            <p>Lunch and personal beverages are not included, but refreshments and bottled water are provided, and a meal can be arranged on request.</p>
+    <section class="mr-faq mr-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="mr-faq-title">Fayoum Day Tour FAQ</h2>
+        <div class="mr-faq-list">
+            <div class="mr-faq-item">
+                <h3>How long is the Fayoum day tour from Cairo?</h3>
+                <p>The full day takes approximately 10 hours, including a drive of about two hours each way from Cairo or Giza, depending on traffic.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Is the 4x4 desert safari included?</h3>
+                <p>Yes. The tour includes a private 4x4 desert safari to Wadi El-Hitan with an experienced local Bedouin driver who knows the desert routes and terrain.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Is the Fayoum safari suitable for older travelers?</h3>
+                <p>Yes. The safari takes place in a 4x4 vehicle, and we can keep the dune driving as smooth or as adventurous as you prefer.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Is sandboarding included?</h3>
+                <p>Yes. Sandboarding on the dunes is part of the standard Fayoum programme, where conditions allow.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>How are Wadi El-Hitan entrance fees handled?</h3>
+                <p>Entrance and protected-area fees for Wadi El-Hitan and Wadi El-Rayan are handled according to official site procedures. They are not automatically included; any fees included in your tour will be clearly stated in your agreed personalized quotation.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Is a licensed tour guide included on the Fayoum tour?</h3>
+                <p>A licensed Egyptologist from our team can accompany your journey according to your agreed quotation. Your 4x4 desert driver is an experienced local Bedouin driver who handles the off-road sections, while your licensed guide explains the history and landscapes of Fayoum. Tell us when you request your quote, and it will state clearly what is included.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Which places does the Fayoum day tour include?</h3>
+                <p>The standard programme includes Wadi El-Rayan, a private 4x4 desert safari to Wadi El-Hitan (Valley of the Whales), Magic Lake, Lake Qarun and Tunis Village, as well as sandboarding on the dunes where conditions allow. The order of the stops is flexible and planned with you on the day.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Is lunch included?</h3>
+                <p>Lunch and personal beverages are not included, but refreshments and bottled water are provided, and a meal can be arranged on request.</p>
+            </div>
         </div>
     </section>
 </main>
 
-<footer class="master-footer">
-    <div class="container footer-grid">
-        <div class="footer-col">
-            <div class="footer-brand"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" style="height: 50px; margin-bottom: 25px;" width="75" height="50" decoding="async"></div>
-            <p style="color: #777; font-size: 0.85rem; line-height: 1.8;">Official Licensed Private Tour Guides providing guided archaeological and cultural experiences across Egypt.</p>
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
+                <p>Official Licensed Private Tour Guides providing guided archaeological and cultural experiences across Egypt.</p>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://mmernaguide.info/">Home Page</a></li>
+                    <li><a href="/day-tours/">Daily Private Tours</a></li>
+                    <li><a href="/itineraries/">Multi-Day Programs</a></li>
+                    <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
+                    <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                    <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Explore</h2>
-            <ul class="footer-links">
-                <li><a href="https://mmernaguide.info/">Home Page</a></li>
-                <li><a href="/day-tours/">Daily Private Tours</a></li>
-                <li><a href="/itineraries/">Multi-Day Programs</a></li>
-                <li><a href="/transportation/">Private Transport</a></li>
-            </ul>
+        <div class="mr-footer-bottom">
+            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
         </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Company</h2>
-            <ul class="footer-links">
-                <li><a href="/about/">Our Story</a></li>
-                <li><a href="/things-to-do-in-cairo/">Activities</a></li>
-                <li><a href="/process-policies/">Policies</a></li>
-                <li><a href="/contact/">Contact Us</a></li>
-                <li><a href="/privacy-policy/">Privacy Policy</a></li>
-                <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
-            </ul>
-        </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Social</h2>
-            <ul class="footer-links">
-                <li><a href="https://www.facebook.com/mmernaguide">Facebook</a></li>
-                <li><a href="https://www.instagram.com/mmerna.guide/">Instagram</a></li>
-                <li><a href="https://www.tiktok.com/@egyptiantour.guide">TikTok</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="copyright-center">
-        © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA & RANIA. ALL RIGHTS RESERVED.
     </div>
 </footer>
 
-<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)"><img src="/whatsapp-icon.svg" alt="" width="35" height="35" aria-hidden="true"></a></aside>
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)"><img src="/whatsapp-icon.svg" alt="" width="35" height="35" aria-hidden="true"></a></aside>
 
 <script>
     const hb = document.getElementById('hamburger');
@@ -560,6 +511,7 @@
             });
         })();
     </script>
+<script src="/wa-float.js?v=2" defer></script>
 <script src="/copyright-year.js" defer></script>
 </body>
 </html>

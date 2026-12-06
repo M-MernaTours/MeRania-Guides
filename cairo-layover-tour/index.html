@@ -329,275 +329,28 @@
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 600 900; size-adjust: 100.50%; ascent-override: 104.48%; descent-override: 34.83%; line-gap-override: 9.95%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
         @font-face { font-family: 'Playfair Display Fallback'; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold'); font-weight: 100 900; size-adjust: 105.54%; ascent-override: 102.52%; descent-override: 23.78%; line-gap-override: 0.00%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-        :root {
-            --gold: #C5A059;
-            --bg-dark: #0F0F0F;
-            --card-bg: #1A1A1A;
-            --surface: #151515;
-            --white: #FFFFFF;
-            --text-muted: #B8B8B8;
-            --transition: all 0.35s ease;
-        }
+        /* Page base. Components (header, hero, cards, sidebar, FAQ, footer) come from /components.css */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
         html { overflow-x: clip; scroll-behavior: smooth; }
-        body { background: var(--bg-dark); color: var(--white); overflow-x: clip; }
-
-        a { color: var(--gold); text-decoration: none; transition: var(--transition); }
-        a:hover { color: var(--white); }
-
-        .playfair { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
-        .gold-text { color: var(--gold); }
-        .container { max-width: 1300px; margin: 0 auto; width: 92%; }
-
-        /* Navigation (Unified) */
-        .main-header { background: rgba(15, 15, 15, 0.98); padding: 20px 0; border-bottom: 1px solid rgba(197, 160, 89, 0.12); position: sticky; top: 0; z-index: 4000; }
-        .header-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 50px; display: block; }
-        .nav-container { flex-grow: 1; display: flex; justify-content: center; }
-        .nav-menu { list-style: none; display: flex; gap: 30px; }
-        .nav-menu a { color: var(--white); font-size: 0.75rem; white-space: nowrap; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
-
-        .hamburger { display: none; cursor: pointer; background: none; border: none; z-index: 5000; }
-        .hamburger span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.4s; }
-
-        @media (max-width: 992px) {
-            .hamburger { display: block; }
-            .nav-container {
-                position: fixed; right: -100%; top: 0; width: 100%; height: 100vh;
-                background: #0A0A0A; flex-direction: column; justify-content: center;
-                transition: 0.5s; z-index: 4500; display: flex; visibility: hidden;
-            }
-            .nav-container.active { right: 0; visibility: visible; }
-            .nav-menu { flex-direction: column; align-items: center; gap: 30px; }
-            .nav-menu a { font-size: 1.45rem; }
-            .hamburger.open span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
-            .hamburger.open span:nth-child(2) { opacity: 0; }
-            .hamburger.open span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
-        }
-
-        /* Breadcrumbs & Hero */
-        .breadcrumbs { padding: 26px 0 12px; font-size: var(--mr-fs-crumb); color: #888; text-transform: uppercase; letter-spacing: var(--mr-ls-crumb); }
-        .breadcrumbs a { color: #b8b8b8; text-decoration: underline; text-underline-offset: 3px; }
-        .breadcrumbs a:hover { color: var(--gold); }
-
-        .hero-section { padding: 14px 0 36px; border-bottom: 1px solid rgba(197, 160, 89, 0.16); }
-        .hero-split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 42px; align-items: center; }
-        .hero-kicker { color: var(--gold); font-size: var(--mr-fs-label); letter-spacing: var(--mr-ls-kicker); text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
-        .hero-section h1 { color: var(--gold); font-size: var(--mr-fs-h1); line-height: var(--mr-lh-h1); margin-bottom: 18px; }
-        .hero-lead { color: #d6d6d6; font-size: var(--mr-fs-lead-hero); line-height: var(--mr-lh-lead); margin-bottom: 14px; }
-        .hero-sub { color: var(--text-muted); font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin-bottom: 24px; }
-
-        .facts-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-        .fact-pill { background: var(--surface); border: 1px solid rgba(197, 160, 89, 0.2); border-radius: 4px; padding: 14px; min-width: 0; }
-        .fact-label { display: block; color: var(--gold); font-size: var(--mr-fs-label); text-transform: uppercase; letter-spacing: var(--mr-ls-label); font-weight: 600; margin-bottom: 5px; }
-        .fact-val { color: #e2e2e2; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-
-        .hero-media { margin: 0; }
-        .hero-img {
-            width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%;
-            border: 1px solid rgba(197, 160, 89, 0.25); border-radius: 6px; display: block;
-        }
-
-        /* Main Two-Column Layout */
-        .tour-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 52px; margin: 56px 0 70px; align-items: start; }
-        .content-col { min-width: 0; }
-        .section-block { margin-bottom: 52px; }
-        .section-block:last-child { margin-bottom: 0; }
-        .section-block h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); margin-bottom: 20px; }
-        .section-block p { color: #cfcfcf; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin-bottom: 16px; max-width: var(--mr-measure); }
-        .section-block p:last-child { margin-bottom: 0; }
-        .internal-link { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
-        .internal-link:hover { color: var(--white); }
-
-        /* Site Cards */
-        .site-card {
-            background: var(--surface); border: 1px solid #242424; border-left: 3px solid var(--gold);
-            border-radius: 4px; padding: 30px 28px; margin-bottom: 22px;
-        }
-        .site-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); line-height: var(--mr-lh-card); margin-bottom: 14px; }
-        .site-media { margin-top: 18px; }
-        .site-media img {
-            width: 100%; max-width: 720px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%;
-            border-radius: 6px; border: 1px solid #2a2a2a; display: block;
-        }
-        .schedule-note {
-            background: rgba(197, 160, 89, 0.07); border: 1px solid rgba(197, 160, 89, 0.28);
-            border-radius: 4px; padding: 18px 20px; color: #dcdcdc; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small);
-        }
-
-        /* Photo Gallery (5 Real Tour Photos) */
-        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
-        .gallery-card { margin: 0; background: var(--surface); border: 1px solid #242424; border-radius: 6px; overflow: hidden; }
-        .gallery-card img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; display: block; transition: transform 0.35s ease; }
-        .gallery-card:hover img { transform: scale(1.02); }
-        .pos-top { object-position: center 20%; }
-        .pos-mid { object-position: center 38%; }
-        .pos-center { object-position: center center; }
-        .pos-bottom { object-position: center bottom; }
-
-        /* Lists & Info Cards */
-        .info-panel { background: var(--surface); border: 1px solid #242424; border-left: 3px solid var(--gold); border-radius: 4px; padding: 28px; }
-        .check-list { list-style: none; margin-bottom: 18px; }
-        .check-list:last-child { margin-bottom: 0; }
-        .check-list li { color: #d0d0d0; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); margin-bottom: 11px; display: flex; align-items: flex-start; gap: 12px; }
-        .check-list li::before { content: "✔"; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-        .callout-note {
-            background: #101010; border: 1px solid rgba(197, 160, 89, 0.25); border-radius: 4px;
-            padding: 16px 18px; color: #d6d6d6; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small);
-        }
-
-        .optional-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        .optional-card { background: var(--surface); border: 1px solid #242424; border-radius: 4px; padding: 22px; min-width: 0; }
-        .optional-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .optional-card p { font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); color: #c4c4c4; margin-bottom: 0; }
-
-        .policy-list { list-style: none; }
-        .policy-list li { color: #d0d0d0; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); margin-bottom: 12px; display: flex; align-items: flex-start; gap: 12px; }
-        .policy-list li::before { content: "✔"; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-
-        /* Sticky Booking Sidebar */
-        .booking-sidebar {
-            background: var(--card-bg); border: 1px solid var(--gold); border-radius: 4px;
-            padding: 36px 28px; position: sticky; top: 112px; text-align: center;
-        }
-        .booking-sidebar h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 12px; line-height: var(--mr-lh-card); }
-        .booking-sidebar p { color: #c2c2c2; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 22px; }
-        .sidebar-highlights { list-style: none; text-align: left; margin-bottom: 24px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
-        .sidebar-highlights li { color: #d0d0d0; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin-bottom: 9px; display: flex; align-items: flex-start; gap: 10px; }
-        .sidebar-highlights li::before { content: "✔"; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-
-        .book-btn {
-            display: block; width: 100%; max-width: 100%; padding: 16px 18px;
-            background: var(--gold); color: #0F0F0F; font-size: var(--mr-fs-btn); font-weight: var(--mr-fw-btn);
-            text-transform: uppercase; letter-spacing: var(--mr-ls-btn); border: 1px solid var(--gold); margin-bottom: 12px; line-height: var(--mr-lh-btn);
-        }
-        .book-btn:hover { background: #fff; border-color: #fff; color: #0F0F0F; }
-        .secondary-btn {
-            display: block; width: 100%; max-width: 100%; padding: 13px 18px;
-            background: transparent; color: var(--white); font-size: var(--mr-fs-btn); font-weight: var(--mr-fw-btn);
-            text-transform: uppercase; letter-spacing: var(--mr-ls-btn); border: 1px solid rgba(197, 160, 89, 0.55); line-height: var(--mr-lh-btn);
-        }
-        .secondary-btn:hover { background: var(--gold); color: #0F0F0F; border-color: var(--gold); }
-        .sidebar-note { margin-top: 14px; color: #9c9c9c; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-
-        /* FAQ */
-        .faq-section { padding: 56px 0 68px; border-top: 1px solid #222; }
-        .faq-section h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); text-align: center; margin-bottom: 34px; line-height: var(--mr-lh-h2); }
-        .faq-list { max-width: var(--mr-measure-faq); margin: 0 auto; }
-        .faq-item { border-bottom: 1px solid #222; padding: 22px 0; }
-        .faq-item h3 { color: var(--gold); font-size: var(--mr-fs-h3); font-weight: 600; margin-bottom: 10px; line-height: var(--mr-lh-h3); }
-        .faq-item p { color: #bdbdbd; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
-
-        /* Footer (Unified) */
-        .master-footer { background: #050505; padding: 90px 0 36px; border-top: 1px solid var(--gold); }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 54px; margin-bottom: 56px; }
-        .footer-brand img { height: 55px; margin-bottom: 24px; display: block; }
-        .footer-brand p { color: #777; font-size: 0.88rem; line-height: 1.8; max-width: 380px; }
-        .footer-head { color: var(--gold); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 26px; font-weight: 700; }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 14px; }
-        .footer-links a { color: #888; font-size: 0.9rem; }
-        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
-        .copyright-center { text-align: center; border-top: 1px solid #222; padding-top: 28px; color: #777; font-size: 0.8rem; letter-spacing: 1px; }
-
-        .wa-float { position: fixed; bottom: 30px; left: 30px; width: 62px; height: 62px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
-        .wa-float:hover { transform: scale(1.08); }
-
-        a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-
-        @media (max-width: 992px) {
-            .hero-split, .tour-grid { grid-template-columns: 1fr; gap: 32px; }
-            .booking-sidebar { position: static; }
-            .optional-grid { grid-template-columns: 1fr; }
-            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 768px) {
-            .facts-strip { grid-template-columns: 1fr; }
-            .site-card, .info-panel, .booking-sidebar { padding: 24px 20px; }
-            .footer-grid { grid-template-columns: 1fr; text-align: center; }
-            .footer-brand img { margin: 0 auto 20px; }
-            .footer-brand p { margin: 0 auto; }
-            .wa-float { bottom: 20px; left: 20px; width: 56px; height: 56px; }
-        }
-        @media (max-width: 480px) {
-            .gallery-grid { grid-template-columns: 1fr; }
-        }
+        body { background: #0F0F0F; color: #FFFFFF; overflow-x: clip; }
+        a { color: #C5A059; text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #FFFFFF; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #C5A059; outline-offset: 3px; }
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
-
-        /* NMEC page additions */
-        .info-panel h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin: 20px 0 12px; line-height: var(--mr-lh-card); }
-        .cross-list li::before { content: "✕"; color: #8a8a8a; }
-        .site-media.media-portrait img { max-width: 420px; aspect-ratio: 3 / 4; }
-        .obj-mid { object-position: center 45%; }
-        /* Booking assurances (shared trust pattern) */
-        p.tb-note { margin: 12px 0 0; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-        .tb-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-        /* GEM page additions */
-        .hero-cta { display: inline-block; width: auto; padding: 16px 30px; margin: 24px 0 0; text-align: center; }
-        .package-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-        .package-card { background: var(--surface); border: 1px solid #242424; border-top: 3px solid var(--gold); border-radius: 4px; padding: 26px 24px; min-width: 0; display: flex; flex-direction: column; }
-        .package-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .package-card p { color: #c4c4c4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 16px; }
-        .package-card .check-list li { font-size: var(--mr-fs-card-text); }
-        .package-note { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-        .wide-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid #2a2a2a; display: block; margin-top: 18px; }
-        .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-        .related-card { background: var(--surface); border: 1px solid #242424; border-radius: 4px; padding: 22px; min-width: 0; }
-        .related-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .related-card h3 a { color: var(--gold); }
-        .related-card h3 a:hover { color: var(--white); }
-        .related-card p { color: #c4c4c4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 0; }
-        .final-cta { text-align: center; padding: 56px 0 72px; border-top: 1px solid #222; }
-        .final-cta h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); margin-bottom: 14px; line-height: var(--mr-lh-h2); }
-        .final-cta p { color: #c2c2c2; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); max-width: var(--mr-measure); margin: 0 auto 24px; }
-        .final-cta .book-btn { display: inline-block; width: auto; padding: 16px 34px; }
-        .faq-item .internal-link { font-weight: 500; }
-        @media (max-width: 992px) { .related-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 768px) { .package-grid { grid-template-columns: 1fr; } .hero-cta { display: block; } }
-        /* Giza page additions */
-        .activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-        .activity-card { background: var(--surface); border: 1px solid #242424; border-radius: 6px; overflow: hidden; min-width: 0; display: flex; flex-direction: column; }
-        .activity-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-bottom: 1px solid #242424; }
-        .activity-body { padding: 22px; }
-        .activity-tag { display: inline-block; color: var(--gold); font-size: var(--mr-fs-label); letter-spacing: var(--mr-ls-label); text-transform: uppercase; font-weight: 600; border: 1px solid rgba(197, 160, 89, 0.4); border-radius: 3px; padding: 3px 8px; margin-bottom: 10px; }
-        .activity-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .activity-card p { color: #c4c4c4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 0; }
-        .gallery-grid.two-up { grid-template-columns: repeat(2, 1fr); }
-        .gallery-grid.two-up img { aspect-ratio: 4 / 3; }
-        @media (max-width: 768px) { .activity-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 480px) { .gallery-grid.two-up { grid-template-columns: 1fr; } }
-        /* Layover page additions */
-        .hero-img.hero-portrait { aspect-ratio: 3 / 4; max-width: 470px; margin: 0 auto; object-position: center center; }
-        .timeline { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; counter-reset: step; margin: 6px 0 20px; }
-        .timeline li { position: relative; background: var(--surface); border: 1px solid rgba(197, 160, 89, 0.25); border-radius: 4px; padding: 44px 12px 14px; text-align: center; color: #dcdcdc; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); counter-increment: step; min-width: 0; }
-        .timeline li::before { content: counter(step); position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: #0F0F0F; font-weight: 700; font-size: 0.8rem; line-height: 26px; }
-        .timeline li strong { display: block; color: var(--gold); font-size: var(--mr-fs-label); letter-spacing: var(--mr-ls-label); text-transform: uppercase; margin-bottom: 4px; }
-        .option-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-        .option-card { background: var(--surface); border: 1px solid #242424; border-left: 3px solid var(--gold); border-radius: 4px; padding: 22px; min-width: 0; }
-        .option-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .option-card p, .option-card li { color: #c4c4c4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); }
-        .option-card ul { margin: 0 0 10px 18px; }
-        .option-card p { margin-bottom: 10px; }
-        .option-card p:last-child { margin-bottom: 0; }
-        .gallery-grid.brand img { aspect-ratio: 4 / 3; }
-        .booking-list { margin: 0 0 0 20px; color: #d0d0d0; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); columns: 2; column-gap: 32px; }
-        @media (max-width: 992px) { .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 768px) { .option-grid { grid-template-columns: 1fr; } .booking-list { columns: 1; } }
-        @media (max-width: 480px) { .timeline { grid-template-columns: 1fr; } }
     </style>
+    <link rel="stylesheet" href="/components.css?v=4">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
-<body>
+<body class="mr-ds">
 
-<header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
-        <nav class="nav-container" id="nav-container" aria-label="Main">
-            <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/" class="active">Our Tours</a></li>
@@ -607,51 +360,42 @@
                 <li><a href="/blogs/">Travel Guide</a></li>
             </ul>
         </nav>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main id="main-content" class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="https://mmernaguide.info/">Home</a> › <a href="/day-tours/">Day Tours</a> › Cairo Layover Tour
+<main id="main-content" class="mr-container">
+    <nav class="mr-breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://mmernaguide.info/">Home</a> › <a href="/day-tours/">Day Tours</a> › <span aria-current="page">Cairo Layover Tour</span>
     </nav>
 
-    <section class="hero-section">
-        <div class="hero-split">
+    <section class="mr-tour-hero">
+        <div class="mr-hero-split">
             <div>
-                <p class="hero-kicker">Private Sightseeing for Layovers of 10 Hours or More</p>
-                <h1 class="playfair">Private Cairo Layover Tour from Cairo Airport</h1>
-                <p class="hero-lead">Turn a long connection at Cairo International Airport into a private Cairo stopover tour. We meet you with airport Meet &amp; Assist, take you sightseeing with a licensed Egyptologist guide, and return you to the airport at least 3 hours before your onward flight.</p>
-                <p class="hero-sub">Daytime and overnight layovers, private air-conditioned transport, luggage kept in your vehicle, no deposit, and free cancellation.</p>
-                <div class="facts-strip">
-                    <div class="fact-pill">
-                        <span class="fact-label">Minimum Layover</span>
-                        <span class="fact-val">10 hours between your two flights</span>
-                    </div>
-                    <div class="fact-pill">
-                        <span class="fact-label">Airport Return</span>
-                        <span class="fact-val">At least 3 hours before departure</span>
-                    </div>
-                    <div class="fact-pill">
-                        <span class="fact-label">Tour Type</span>
-                        <span class="fact-val">100% Private, with Meet &amp; Assist</span>
-                    </div>
-                </div>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20a%20Private%20Cairo%20Layover%20Tour.%20My%20arrival%20and%20onward%20flight%20details%20are%3A" target="_blank" rel="noopener noreferrer" class="book-btn hero-cta">Send Your Flight Details on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <p class="mr-kicker">Private Sightseeing for Layovers of 10 Hours or More</p>
+                <h1 class="mr-hero-title">Private Cairo Layover Tour from Cairo Airport</h1>
+                <p class="mr-hero-lead">Turn a long connection at Cairo International Airport into a private Cairo stopover tour. We meet you with airport Meet &amp; Assist, take you sightseeing with a licensed Egyptologist guide, and return you to the airport at least 3 hours before your onward flight.</p>
+                <p class="mr-hero-sub">Daytime and overnight layovers, private air-conditioned transport, luggage kept in your vehicle, no deposit, and free cancellation.</p>
+                <ul class="mr-facts" role="list" aria-label="Quick tour information">
+                    <li class="mr-fact"><span class="mr-fact-label">Minimum Layover</span><span class="mr-fact-value">10 hours between your two flights</span></li>
+                    <li class="mr-fact"><span class="mr-fact-label">Airport Return</span><span class="mr-fact-value">At least 3 hours before departure</span></li>
+                    <li class="mr-fact"><span class="mr-fact-label">Tour Type</span><span class="mr-fact-value">100% Private, with Meet &amp; Assist</span></li>
+                </ul>
+                <div class="mr-hero-cta"><a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20a%20Private%20Cairo%20Layover%20Tour.%20My%20arrival%20and%20onward%20flight%20details%20are%3A" target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Send Your Flight Details on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></div>
             </div>
-            <figure class="hero-media">
-                <img src="/cairo-international-airport-tour-group.webp" alt="A group of travelers with their luggage beside the golden Welcome to Egypt statue at Cairo International Airport." width="1200" height="1600" fetchpriority="high" decoding="async" class="hero-img hero-portrait">
+            <figure class="mr-hero-media mr-hero-media-portrait">
+                <img src="/cairo-international-airport-tour-group.webp" alt="A group of travelers with their luggage beside the golden Welcome to Egypt statue at Cairo International Airport." width="1200" height="1600" fetchpriority="high" decoding="async">
             </figure>
         </div>
     </section>
 
-    <div class="tour-grid">
-        <div class="content-col">
-            <section class="section-block" aria-labelledby="overview-heading">
+    <div class="mr-tour-layout">
+        <div class="mr-tour-content">
+            <section class="mr-tour-section" aria-labelledby="overview-heading">
                 <h2 id="overview-heading">Tour Overview</h2>
                 <p>Our Cairo airport layover tour is a completely private, customizable sightseeing experience for travelers connecting through Cairo International Airport. The one thing every layover traveler worries about is getting back in time, so every itinerary is planned backwards from your onward flight.</p>
-                <div class="info-panel">
-                    <ul class="check-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li><span><strong>Airport Meet &amp; Assist</strong> inside Cairo International Airport during arrival procedures.</span></li>
                         <li><span><strong>Private airport pickup and return</strong> in an air-conditioned vehicle, with your luggage kept on board.</span></li>
                         <li><span><strong>Licensed Egyptologist guide</strong> for your group only.</span></li>
@@ -662,12 +406,12 @@
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="minimum-heading">
+            <section class="mr-tour-section" aria-labelledby="minimum-heading">
                 <h2 id="minimum-heading">Minimum Layover Requirement</h2>
                 <p>The minimum scheduled layover is <strong>10 hours</strong> between your arrival and departure flights. This is the total layover, not the length of the sightseeing tour. You must also be back at Cairo International Airport <strong>at least 3 hours before your onward flight departure</strong>.</p>
                 <p>That means a 10-hour layover does not give you 10 hours of sightseeing. Your actual sightseeing time depends on:</p>
-                <div class="info-panel">
-                    <ul class="check-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li>Your actual flight arrival time.</li>
                         <li>Immigration and airport procedures, including visa requirements and baggage collection.</li>
                         <li>Traffic conditions in Cairo and Giza.</li>
@@ -675,12 +419,12 @@
                         <li>Departure terminal requirements and the time needed to return to the airport.</li>
                     </ul>
                 </div>
-                <p style="margin-top: 16px;">Longer layovers allow more extensive sightseeing. We review your flight times before booking and recommend an itinerary that fits, rather than promising one that may not. Staying in Cairo for two days instead? Our <a href="/itinerary-2-tours/" class="internal-link">2-Tour Cairo itinerary</a> lets you choose two private day tours.</p>
+                <p style="margin-top: 16px;">Longer layovers allow more extensive sightseeing. We review your flight times before booking and recommend an itinerary that fits, rather than promising one that may not. Staying in Cairo for two days instead? Our <a href="/itinerary-2-tours/" class="internal-link mr-link">2-Tour Cairo itinerary</a> lets you choose two private day tours.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="how-heading">
+            <section class="mr-tour-section" aria-labelledby="how-heading">
                 <h2 id="how-heading">How the Airport Layover Tour Works</h2>
-                <ol class="timeline" aria-label="Layover tour timeline">
+                <ol class="mr-timeline" aria-label="Layover tour timeline">
                     <li><strong>Arrival</strong>Your flight lands at Cairo International Airport.</li>
                     <li><strong>Meet &amp; Assist</strong>Assistance with arrival procedures inside the airport.</li>
                     <li><strong>Airport Exit</strong>Your guide and driver meet you outside arrivals.</li>
@@ -690,11 +434,11 @@
                 <p>Once you leave the arrivals area, your luggage goes into the private vehicle and your guide takes you straight to your chosen sights. Your guide keeps an eye on the time throughout the day and starts the return journey early enough to reach the airport at least 3 hours before your onward flight.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="planning-heading">
+            <section class="mr-tour-section" aria-labelledby="planning-heading">
                 <h2 id="planning-heading">How We Plan Sightseeing Around Your Flights</h2>
                 <p>Every layover plan starts from your <strong>onward departure time</strong> and works backwards:</p>
-                <div class="info-panel">
-                    <ul class="check-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li><span><strong>Your return time comes first.</strong> We fix the time you must be back at Cairo International Airport, at least 3 hours before your onward flight.</span></li>
                         <li><span><strong>We allow for the journey back.</strong> Traffic in Cairo and Giza varies by time of day, so the drive back to the airport is planned with a margin, not at its quickest.</span></li>
                         <li><span><strong>We allow for arrival procedures.</strong> Immigration, any visa requirements and baggage collection take time before sightseeing can begin.</span></li>
@@ -704,20 +448,20 @@
                 <p style="margin-top: 16px;">If your layover is too short for the sights you want, we will tell you before you book and suggest a closer option instead.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="assist-heading">
+            <section class="mr-tour-section" aria-labelledby="assist-heading">
                 <h2 id="assist-heading">Airport Meet &amp; Assist</h2>
                 <p>Cairo airport Meet &amp; Assist is included in both tour packages. An airport assistance representative helps you inside Cairo International Airport during your arrival procedures. With Meet &amp; Assist, arrival processing typically takes about 30–45 minutes, subject to airport conditions and official procedures.</p>
                 <p>Your private driver and licensed tour guide wait for you outside the arrivals area after you complete the airport procedures. They do not enter restricted airport areas.</p>
                 <p><strong>Pickup and return in short:</strong> after Meet &amp; Assist, your guide and driver meet you outside arrivals, load your luggage into your private vehicle, and stay with you throughout the tour. At the end, they drive you back to Cairo International Airport and drop you at the appropriate departure terminal for your onward flight. Airline check-in, security and other airport formalities are then completed by you.</p>
-                <figure class="site-media">
+                <figure class="mr-attraction-media">
                     <img src="/private-transportation-egypt.webp" alt="White private minivan with the Egyptian Tour Guide Merna and Rania logo parked in front of Cairo International Airport" width="1483" height="1536" loading="lazy" decoding="async" style="aspect-ratio: 4 / 3; object-position: center 60%;">
                 </figure>
             </section>
 
-            <section class="section-block" aria-labelledby="visa-heading">
+            <section class="mr-tour-section" aria-labelledby="visa-heading">
                 <h2 id="visa-heading">Visa Requirements &amp; Optional Fast Track</h2>
-                <div class="info-panel">
-                    <ul class="check-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li><span><strong>Entry eligibility:</strong> you must be legally eligible to enter Egypt before leaving the airport for sightseeing.</span></li>
                         <li><span><strong>Visa on Arrival:</strong> Meet &amp; Assist can help eligible travelers obtain a Visa on Arrival. Eligibility depends on your nationality and applicable Egyptian entry regulations.</span></li>
                         <li><span><strong>Visa charges:</strong> visa charges are separate from the tour package. We can confirm the applicable arrangements and costs before you book.</span></li>
@@ -726,12 +470,12 @@
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="itineraries-heading">
+            <section class="mr-tour-section" aria-labelledby="itineraries-heading">
                 <h2 id="itineraries-heading">Flexible Daytime Layover Itineraries</h2>
                 <p>Choose one of these options for your Cairo transit tour, or ask us to combine elements when your layover allows. Each is a flexible option, not a fixed program.</p>
-                <div class="option-grid">
-                    <article class="option-card">
-                        <h3>Option A: Giza Pyramids &amp; Great Sphinx</h3>
+                <div class="mr-option-grid mr-option-grid-2">
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option A: Giza Pyramids &amp; Great Sphinx</h3>
                         <p>The most popular Cairo pyramids tour from the airport. Explore the Giza Plateau with a licensed Egyptologist:</p>
                         <ul>
                             <li>Great Pyramid of Khufu</li>
@@ -739,10 +483,10 @@
                             <li>Panoramic viewpoint</li>
                             <li>Great Sphinx and Valley Temple</li>
                         </ul>
-                        <p>Entering the Great Pyramid is optional and requires a separate ticket. See our <a href="/giza-pyramids-sphinx-private-tour/" class="internal-link">Giza Pyramids &amp; Sphinx private tour</a>.</p>
+                        <p>Entering the Great Pyramid is optional and requires a separate ticket. See our <a href="/giza-pyramids-sphinx-private-tour/" class="internal-link mr-link">Giza Pyramids &amp; Sphinx private tour</a>.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Option B: Grand Egyptian Museum</h3>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option B: Grand Egyptian Museum</h3>
                         <p>A Grand Egyptian Museum layover tour, planned around your available time, opening hours, and accessible exhibitions:</p>
                         <ul>
                             <li>Grand Hall and the colossal statue of Ramesses II</li>
@@ -750,32 +494,32 @@
                             <li>Tutankhamun collection</li>
                             <li>Khufu Boats Museum</li>
                         </ul>
-                        <p>Access to every exhibition cannot be guaranteed during a short layover. See our <a href="/grand-egyptian-museum-private-tour/" class="internal-link">Grand Egyptian Museum private tour</a>.</p>
+                        <p>Access to every exhibition cannot be guaranteed during a short layover. See our <a href="/grand-egyptian-museum-private-tour/" class="internal-link mr-link">Grand Egyptian Museum private tour</a>.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Option C: Giza Pyramids &amp; Grand Egyptian Museum</h3>
-                        <p>Combine the Giza Plateau and the Grand Egyptian Museum when your layover length, traffic, and opening hours allow. This combination is not suitable for every 10-hour layover, and we will tell you honestly if your schedule is too tight. See our <a href="/giza-gem/" class="internal-link">Giza Pyramids &amp; GEM tour</a>.</p>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option C: Giza Pyramids &amp; Grand Egyptian Museum</h3>
+                        <p>Combine the Giza Plateau and the Grand Egyptian Museum when your layover length, traffic, and opening hours allow. This combination is not suitable for every 10-hour layover, and we will tell you honestly if your schedule is too tight. See our <a href="/giza-gem/" class="internal-link mr-link">Giza Pyramids &amp; GEM tour</a>.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Option D: Islamic Cairo &amp; Khan El Khalili</h3>
-                        <p>Explore historic Cairo according to your available time and opening hours: historic Islamic architecture, Al-Muizz Street, the Khan El Khalili Bazaar, and selected historic mosques or monuments where feasible. See our <a href="/islamic-coptic-cairo/" class="internal-link">Islamic &amp; Coptic Cairo tour</a> and <a href="/khan-el-khalili-bazaar-tour/" class="internal-link">Khan El Khalili Bazaar tour</a>.</p>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option D: Islamic Cairo &amp; Khan El Khalili</h3>
+                        <p>Explore historic Cairo according to your available time and opening hours: historic Islamic architecture, Al-Muizz Street, the Khan El Khalili Bazaar, and selected historic mosques or monuments where feasible. See our <a href="/islamic-coptic-cairo/" class="internal-link mr-link">Islamic &amp; Coptic Cairo tour</a> and <a href="/khan-el-khalili-bazaar-tour/" class="internal-link mr-link">Khan El Khalili Bazaar tour</a>.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Option E: Coptic Cairo</h3>
-                        <p>Discover Cairo's Christian heritage through selected historic churches and religious sites, subject to opening hours and available time. Learn more on our <a href="/islamic-coptic-cairo/" class="internal-link">Islamic &amp; Coptic Cairo tour</a> page.</p>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option E: Coptic Cairo</h3>
+                        <p>Discover Cairo's Christian heritage through selected historic churches and religious sites, subject to opening hours and available time. Learn more on our <a href="/islamic-coptic-cairo/" class="internal-link mr-link">Islamic &amp; Coptic Cairo tour</a> page.</p>
                     </article>
-                    <article class="option-card">
-                        <h3>Option F: Customized Cairo Layover</h3>
-                        <p>Request a personalized itinerary based on your interests, mobility, flight schedule, and available sightseeing time. The final itinerary is agreed before booking and may be adjusted if operational conditions change. For more ideas, see <a href="/things-to-do-in-cairo/" class="internal-link">things to do in Cairo</a>.</p>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-option">
+                        <h3 class="mr-card-title">Option F: Customized Cairo Layover</h3>
+                        <p>Request a personalized itinerary based on your interests, mobility, flight schedule, and available sightseeing time. The final itinerary is agreed before booking and may be adjusted if operational conditions change. For more ideas, see <a href="/things-to-do-in-cairo/" class="internal-link mr-link">things to do in Cairo</a>.</p>
                     </article>
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="overnight-heading">
+            <section class="mr-tour-section" aria-labelledby="overnight-heading">
                 <h2 id="overnight-heading">Overnight Cairo Layover Tours</h2>
                 <p>An overnight layover in Cairo can still be memorable. When archaeological sites and museums are closed, you can choose evening experiences instead:</p>
-                <div class="info-panel">
-                    <ul class="check-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li><span><strong>Khan El Khalili and Al-Muizz Street:</strong> historic lanes, lantern-lit shops, and traditional coffee houses.</span></li>
                         <li><span><strong>Private Cairo night sightseeing:</strong> a drive through the city with your guide.</span></li>
                         <li><span><strong>Traditional Egyptian dining:</strong> a meal of local dishes of your choice.</span></li>
@@ -783,25 +527,25 @@
                         <li><span><strong>Hotel accommodation or a hotel rest arrangement:</strong> time to rest before your onward flight.</span></li>
                     </ul>
                 </div>
-                <p style="margin-top: 16px;">Dinner cruises, meals, and hotel arrangements are available at additional cost and are not part of the standard tour. Not every attraction operates through the night, and all activities depend on operating hours, availability, traffic, and your onward flight schedule. Prefer a sail before sunset? See our <a href="/nile-felucca-ride/" class="internal-link">Nile felucca ride in Cairo</a>.</p>
-                <div class="gallery-grid two-up">
-                    <figure class="gallery-card">
-                        <img src="/Khan-2.webp" alt="Lantern-lit shops and a stone archway in the Khan El Khalili Bazaar in Cairo" width="640" height="639" loading="lazy" decoding="async" class="pos-center">
+                <p style="margin-top: 16px;">Dinner cruises, meals, and hotel arrangements are available at additional cost and are not part of the standard tour. Not every attraction operates through the night, and all activities depend on operating hours, availability, traffic, and your onward flight schedule. Prefer a sail before sunset? See our <a href="/nile-felucca-ride/" class="internal-link mr-link">Nile felucca ride in Cairo</a>.</p>
+                <div class="mr-photo-grid mr-photo-grid-2">
+                    <figure class="mr-card mr-photo">
+                        <img src="/Khan-2.webp" alt="Lantern-lit shops and a stone archway in the Khan El Khalili Bazaar in Cairo" width="640" height="639" loading="lazy" decoding="async" class="mr-pos-center">
                     </figure>
-                    <figure class="gallery-card">
-                        <img src="/Nile-Felluca.webp" alt="Group of travelers by the Nile at night with Cairo&#x27;s lights behind them" width="1409" height="960" loading="lazy" decoding="async" class="pos-center">
+                    <figure class="mr-card mr-photo">
+                        <img src="/Nile-Felluca.webp" alt="Group of travelers by the Nile at night with Cairo&#x27;s lights behind them" width="1409" height="960" loading="lazy" decoding="async" class="mr-pos-center">
                     </figure>
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="packages-heading">
+            <section class="mr-tour-section" aria-labelledby="packages-heading">
                 <h2 id="packages-heading">Choose Your Private Layover Package</h2>
                 <p>Both packages are fully private and can be customized around your flight schedule. Contact us for a personalized quotation.</p>
-                <div class="package-grid">
-                    <article class="package-card">
-                        <h3>Full Package</h3>
+                <div class="mr-package-grid">
+                    <article class="mr-card mr-card-accent-top mr-package">
+                        <h3 class="mr-card-title">Full Package</h3>
                         <p>Everything arranged for you, including standard entrance tickets.</p>
-                        <ul class="check-list">
+                        <ul class="mr-check-list">
                             <li>Airport Meet &amp; Assist</li>
                             <li>Private airport pickup</li>
                             <li>Private return to Cairo International Airport</li>
@@ -811,12 +555,12 @@
                             <li>Complimentary bottled water</li>
                             <li>Luggage transportation and storage inside the private vehicle during the tour</li>
                         </ul>
-                        <p class="package-note">Ideal if you prefer a fully arranged layover with standard tickets handled for you.</p>
+                        <p class="mr-package-note">Ideal if you prefer a fully arranged layover with standard tickets handled for you.</p>
                     </article>
-                    <article class="package-card">
-                        <h3>Guide &amp; Transportation</h3>
+                    <article class="mr-card mr-card-accent-top mr-package">
+                        <h3 class="mr-card-title">Guide &amp; Transportation</h3>
                         <p>Your private guide, transport, and airport assistance, with tickets purchased by you.</p>
-                        <ul class="check-list">
+                        <ul class="mr-check-list">
                             <li>Airport Meet &amp; Assist</li>
                             <li>Private airport pickup</li>
                             <li>Private return to Cairo International Airport</li>
@@ -825,12 +569,12 @@
                             <li>Complimentary bottled water</li>
                             <li>Luggage transportation and storage inside the private vehicle during the tour</li>
                         </ul>
-                        <p class="package-note">Entrance tickets are not included in this package. You may purchase official attraction tickets yourself or ask us for help with ticket arrangements.</p>
+                        <p class="mr-package-note">Entrance tickets are not included in this package. You may purchase official attraction tickets yourself or ask us for help with ticket arrangements.</p>
                     </article>
                 </div>
-                <div class="info-panel" style="margin-top: 18px;">
+                <div class="mr-card mr-card-accent mr-card-pad" style="margin-top: 18px;">
                     <h3 style="margin-top: 0;">Not Included in Either Package</h3>
-                    <ul class="check-list cross-list">
+                    <ul class="mr-cross-list">
                         <li>Egypt entry visa and related visa service charges.</li>
                         <li>Optional Fast Track.</li>
                         <li>Meals.</li>
@@ -842,20 +586,20 @@
                         <li>Personal expenses.</li>
                         <li>Other optional activities outside the agreed package.</li>
                     </ul>
-                    <p class="callout-note">All additional services and costs are agreed with you in advance.</p>
+                    <p class="mr-note mr-note-dark">All additional services and costs are agreed with you in advance.</p>
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="optional-heading">
+            <section class="mr-tour-section" aria-labelledby="optional-heading">
                 <h2 id="optional-heading">Optional Experiences</h2>
                 <p>If your layover leaves enough time, you can add any of these separately charged experiences:</p>
-                <div class="info-panel">
-                    <ul class="check-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li>Breakfast or lunch overlooking the Giza Pyramids.</li>
                         <li>Traditional Egyptian food.</li>
                         <li>Camel riding or horse riding.</li>
                         <li>Entering the Great Pyramid of Khufu.</li>
-                        <li><a href="/nile-felucca-ride/" class="internal-link">Nile felucca sailing</a>.</li>
+                        <li><a href="/nile-felucca-ride/" class="internal-link mr-link">Nile felucca sailing</a>.</li>
                         <li>A Nile dinner cruise.</li>
                         <li>Optional shopping, which is never compulsory.</li>
                     </ul>
@@ -863,10 +607,10 @@
                 <p style="margin-top: 16px;">Optional experiences are only added when they do not compromise your airport return schedule.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="transport-heading">
+            <section class="mr-tour-section" aria-labelledby="transport-heading">
                 <h2 id="transport-heading">Private Transportation &amp; Luggage</h2>
-                <div class="info-panel">
-                    <ul class="check-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li>All layover tours use private air-conditioned vehicles, and you never share transportation with unrelated travelers.</li>
                         <li>The vehicle size is selected according to the number of guests and their luggage.</li>
                         <li>Your luggage can remain inside the private vehicle during sightseeing, with no additional luggage storage charge.</li>
@@ -874,75 +618,75 @@
                         <li>All passenger seats have seat belts. Child car seats are available by prior arrangement, subject to availability, at an additional charge.</li>
                     </ul>
                 </div>
-                <p style="margin-top: 16px;">Learn more about our <a href="/transportation/" class="internal-link">private transportation and Cairo airport transfers</a>.</p>
+                <p style="margin-top: 16px;">Learn more about our <a href="/transportation/" class="internal-link mr-link">private transportation and Cairo airport transfers</a>.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="delay-heading">
+            <section class="mr-tour-section" aria-labelledby="delay-heading">
                 <h2 id="delay-heading">Flight Delays &amp; Cancellation Policy</h2>
-                <div class="info-panel">
-                    <ul class="policy-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li><span>We monitor your incoming flight and adjust pickup arrangements to your actual arrival.</span></li>
                         <li><span>We wait for delayed arrivals without additional waiting charges.</span></li>
                         <li><span>We modify or shorten the sightseeing itinerary when necessary.</span></li>
                         <li><span>If a flight delay leaves insufficient time to operate the tour responsibly, you can cancel free of charge.</span></li>
                         <li><span>Returning you to the airport at least 3 hours before your onward flight always comes first.</span></li>
                     </ul>
-                    <p style="margin-top: 14px; font-size: 0.92rem; color: #bdbdbd;">Our general policy also applies: no deposit is required, and cancellation is free, including cancellations less than 48 hours before the tour. We kindly ask for 48 hours' notice whenever possible. See our <a href="/process-policies/" class="internal-link">Booking Process &amp; Tour Policies</a>.</p>
+                    <p style="margin-top: 14px; font-size: 0.92rem; color: #bdbdbd;">Our general policy also applies: no deposit is required, and cancellation is free, including cancellations less than 48 hours before the tour. We kindly ask for 48 hours' notice whenever possible. See our <a href="/process-policies/" class="internal-link mr-link">Booking Process &amp; Tour Policies</a>.</p>
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="guides-heading">
+            <section class="mr-tour-section" aria-labelledby="guides-heading">
                 <h2 id="guides-heading">Licensed Guides &amp; Languages</h2>
-                <p>Every layover tour is completely private and accompanied by a licensed professional tour guide. You can request Merna or Rania personally, subject to availability, and we also work with a team of 32 licensed male and female tour guides. If you prefer a female guide, read about our <a href="/female-tour-guides-egypt/" class="internal-link">female tour guides in Egypt</a>.</p>
+                <p>Every layover tour is completely private and accompanied by a licensed professional tour guide. You can request Merna or Rania personally, subject to availability, and we also work with a team of 32 licensed male and female tour guides. If you prefer a female guide, read about our <a href="/female-tour-guides-egypt/" class="internal-link mr-link">female tour guides in Egypt</a>.</p>
                 <p>Available languages include English, Arabic, Chinese, Italian, Japanese, French, German, Spanish, and Greek. Guide and language availability is confirmed for your requested date.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="families-heading">
+            <section class="mr-tour-section" aria-labelledby="families-heading">
                 <h2 id="families-heading">Families, Seniors &amp; Accessibility</h2>
-                <p>The itinerary can be adapted for families with children, solo travelers, couples, senior travelers, and guests with mobility requirements. Guides can tailor historical explanations for children and adjust the pace of the tour. Wheelchair arrangements may be requested, subject to availability and the accessibility of the selected attractions, which varies between sites. The airport return deadline remains the same for every customized itinerary. Traveling with children? See our <a href="/family-private-tours-egypt/" class="internal-link">family-friendly private tours</a>.</p>
+                <p>The itinerary can be adapted for families with children, solo travelers, couples, senior travelers, and guests with mobility requirements. Guides can tailor historical explanations for children and adjust the pace of the tour. Wheelchair arrangements may be requested, subject to availability and the accessibility of the selected attractions, which varies between sites. The airport return deadline remains the same for every customized itinerary. Traveling with children? See our <a href="/family-private-tours-egypt/" class="internal-link mr-link">family-friendly private tours</a>.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="why-heading">
+            <section class="mr-tour-section" aria-labelledby="why-heading">
                 <h2 id="why-heading">Why Choose Egyptian Tour Guide – Merna &amp; Rania?</h2>
-                <div class="info-panel">
-                    <ul class="policy-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li><span><strong>Direct Booking:</strong> Plan your layover directly with the local tour provider.</span></li>
                         <li><span><strong>Flight-First Planning:</strong> Every itinerary is built around your onward departure.</span></li>
                         <li><span><strong>No Deposit Required:</strong> Pay in cash when meeting your guide or by bank transfer in <strong>USD, EUR, or EGP</strong>.</span></li>
                         <li><span><strong>Free Cancellation:</strong> Including cancellations less than 48 hours before the tour.</span></li>
                         <li><span><strong>No Forced Shopping:</strong> Shopping stops happen only if you ask for them.</span></li>
                     </ul>
-                    <p style="margin-top: 14px; font-size: 0.92rem; color: #bdbdbd;">Read what past guests say on our <a href="/egypt-tour-reviews/" class="internal-link">tour reviews page</a>, or browse all <a href="/day-tours/" class="internal-link">private day tours</a>.</p>
+                    <p style="margin-top: 14px; font-size: 0.92rem; color: #bdbdbd;">Read what past guests say on our <a href="/egypt-tour-reviews/" class="internal-link mr-link">tour reviews page</a>, or browse all <a href="/day-tours/" class="internal-link mr-link">private day tours</a>.</p>
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="gallery-heading">
+            <section class="mr-tour-section" aria-labelledby="gallery-heading">
                 <h2 id="gallery-heading">Real Guests with Our Company Sign in Cairo &amp; Giza</h2>
                 <p>Photos from our private tours around Cairo and Giza, the same sights you can visit during a layover.</p>
-                <div class="gallery-grid brand">
-                    <figure class="gallery-card">
-                        <img src="/giza-pyramids-private-tour-guests.webp" alt="Four guests holding the Egyptian Tour Guide sign with the Giza Pyramids behind them" width="739" height="420" loading="lazy" decoding="async" class="pos-center">
+                <div class="mr-photo-grid mr-photo-grid-wide">
+                    <figure class="mr-card mr-photo">
+                        <img src="/giza-pyramids-private-tour-guests.webp" alt="Four guests holding the Egyptian Tour Guide sign with the Giza Pyramids behind them" width="739" height="420" loading="lazy" decoding="async" class="mr-pos-center">
                     </figure>
-                    <figure class="gallery-card">
-                        <img src="/three-women-smiling-giza-sphinx-pyramid.webp" alt="Licensed tour guide with two women travelers holding the Egyptian Tour Guide sign in front of the Great Sphinx" width="1600" height="1200" loading="lazy" decoding="async" class="pos-center">
+                    <figure class="mr-card mr-photo">
+                        <img src="/three-women-smiling-giza-sphinx-pyramid.webp" alt="Licensed tour guide with two women travelers holding the Egyptian Tour Guide sign in front of the Great Sphinx" width="1600" height="1200" loading="lazy" decoding="async" class="mr-pos-center">
                     </figure>
-                    <figure class="gallery-card">
+                    <figure class="mr-card mr-photo">
                         <img src="/grand-egyptian-museum-ramses-ii-tour-group.webp" alt="Tour group holding the Egyptian Tour Guide sign beneath the colossal statue of Ramesses II at the Grand Egyptian Museum" width="1200" height="1600" loading="lazy" decoding="async" style="object-position: center 55%;">
                     </figure>
-                    <figure class="gallery-card">
-                        <img src="/grand-egyptian-museum-private-tour-group.webp" alt="Private tour guests holding the Egyptian Tour Guide sign in front of a large kneeling royal statue at the Grand Egyptian Museum" width="1080" height="886" loading="lazy" decoding="async" class="pos-center">
+                    <figure class="mr-card mr-photo">
+                        <img src="/grand-egyptian-museum-private-tour-group.webp" alt="Private tour guests holding the Egyptian Tour Guide sign in front of a large kneeling royal statue at the Grand Egyptian Museum" width="1080" height="886" loading="lazy" decoding="async" class="mr-pos-center">
                     </figure>
-                    <figure class="gallery-card">
+                    <figure class="mr-card mr-photo">
                         <img src="/muhammad-ali-mosque-private-tour-guests-company-sign.webp" alt="Two guests holding the Egyptian Tour Guide sign inside the Mosque of Muhammad Ali at the Cairo Citadel" width="1440" height="1920" loading="lazy" decoding="async" style="object-position: center 75%;">
                     </figure>
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="booking-heading">
+            <section class="mr-tour-section" aria-labelledby="booking-heading">
                 <h2 id="booking-heading">Booking Requirements</h2>
                 <p>Advance booking is recommended, but last-minute bookings are accepted, subject to the availability of a guide, a vehicle, and airport assistance services. To confirm feasibility and prepare your personalized quotation, please send us:</p>
-                <div class="info-panel">
-                    <ol class="booking-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ol class="mr-columns-list">
                         <li>Arrival date</li>
                         <li>Arrival flight number</li>
                         <li>Scheduled arrival time</li>
@@ -961,176 +705,183 @@
             </section>
         </div>
 
-        <aside>
-            <div class="booking-sidebar">
-                <h2>Request Your Layover Tour Quote</h2>
-                <p>Send us your arrival and onward flight details, and we will confirm what is realistic for your layover. We reply directly 24/7.</p>
-                <ul class="sidebar-highlights">
+        <aside aria-label="Booking">
+            <div class="mr-card mr-card-feature mr-sidebar">
+                <h2 class="mr-sidebar-title">Request Your Layover Tour Quote</h2>
+                <p class="mr-sidebar-text">Send us your arrival and onward flight details, and we will confirm what is realistic for your layover. We reply directly 24/7.</p>
+                <ul class="mr-trust-list mr-sidebar-highlights" role="list" aria-label="Tour highlights">
                     <li>Airport Meet &amp; Assist included</li>
                     <li>Return at least 3 hours before departure</li>
                     <li>No deposit required to reserve</li>
                     <li>Free cancellation (no penalties)</li>
                 </ul>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20a%20Private%20Cairo%20Layover%20Tour.%20My%20arrival%20and%20onward%20flight%20details%20are%3A" target="_blank" rel="noopener noreferrer" class="book-btn">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <a href="/contact/" class="secondary-btn">Contact Us</a>
-                <p class="sidebar-note">Every quote is tailored to your flights with no obligation.</p>
-                <p class="tb-note">Standard private tour terms. <a href="/process-policies/">Booking policies</a></p>
+                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20a%20Private%20Cairo%20Layover%20Tour.%20My%20arrival%20and%20onward%20flight%20details%20are%3A" target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary mr-btn-block">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="/contact/" class="mr-btn mr-btn-secondary mr-btn-block">Contact Us</a>
+                <p class="mr-trust-note">Every quote is tailored to your flights with no obligation.</p>
+                <p class="mr-trust-note">Standard private tour terms. <a href="/process-policies/">Booking policies</a></p>
             </div>
         </aside>
     </div>
 
-    <section class="faq-section" aria-labelledby="faq-heading">
-        <h2 id="faq-heading">Cairo Layover Tour FAQ</h2>
-        <div class="faq-list">
-            <div class="faq-item">
+    <section class="mr-faq mr-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="mr-faq-title">Cairo Layover Tour FAQ</h2>
+        <div class="mr-faq-list">
+            <div class="mr-faq-item">
                 <h3>Can I leave Cairo International Airport during a layover?</h3>
                 <p>Yes, if you are legally eligible to enter Egypt and have enough time between flights. You complete arrival procedures, including immigration and any visa requirements, before leaving the airport for your private sightseeing tour.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>What is the minimum layover time required?</h3>
                 <p>We require a scheduled layover of at least 10 hours between your arrival and departure flights. This is the total layover, not the length of the sightseeing tour.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Is a 10-hour layover enough to visit the Giza Pyramids?</h3>
                 <p>Often, yes, but it depends on your actual arrival time, airport procedures, traffic, opening hours, and the need to return to the airport at least 3 hours before departure. We review your flight times before booking and recommend a realistic itinerary.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I visit both the Pyramids and Grand Egyptian Museum during a layover?</h3>
                 <p>Sometimes. Combining both is possible only when the layover length, traffic, and opening hours allow, so it is not suitable for every 10-hour layover. Longer layovers give more flexibility.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>How early will I return to the airport?</h3>
                 <p>We plan every itinerary so that you return to Cairo International Airport at least 3 hours before your onward flight departure.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can you guarantee I will catch my onward flight?</h3>
                 <p>Nobody can control flight schedules, airport procedures or traffic, so we do not make guarantees. What we do is plan every itinerary around your onward flight, return you to Cairo International Airport at least 3 hours before departure, and shorten sightseeing whenever needed to protect that return time.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Which terminal will you take me back to?</h3>
                 <p>Tell us your onward flight number when booking, and we will drop you at the appropriate departure terminal for that flight. Airline check-in and airport formalities are then completed by you.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Is airport Meet &amp; Assist included?</h3>
                 <p>Yes. Airport Meet &amp; Assist is included in both packages and provides assistance inside Cairo International Airport during your arrival procedures.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>How long do airport arrival procedures usually take?</h3>
                 <p>With Meet &amp; Assist, arrival procedures typically take about 30–45 minutes, but this depends on airport conditions and official procedures and cannot be guaranteed.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Is Fast Track available?</h3>
                 <p>Yes. Optional Fast Track assistance is available at an additional charge, subject to availability and applicable airport procedures. It does not exempt you from immigration or security requirements.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Do I need a visa to leave Cairo Airport?</h3>
                 <p>You must be legally eligible to enter Egypt before leaving the airport. Visa requirements depend on your nationality and current Egyptian entry regulations.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can you help me obtain a Visa on Arrival?</h3>
                 <p>Meet &amp; Assist can help eligible travelers obtain a Visa on Arrival. Eligibility depends on nationality, and visa charges are separate from the tour package. We can confirm the applicable arrangements and costs before you book.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>What happens to my luggage during the tour?</h3>
                 <p>Your luggage can stay inside the private vehicle during sightseeing at no additional luggage storage charge. Please tell us how many pieces of luggage you have when booking so we can provide a suitable vehicle.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>What happens if my incoming flight is delayed?</h3>
                 <p>We monitor your incoming flight, adjust the pickup to your actual arrival, and wait without additional waiting charges. If needed, we modify or shorten the itinerary, and if a delay leaves insufficient time to operate the tour responsibly, you can cancel free of charge.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I book an overnight Cairo layover tour?</h3>
                 <p>Yes. When archaeological sites are closed, you can choose evening experiences such as Khan El Khalili, Al-Muizz Street, Cairo night sightseeing, traditional Egyptian dining, or a Nile dinner cruise. Meals, cruises, and hotel arrangements cost extra and depend on operating hours and availability.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Are entrance tickets included?</h3>
                 <p>Standard entrance tickets to the attractions in your agreed itinerary are included in the Full Package. They are not included in the Guide &amp; Transportation package, where you can buy official tickets yourself or ask us for help with ticket arrangements.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I customize my layover itinerary?</h3>
                 <p>Yes. Tell us your interests, mobility needs, and flight schedule, and we will suggest an itinerary that fits your available sightseeing time. The final plan is agreed before booking and may be adjusted if operational conditions change.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Is the tour completely private?</h3>
                 <p>Yes. Every layover tour is completely private, with your own licensed guide and private air-conditioned vehicle. You never share transportation with unrelated travelers.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I request Merna or Rania personally?</h3>
                 <p>Yes, you can request Merna or Rania personally, subject to availability. We also work with a team of 32 licensed male and female tour guides, and guide and language availability is confirmed for your date.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Are layover tours suitable for families and seniors?</h3>
                 <p>Yes. The pace and explanations can be adapted for children, seniors, and guests with mobility needs, and wheelchair arrangements can be requested, subject to availability and the accessibility of the selected attractions. The airport return deadline applies to every itinerary.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I book a last-minute layover tour?</h3>
                 <p>Yes. Advance booking is recommended, but last-minute bookings are accepted, subject to the availability of a guide, a vehicle, and airport assistance services.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Do I need to pay a deposit?</h3>
                 <p>No deposit is required. You pay in cash when meeting your guide or by bank transfer, in USD, EUR, or EGP.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>What is the cancellation policy?</h3>
-                <p>Cancellation is free, including cancellations less than 48 hours before the tour. We kindly ask for 48 hours' notice whenever possible. Full details are on our <a href="/process-policies/" class="internal-link">Booking Process &amp; Tour Policies</a> page.</p>
+                <p>Cancellation is free, including cancellations less than 48 hours before the tour. We kindly ask for 48 hours' notice whenever possible. Full details are on our <a href="/process-policies/" class="internal-link mr-link">Booking Process &amp; Tour Policies</a> page.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>What information do I need to provide when booking?</h3>
                 <p>Please send your arrival date, arrival flight number and scheduled time, onward flight number and scheduled departure time, nationality, number of adults, number and ages of children, number of luggage pieces, preferred guide language, preferred itinerary, and whether you would like optional Fast Track.</p>
             </div>
         </div>
     </section>
 
-    <section class="final-cta" aria-labelledby="final-cta-heading">
+    <section class="mr-final-cta mr-section" aria-labelledby="final-cta-heading">
         <h2 id="final-cta-heading">Plan Your Private Cairo Layover Tour</h2>
         <p>Send us your arrival and onward flight details on WhatsApp, and we will check your layover and prepare a personalized quotation. No deposit is required, and cancellation is free.</p>
-        <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20a%20Private%20Cairo%20Layover%20Tour.%20My%20arrival%20and%20onward%20flight%20details%20are%3A" target="_blank" rel="noopener noreferrer" class="book-btn">Send Your Flight Details on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20a%20Private%20Cairo%20Layover%20Tour.%20My%20arrival%20and%20onward%20flight%20details%20are%3A" target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Send Your Flight Details on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
     </section>
 </main>
 
-<footer class="master-footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" decoding="async">
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
                 <p>Official Licensed Private Tour Guides providing authentic archaeological and cultural experiences across Egypt.</p>
             </div>
             <div>
-                <h2 class="footer-head">Explore</h2>
-                <ul class="footer-links">
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
                     <li><a href="https://mmernaguide.info/">Home Page</a></li>
                     <li><a href="/day-tours/">Daily Private Tours</a></li>
                     <li><a href="/itineraries/">Multi-Day Programs</a></li>
                     <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-head">Planning</h2>
-                <ul class="footer-links">
-                    <li><a href="/about/">Our Story</a></li>
-                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
-                    <li><a href="/process-policies/">Policies</a></li>
-                    <li><a href="/contact/">Contact Us</a></li>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
                     <li><a href="/privacy-policy/">Privacy Policy</a></li>
                     <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-head">Social</h2>
-                <ul class="footer-links">
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
                     <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                     <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                     <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 </ul>
             </div>
         </div>
-        <div class="copyright-center">
+        <div class="mr-footer-bottom">
             © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
         </div>
     </div>
 </footer>
 
-<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
     <img src="/whatsapp-icon.svg" alt="" width="35" height="35" aria-hidden="true">
 </a></aside>
 
@@ -1181,6 +932,7 @@
             });
         })();
     </script>
+<script src="/wa-float.js?v=2" defer></script>
 <script src="/copyright-year.js" defer></script>
 </body>
 </html>
