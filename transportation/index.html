@@ -256,16 +256,18 @@
         .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
         .wa-float:hover { transform: scale(1.1); }
     </style>
+    <link rel="stylesheet" href="/components.css?v=1">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
 
-<body>
+<body class="mr-ds">
 
-<header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
-        <nav class="nav-container" id="nav-container" aria-label="Main">
-            <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/" class="active">Our Tours</a></li>
@@ -275,78 +277,78 @@
                 <li><a href="/blogs/">Travel Guide</a></li>
             </ul>
         </nav>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main id="main-content" class="container">
-    <section class="hero">
+<main id="main-content" class="container mr-container">
+    <section class="hero mr-hero-center">
         <h1 class="playfair gold-text">Private Transportation in Egypt</h1>
         <div class="divider"></div>
         <p class="hero-p">Private air-conditioned vehicles with experienced drivers for airport transfers, full-day sightseeing, and travel between cities. Every booking is private to your group, and the vehicle is chosen to suit your group size and luggage.</p>
     </section>
 
-    <div class="services">
-        <div class="service-box">
+    <div class="services mr-card-grid mr-section-gap">
+        <div class="service-box mr-card mr-card-media">
             <img src="/airport-transfer-cairo.webp" class="img-top" alt="White private car with Egyptian Tour Guide branding outside Cairo International Airport" srcset="/airport-transfer-cairo-600w.webp 600w, /airport-transfer-cairo-800w.webp 800w, /airport-transfer-cairo.webp 1536w" sizes="(max-width: 924px) 92vw, (max-width: 1104px) 850px, (max-width: 1524px) 45vw, 680px" width="1536" height="1367" fetchpriority="high" decoding="async">
-            <div class="service-content">
+            <div class="service-content mr-card-body">
                 <h2>Airport Transfers</h2>
                 <ul>
                     <li>Cairo International Airport arrivals and departures</li>
                     <li>Door-to-door pickup and drop-off at your hotel in Cairo or Giza</li>
                     <li>No extra waiting fees for flight or guest delays</li>
                 </ul>
-                <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20a%20Cairo%20airport%20transfer.%20My%20flight%20date%2C%20time%2C%20and%20number%20of%20passengers%20are%3A" target="_blank" rel="noopener noreferrer" class="book-btn">Request Airport Transfer<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20a%20Cairo%20airport%20transfer.%20My%20flight%20date%2C%20time%2C%20and%20number%20of%20passengers%20are%3A" target="_blank" rel="noopener noreferrer" class="book-btn mr-btn mr-btn-primary">Request Airport Transfer<span class="visually-hidden"> (opens in a new tab)</span></a>
             </div>
         </div>
 
-        <div class="service-box">
+        <div class="service-box mr-card mr-card-media">
             <img src="/private-transportation-egypt.webp" class="img-top" alt="White private tour van with Egyptian Tour Guide branding parked outside Cairo International Airport" width="1483" height="1536" loading="lazy" decoding="async">
-            <div class="service-content">
+            <div class="service-content mr-card-body">
                 <h2>Private Driver (Full Day)</h2>
                 <ul>
                     <li>Within Cairo and Giza, typically 8–10 hours</li>
                     <li>Fuel, road tolls, and parking included</li>
                     <li>Flexible stops, with no extra waiting fees for guest delays</li>
                 </ul>
-                <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20a%20full-day%20private%20driver%20in%20Cairo%20and%20Giza.%20My%20date%2C%20pickup%20area%2C%20and%20number%20of%20passengers%20are%3A" target="_blank" rel="noopener noreferrer" class="book-btn">Hire a Private Driver<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20a%20full-day%20private%20driver%20in%20Cairo%20and%20Giza.%20My%20date%2C%20pickup%20area%2C%20and%20number%20of%20passengers%20are%3A" target="_blank" rel="noopener noreferrer" class="book-btn mr-btn mr-btn-primary">Hire a Private Driver<span class="visually-hidden"> (opens in a new tab)</span></a>
             </div>
         </div>
 
-        <div class="service-box">
+        <div class="service-box mr-card mr-card-media">
             <img src="/Giza-Plateu.webp" alt="Three travelers taking a selfie in front of the Great Sphinx and a pyramid at Giza" width="800" height="600" loading="lazy" decoding="async">
-            <div class="service-content">
+            <div class="service-content mr-card-body">
                 <h2>Intercity Private Rides</h2>
                 <ul>
                     <li>Cairo ↔ Alexandria, the Nile Valley, and other routes</li>
                     <li>Price, inclusions, and schedule quoted for each route</li>
                     <li>Some routes may need security arrangements or permits</li>
                 </ul>
-                <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20a%20private%20intercity%20transfer.%20My%20route%2C%20date%2C%20and%20number%20of%20passengers%20are%3A" target="_blank" rel="noopener noreferrer" class="book-btn">Request a Quote<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20a%20private%20intercity%20transfer.%20My%20route%2C%20date%2C%20and%20number%20of%20passengers%20are%3A" target="_blank" rel="noopener noreferrer" class="book-btn mr-btn mr-btn-primary">Request a Quote<span class="visually-hidden"> (opens in a new tab)</span></a>
             </div>
         </div>
 
-        <div class="service-box">
+        <div class="service-box mr-card mr-card-media">
             <img src="/Alexandria.webp" class="img-low" alt="Two travelers on the Alexandria seafront with the Citadel of Qaitbay in the background" width="960" height="1280" loading="lazy" decoding="async">
-            <div class="service-content">
+            <div class="service-content mr-card-body">
                 <h2>Other Egyptian Airports</h2>
                 <ul>
                     <li>Transfers from Luxor, Aswan, and Borg El Arab airports</li>
                     <li>Door-to-door service to your hotel or address</li>
                     <li>Quoted individually, subject to availability</li>
                 </ul>
-                <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20ask%20about%20a%20private%20airport%20transfer.%20The%20airport%2C%20date%2C%20and%20number%20of%20passengers%20are%3A" target="_blank" rel="noopener noreferrer" class="book-btn">Ask About Availability<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20ask%20about%20a%20private%20airport%20transfer.%20The%20airport%2C%20date%2C%20and%20number%20of%20passengers%20are%3A" target="_blank" rel="noopener noreferrer" class="book-btn mr-btn mr-btn-primary">Ask About Availability<span class="visually-hidden"> (opens in a new tab)</span></a>
             </div>
         </div>
     </div>
 
-    <section class="why-section" aria-labelledby="guide-heading">
+    <section class="why-section mr-section" aria-labelledby="guide-heading">
         <h2 id="guide-heading" class="playfair">Transportation or a Guided Tour?</h2>
-        <p class="why-p">A transportation booking includes a private vehicle and driver. It does not include a licensed tour guide unless one is arranged separately. If you would like expert guiding at the sites, we can add a licensed guide from our team of 32 licensed male and female guides, with nine languages subject to availability, or you can choose one of our <a href="/day-tours/" class="text-link">private day tours</a> or <a href="/itineraries/" class="text-link">multi-day itineraries</a>, which combine guiding and transport. You can also browse <a href="/tours/" class="text-link">all our tours and services</a>. Connecting through Cairo International Airport with a long layover? Our <a href="/cairo-layover-tour/" class="text-link">private layover tour</a> adds airport Meet &amp; Assist and a licensed Egyptologist guide. Staying in Hurghada? See our <a href="/day-trips-from-hurghada/" class="text-link">private trips from Hurghada to Cairo and Luxor</a>.</p>
+        <p class="why-p">A transportation booking includes a private vehicle and driver. It does not include a licensed tour guide unless one is arranged separately. If you would like expert guiding at the sites, we can add a licensed guide from our team of 32 licensed male and female guides, with nine languages subject to availability, or you can choose one of our <a href="/day-tours/" class="text-link mr-link">private day tours</a> or <a href="/itineraries/" class="text-link mr-link">multi-day itineraries</a>, which combine guiding and transport. You can also browse <a href="/tours/" class="text-link mr-link">all our tours and services</a>. Connecting through Cairo International Airport with a long layover? Our <a href="/cairo-layover-tour/" class="text-link mr-link">private layover tour</a> adds airport Meet &amp; Assist and a licensed Egyptologist guide. Staying in Hurghada? See our <a href="/day-trips-from-hurghada/" class="text-link mr-link">private trips from Hurghada to Cairo and Luxor</a>.</p>
         <p class="why-p">In short: choose <strong>transportation only</strong> if you need to get from one place to another, such as an airport, hotel, restaurant or another city, or if you prefer to explore sites at your own pace. Choose a <strong>guided tour</strong> if you want a licensed guide to explain the sites, plan the route and manage timings with you. Your driver handles the driving and pickup times; explanations at historical sites are given only by a licensed guide.</p>
     </section>
 
-    <section class="why-section" aria-labelledby="how-heading">
+    <section class="why-section mr-section" aria-labelledby="how-heading">
         <h2 id="how-heading" class="playfair">How Our Private Transportation Works</h2>
         <p class="why-p">Every transfer is private to your group, with no shared rides. Our vehicles include HiAce vans and private cars, matched to your group size and luggage.</p>
         <h3>Within Cairo &amp; Giza</h3>
@@ -355,7 +357,7 @@
         <p class="why-p">Transfers between Egyptian cities and governorates are arranged individually. Prices, inclusions, and schedules depend on the route and travel requirements, and the Cairo and Giza terms above do not automatically apply. Some journeys involving foreign visitors may require additional security arrangements or permits. We will clarify the applicable arrangements before confirming your booking.</p>
     </section>
 
-    <section class="why-section" aria-labelledby="vehicle-heading">
+    <section class="why-section mr-section" aria-labelledby="vehicle-heading">
         <h2 id="vehicle-heading" class="playfair">Choosing the Right Vehicle</h2>
         <p class="why-p">We recommend a vehicle based on both your number of guests and your luggage, and confirm the vehicle type in your quotation. As a general guide:</p>
         <ul class="quote-list">
@@ -368,7 +370,7 @@
         <p class="why-p">Luggage needs space too, so we may recommend a larger vehicle than your group size alone suggests. Please mention large suitcases, extra luggage or mobility equipment when you request a quote. All vehicles are air-conditioned and have seat belts.</p>
     </section>
 
-    <section class="why-section" aria-labelledby="premium-heading">
+    <section class="why-section mr-section" aria-labelledby="premium-heading">
         <h2 id="premium-heading" class="playfair">Premium Mercedes-Benz Transportation</h2>
         <p class="why-p">For travellers who prefer a premium vehicle, Mercedes-Benz cars and vans are available on request:</p>
         <ul class="quote-list">
@@ -378,11 +380,11 @@
         </ul>
         <p class="why-p">Premium vehicles are subject to availability and are quoted separately from our standard transportation services. We confirm the available vehicle category when we send your quotation; specific models and model years cannot be guaranteed. Please mention that you would like a premium vehicle when you contact us.</p>
         <div class="quote-actions">
-            <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20private%20transportation%20in%20Egypt." target="_blank" rel="noopener noreferrer" class="book-btn">Ask About Premium Vehicles<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20private%20transportation%20in%20Egypt." target="_blank" rel="noopener noreferrer" class="book-btn mr-btn mr-btn-primary">Ask About Premium Vehicles<span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
     </section>
 
-    <section class="why-section" aria-labelledby="pickup-heading">
+    <section class="why-section mr-section" aria-labelledby="pickup-heading">
         <h2 id="pickup-heading" class="playfair">Pickup, Waiting Time &amp; Additional Charges</h2>
         <h3>Pickup and drop-off</h3>
         <p class="why-p">All our transfers are door-to-door: we collect you from your hotel, address or airport and take you directly to your destination. For airport arrivals, please send your flight number and arrival time so your pickup can be planned around your flight.</p>
@@ -394,7 +396,7 @@
         <p class="why-p">Child car seats are available by prior arrangement, subject to availability, at an additional charge. Please request them in advance and tell us the number and ages of the children travelling.</p>
     </section>
 
-    <section class="why-section" aria-labelledby="quote-heading">
+    <section class="why-section mr-section" aria-labelledby="quote-heading">
         <h2 id="quote-heading" class="playfair">How to Request a Quote</h2>
         <p class="why-p">Rates depend on your route, vehicle size, number of passengers, and schedule, so we prepare a personalized quotation that states what is included. Please send us:</p>
         <ul class="quote-list">
@@ -403,32 +405,64 @@
             <li>The number of passengers and pieces of luggage</li>
             <li>Whether you would also like a licensed guide</li>
         </ul>
-        <p class="why-p">Once your booking is confirmed, the agreed price is final, with no hidden fees. No deposit is required under our booking terms, and payment is accepted in EGP, USD, or EUR, by cash or bank transfer. Please read our <a href="/process-policies/" class="text-link">Booking Process &amp; Policies</a> for full terms.</p>
+        <p class="why-p">Once your booking is confirmed, the agreed price is final, with no hidden fees. No deposit is required under our booking terms, and payment is accepted in EGP, USD, or EUR, by cash or bank transfer. Please read our <a href="/process-policies/" class="text-link mr-link">Booking Process &amp; Policies</a> for full terms.</p>
         <div class="quote-actions">
-            <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20private%20transportation%20in%20Egypt." target="_blank" rel="noopener noreferrer" class="book-btn">Request a Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-            <a href="/contact/" class="text-link">Other ways to contact us</a>
+            <a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27d%20like%20a%20quote%20for%20private%20transportation%20in%20Egypt." target="_blank" rel="noopener noreferrer" class="book-btn mr-btn mr-btn-primary">Request a Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a href="/contact/" class="text-link mr-link">Other ways to contact us</a>
         </div>
     </section>
 </main>
 
-<footer class="master-footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="90" height="60" decoding="async">
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
                 <p>Official Licensed Private Tour Guides. Dedicated to providing secure and private archaeological experiences across Egypt.</p>
             </div>
-            <div><h2 class="footer-head">Navigate</h2><ul class="footer-links"><li><a href="https://mmernaguide.info/">Home</a></li><li><a href="/day-tours/">Day Tours</a></li><li><a href="/itineraries/">Itineraries</a></li><li><a href="/contact/">Contact Us</a></li></ul></div>
-            <div><h2 class="footer-head">Direct Contact</h2><ul class="footer-links"><li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li><li><a href="https://wa.me/201029545765">WhatsApp Support</a></li><li><a href="/process-policies/">Booking Process</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li></ul></div>
-            <div><h2 class="footer-head">Social</h2><ul class="footer-links"><li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul></div>
+            <div>
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://mmernaguide.info/">Home Page</a></li>
+                    <li><a href="/day-tours/">Daily Private Tours</a></li>
+                    <li><a href="/itineraries/">Multi-Day Programs</a></li>
+                    <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
+                    <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                    <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
         </div>
-        <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 40px; color: #777; font-size: 0.8rem; letter-spacing: 1px;">
-            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA & RANIA. ALL RIGHTS RESERVED.
+        <div class="mr-footer-bottom">
+            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
         </div>
     </div>
 </footer>
 
-<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27m%20visiting%20Egypt%20and%20interested%20in%20your%20private%20transportation%20services." class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765?text=Hello%20Merna%20%26%20Rania%2C%20I%27m%20visiting%20Egypt%20and%20interested%20in%20your%20private%20transportation%20services." class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
     <img src="/whatsapp-icon.svg" alt="" width="35" height="35" aria-hidden="true">
 </a></aside>
 

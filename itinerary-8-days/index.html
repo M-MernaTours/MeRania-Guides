@@ -308,15 +308,17 @@
         }
         .itin-info p.route-note { color: #aaa; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
     </style>
+    <link rel="stylesheet" href="/components.css?v=1">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
-<body>
+<body class="mr-ds">
 
-<header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
-        <nav class="nav-container" id="nav-container" aria-label="Main">
-            <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/" class="active">Our Tours</a></li>
@@ -326,11 +328,11 @@
                 <li><a href="/blogs/">Travel Guide</a></li>
             </ul>
         </nav>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main id="main-content" class="container">
+<main id="main-content" class="container mr-container">
     <div class="breadcrumbs">
         <a href="https://mmernaguide.info/">Home</a> › <a href="/itineraries/">Itineraries</a> › 8-Day Cairo, Luxor & Aswan
     </div>
@@ -346,11 +348,11 @@
         <img src="/luxor-east-bank-carved-temple-columns.webp" alt="Massive papyrus-bundle columns carved with relief scenes in an East Bank temple in Luxor" width="1200" height="1471" loading="lazy" decoding="async">
     </div>
 
-    <div class="itinerary-grid">
+    <div class="itinerary-grid mr-align-start">
         <div class="itinerary-timeline">
             <h2 class="playfair gold-text" style="margin-bottom: 30px;">Your 8-Day Route, Day by Day</h2>
             
-            <div class="day-box">
+            <div class="day-box mr-card mr-card-accent mr-card-pad">
                 <h3>Days 1–3: Giza, Saqqara & Historic Cairo</h3>
                 <ul>
                     <li><span><strong>Arrival:</strong> we pick you up at Cairo airport and take you to your hotel.</span></li>
@@ -360,7 +362,7 @@
                 </ul>
             </div>
 
-            <div class="day-box">
+            <div class="day-box mr-card mr-card-accent mr-card-pad">
                 <h3>Days 4–6: Luxor East & West Banks</h3>
                 <ul>
                     <li><span><strong>Day 4: Karnak and Luxor Temple.</strong> The Karnak temple complex, with its great hypostyle hall, and Luxor Temple, timed for the late-afternoon light when the heat eases. <em>Overnight: Luxor.</em></span></li>
@@ -369,7 +371,7 @@
                 </ul>
             </div>
 
-            <div class="day-box">
+            <div class="day-box mr-card mr-card-accent mr-card-pad">
                 <h3>Days 7–8: Aswan, Abu Simbel & Departure</h3>
                 <ul>
                     <li><span><strong>Day 7: Philae, the High Dam and a felucca sail.</strong> A motorboat to Philae Temple on Agilkia Island and a stop at the Aswan High Dam, followed by a quiet afternoon sail on the Nile by felucca. <em>Overnight: Aswan.</em></span></li>
@@ -409,8 +411,8 @@
                     <li><strong>Your guides:</strong> Merna and Rania personally guide in Cairo and Giza. In Luxor and Aswan, you are guided by other licensed members of our team.</li>
                 </ul>
             </section>
-            <div class="details-grid">
-                <div class="info-card">
+            <div class="details-grid mr-card-grid mr-align-start">
+                <div class="info-card mr-card mr-card-pad">
                     <h4>What Is Included</h4>
                     <ul class="list-style inc">
                         <li>8 Days of Private Guiding (Merna, Rania, or a Licensed Team Guide)</li>
@@ -420,7 +422,7 @@
                         <li>Chilled Bottled Water</li>
                     </ul>
                 </div>
-                <div class="info-card">
+                <div class="info-card mr-card mr-card-pad">
                     <h4>What is Excluded</h4>
                     <ul class="list-style exc">
                         <li>Entrance tickets, unless included in your agreed quotation</li>
@@ -433,10 +435,10 @@
         </div>
 
         <aside>
-            <div class="booking-sidebar">
+            <div class="booking-sidebar mr-card mr-card-feature">
                 <h2 class="playfair gold-text">Plan Your 8-Day Route</h2>
                 <p style="color: #888; margin-top: 15px;">We can run this 8-day route as private guiding and transport only, or help coordinate your hotels, domestic flights, and optional cruise arrangements around your dates.</p>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20request%20a%20private%20quote%20for%20the%208-Day%20Private%20Egypt%20Tour%3A%20Cairo%2C%20Luxor%20%26%20Aswan." target="_blank" rel="noopener noreferrer" class="book-btn" style="margin-top: 30px;">Get 8-Day Offer<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20request%20a%20private%20quote%20for%20the%208-Day%20Private%20Egypt%20Tour%3A%20Cairo%2C%20Luxor%20%26%20Aswan." target="_blank" rel="noopener noreferrer" class="book-btn mr-btn mr-btn-primary mr-btn-block" style="margin-top: 30px;">Get 8-Day Offer<span class="visually-hidden"> (opens in a new tab)</span></a>
                 <div class="tb-split">
                     <p class="tb-head">Private guiding &amp; transport</p>
                     <ul class="tb-list" role="list" aria-label="Private guiding booking assurances">
@@ -459,10 +461,10 @@
 
     <section>
         <h2 class="option-heading">Explore More Egypt Itineraries</h2>
-        <p style="color:#ccc;">If you have five days, explore Cairo and Luxor with our <a href="/itinerary-5-days-cairo-luxor/" class="internal-link">5-Day Cairo & Luxor Tour</a>. Want a shorter Cairo stay or more breathing room in the south? Compare <a href="/itinerary-4-tours/" class="internal-link">The 4-Tour Cairo Package</a>, slow down with our <a href="/itinerary-10-days/" class="internal-link">10-Day Egypt Itinerary</a>, or focus on the river with the <a href="/itinerary-nile-cruise/" class="internal-link">4-Day Nile Cruise with Private Guided Excursions</a>.</p>
+        <p style="color:#ccc;">If you have five days, explore Cairo and Luxor with our <a href="/itinerary-5-days-cairo-luxor/" class="internal-link mr-link">5-Day Cairo & Luxor Tour</a>. Want a shorter Cairo stay or more breathing room in the south? Compare <a href="/itinerary-4-tours/" class="internal-link mr-link">The 4-Tour Cairo Package</a>, slow down with our <a href="/itinerary-10-days/" class="internal-link mr-link">10-Day Egypt Itinerary</a>, or focus on the river with the <a href="/itinerary-nile-cruise/" class="internal-link mr-link">4-Day Nile Cruise with Private Guided Excursions</a>.</p>
     </section>
 
-    <section class="faq-wrap">
+    <section class="faq-wrap mr-section">
         <h2 class="playfair gold-text text-center">Frequently Asked Questions</h2>
         <div class="faq-item">
             <strong>Can we include a Nile Cruise in this 8-day trip?</strong>
@@ -495,47 +497,56 @@
     </section>
 </main>
 
-<footer class="master-footer">
-    <div class="container footer-grid">
-        <div class="footer-col">
-            <div class="footer-brand"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" style="height: 50px; margin-bottom: 25px;" width="75" height="50" decoding="async"></div>
-            <p style="color: #777; font-size: 0.85rem; line-height: 1.8;">Official Licensed Private Tour Guides providing guided archaeological experiences and full trip planning across Egypt.</p>
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
+                <p>Official Licensed Private Tour Guides providing guided archaeological experiences and full trip planning across Egypt.</p>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://mmernaguide.info/">Home Page</a></li>
+                    <li><a href="/day-tours/">Daily Private Tours</a></li>
+                    <li><a href="/itineraries/">Multi-Day Programs</a></li>
+                    <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
+                    <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                    <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Explore</h2>
-            <ul class="footer-links">
-                <li><a href="https://mmernaguide.info/">Home Page</a></li>
-                <li><a href="/day-tours/">Daily Private Tours</a></li>
-                <li><a href="/itineraries/">Multi-Day Programs</a></li>
-                <li><a href="/transportation/">Private Transport</a></li>
-            </ul>
+        <div class="mr-footer-bottom">
+            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
         </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Planning</h2>
-            <ul class="footer-links">
-                <li><a href="/about/">Our Story</a></li>
-                <li><a href="/things-to-do-in-cairo/">Activities</a></li>
-                <li><a href="/process-policies/">Policies</a></li>
-                <li><a href="/contact/">Contact Us</a></li>
-                <li><a href="/privacy-policy/">Privacy Policy</a></li>
-                <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
-            </ul>
-        </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Social</h2>
-            <ul class="footer-links">
-                <li><a href="https://www.facebook.com/mmernaguide">Facebook</a></li>
-                <li><a href="https://www.instagram.com/mmerna.guide/">Instagram</a></li>
-                <li><a href="https://www.tiktok.com/@egyptiantour.guide">TikTok</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="copyright-center">
-        © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA & RANIA. ALL RIGHTS RESERVED.
     </div>
 </footer>
 
-<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)"><img src="/whatsapp-icon.svg" alt="" width="35" aria-hidden="true"></a></aside>
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)"><img src="/whatsapp-icon.svg" alt="" width="35" aria-hidden="true"></a></aside>
 
 <script>
     const hb = document.getElementById('hamburger');
