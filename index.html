@@ -109,313 +109,28 @@
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 600 900; size-adjust: 100.50%; ascent-override: 104.48%; descent-override: 34.83%; line-gap-override: 9.95%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
         @font-face { font-family: 'Playfair Display Fallback'; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold'); font-weight: 100 900; size-adjust: 105.54%; ascent-override: 102.52%; descent-override: 23.78%; line-gap-override: 0.00%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-        :root {
-            --gold: #C5A059;
-            --bg-dark: #0F0F0F;
-            --card-bg: #1A1A1A;
-            --white: #FFFFFF;
-            --text-gray: #B8B8B8;
-            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-
+        /* Page base. Components (header, hero, cards, sidebar, FAQ, footer) come from /components.css */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
-        body { background: var(--bg-dark); color: var(--white); overflow-x: hidden; scroll-behavior: smooth; }
-        .playfair { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
-        .container { max-width: 1400px; margin: 0 auto; width: 92%; }
-        .section-padding { padding: 88px 0; }
-        .text-center { text-align: center; }
-        .gold-text { color: var(--gold); }
-        .section-heading { font-size: var(--mr-fs-h2); margin-bottom: 18px; line-height: var(--mr-lh-h2); }
-        .section-subtitle { color: var(--text-gray); max-width: var(--mr-measure); margin: 0 auto; line-height: var(--mr-lh-body); font-size: var(--mr-fs-body); }
-
-        /* --- Header & Navigation --- */
-        .main-header {
-            background: rgba(15, 15, 15, 0.98);
-            padding: 15px 0;
-            border-bottom: 1px solid rgba(197, 160, 89, 0.1);
-            position: sticky; top: 0; z-index: 2000;
-        }
-        .header-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 55px; width: auto; display: block; }
-
-        .nav-container { flex-grow: 1; display: flex; justify-content: center; }
-        .nav-menu { list-style: none; display: flex; gap: 30px; }
-        .nav-menu a {
-            text-decoration: none; color: var(--white); font-size: 0.75rem;
-            letter-spacing: 2px; text-transform: uppercase; font-weight: 500;
-            transition: var(--transition);
-        }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
-
-        .hamburger { display: none; cursor: pointer; background: none; border: none; z-index: 2200; width: 30px; height: 20px; position: relative; }
-        .hamburger::before { content: ""; position: absolute; top: -12px; bottom: -12px; left: -7px; right: -7px; }   /* 44x44 tap area; icon unchanged */
-        .hamburger span { display: block; width: 100%; height: 2px; background: var(--gold); position: absolute; transition: 0.4s; }
-        .hamburger span:nth-child(1) { top: 0; }
-        .hamburger span:nth-child(2) { top: 9px; }
-        .hamburger span:nth-child(3) { top: 18px; }
-
-        @media (max-width: 992px) {
-            .hamburger { display: block; }
-            .nav-container {
-                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
-                background: #080808; flex-direction: column; justify-content: center;
-                align-items: center; transition: 0.5s; z-index: 2100;
-                display: flex; visibility: hidden;
-            }
-            .nav-container.active { right: 0; visibility: visible; }
-            .nav-menu {
-                flex-direction: column; align-items: center; justify-content: center; gap: 40px;
-                width: 100%; height: auto;
-            }
-            .nav-menu a { font-size: 1.3rem; letter-spacing: 4px; }
-
-            .hamburger.open span:nth-child(1) { transform: rotate(45deg); top: 9px; }
-            .hamburger.open span:nth-child(2) { opacity: 0; }
-            .hamburger.open span:nth-child(3) { transform: rotate(-45deg); top: 9px; }
-        }
-
-        /* --- Slider Section --- */
-        .slider-container { position: relative; width: 100%; height: 85vh; min-height: 520px; overflow: hidden; border-bottom: 1px solid var(--gold); background: #080808; }
-        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; object-fit: cover; }
-        .slide.active { opacity: 1; }
-        .slide-1 { object-position: center 38%; }
-        .slide-2 { object-position: center 35%; }
-        .slide-3 { object-position: center 50%; }
-        .slide-4 { object-position: center 38%; }
-        .slide-5 { object-position: center 28%; }
-
-        .hero-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.58) 55%, rgba(0,0,0,0.72) 100%);
-            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
-            padding: 0 24px; z-index: 2;
-        }
-        .hero-eyebrow { color: var(--gold); letter-spacing: var(--mr-ls-kicker); text-transform: uppercase; font-weight: 600; font-size: var(--mr-fs-label); margin-bottom: 12px; position: relative; isolation: isolate; }
-        /* Soft dark halo behind the eyebrow text only: keeps the gold at 4.5:1 or more on every slide without darkening the photo */
-        .hero-eyebrow::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 6px; background: rgba(0,0,0,0.6); box-shadow: 0 0 14px 10px rgba(0,0,0,0.6); pointer-events: none; }
-        .hero-overlay h1 { font-size: var(--mr-fs-h1-large); color: var(--white); margin: 0 0 16px; max-width: 920px; line-height: var(--mr-lh-h1-large); text-shadow: 2px 2px 12px rgba(0,0,0,0.65); text-wrap: balance; }
-        .hero-subtitle { color: #F0F0F0; max-width: 680px; font-size: var(--mr-fs-lead-hero); line-height: var(--mr-lh-lead); margin-bottom: 28px; text-shadow: 1px 1px 8px rgba(0,0,0,0.65); }
-        /* Booking assurances (shared trust pattern) */
-        .tb-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 24px auto 0; padding: 0; max-width: 760px; }
-        .tb-row li { display: inline-flex; align-items: baseline; gap: 8px; color: #d8d8d8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-        .tb-row li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; }
-        p.tb-scope { margin: 12px auto 0; max-width: 760px; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); text-align: center; }
-        .tb-scope a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-        .hero-trust { margin: 20px auto 0; max-width: 720px; }
-        .hero-trust .tb-row { margin-top: 0; }
-        .hero-trust .tb-row li { color: #F5F5F5; font-weight: 500; text-shadow: 1px 1px 8px rgba(0,0,0,0.7); }
-        .hero-trust .tb-scope { margin-top: 8px; color: #F0F0F0; font-size: var(--mr-fs-small); text-shadow: 1px 1px 8px rgba(0,0,0,0.7); }
-        .hero-trust .tb-scope a { color: #FFFFFF; font-weight: 600; }
-        @media (max-width: 480px) { .hero-trust { margin-top: 14px; } .hero-trust .tb-row { gap: 4px 14px; } .hero-trust .tb-row li { font-size: var(--mr-fs-small); } .hero-trust .tb-scope { margin-top: 6px; font-size: var(--mr-fs-small); } }
-        .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-        .btn-outline {
-            display: inline-block; background: rgba(15, 15, 15, 0.55); color: var(--white); text-decoration: none;
-            padding: 13px 28px; font-size: var(--mr-fs-btn); font-weight: var(--mr-fw-btn); letter-spacing: var(--mr-ls-btn); text-transform: uppercase;
-            border: 1px solid var(--gold); box-shadow: none; -webkit-tap-highlight-color: transparent;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.12s ease; line-height: var(--mr-lh-btn);
-        }
-        .btn-outline:hover { background: var(--gold); color: #0F0F0F; box-shadow: none; }
-
-        .slider-controls {
-            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-            display: flex; align-items: center; gap: 12px; z-index: 3;
-        }
-        .slider-nav-btn {
-            background: rgba(15, 15, 15, 0.72); color: var(--gold); border: 1px solid rgba(197, 160, 89, 0.55);
-            width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem;
-            display: inline-flex; align-items: center; justify-content: center; box-shadow: none; -webkit-tap-highlight-color: transparent;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.12s ease;
-        }
-        .slider-nav-btn:hover { background: var(--gold); color: #0F0F0F; box-shadow: none; }
-        .slider-dots { display: flex; align-items: center; gap: 0; margin: 0 -7px; }
-        /* 24x24 touch target around the same 10px visual dot */
-        .slider-dot {
-            width: 24px; height: 24px; border-radius: 50%; border: 0; background: transparent;
-            cursor: pointer; padding: 0; box-shadow: none; -webkit-tap-highlight-color: transparent;
-            display: inline-flex; align-items: center; justify-content: center;
-        }
-        .slider-dot::before {
-            content: ''; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--gold);
-            background: rgba(15, 15, 15, 0.6); box-sizing: border-box;
-            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.12s ease;
-        }
-        .slider-dot.active::before { background: var(--gold); }
-        .slider-pause-btn { font-size: 0.7rem; letter-spacing: -1px; }
-
-        /* Subtle gold press glow ONLY while actively pressed */
-        .btn-outline:active,
-        .reviews-link-btn:active,
-        .slider-nav-btn:active,
-        .slider-dot:active::before {
-            box-shadow: 0 0 14px rgba(197, 160, 89, 0.55), 0 0 4px rgba(197, 160, 89, 0.35);
-        }
-
-        /* --- TripAdvisor Strip --- */
-        .tripadvisor-strip { display: flex; justify-content: center; align-items: center; width: 100%; padding: 18px 0 6px; }
-        .ta-consent { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 4px 16px; }
-        .ta-consent-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 18px; }
-        .ta-profile-link { color: #C5A059; text-decoration: underline; font-size: 0.95rem; }
-        .ta-profile-link:hover { color: #d8b874; }
-        .ta-load-btn { min-height: 44px; padding: 8px 18px; background: transparent; color: #C5A059; border: 1px solid #C5A059; border-radius: 4px; font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; }
-        .ta-load-btn:hover { background: rgba(197, 160, 89, 0.12); }
-        .ta-load-btn:focus-visible, .ta-profile-link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-        .ta-note { margin: 0; font-size: 0.8rem; color: #aaa; line-height: 1.5; }
-        /* Space for the official badge while it loads, so the content below does not move when it appears */
-        .ta-consent[data-click-load-state="loading"] .TA_rated, .ta-consent[data-click-load-state="loaded"] .TA_rated { min-height: 118px; }
-        .ta-consent .TA_links { list-style: none; margin: 0; padding: 0; }
-
-        /* --- Meet Merna & Rania Intro --- */
-        .intro-section { padding: 72px 0; border-bottom: 1px solid rgba(197, 160, 89, 0.1); }
-        .intro-box { max-width: 860px; margin: 0 auto; text-align: center; }
-        .intro-eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: var(--mr-ls-kicker); font-size: var(--mr-fs-label); font-weight: 600; margin-bottom: 12px; display: block; }
-        .intro-box p { color: var(--text-gray); line-height: var(--mr-lh-body); font-size: var(--mr-fs-body); margin-bottom: 18px; max-width: var(--mr-measure); margin-left: auto; margin-right: auto; }
-        .intro-box p a { color: #e2c588; text-decoration: underline; text-underline-offset: 3px; }
-        .intro-box p a:hover { color: var(--white); }
-        .text-link { color: var(--gold); text-decoration: none; font-weight: var(--mr-fw-btn); font-size: var(--mr-fs-btn); letter-spacing: var(--mr-ls-btn); text-transform: uppercase; display: inline-block; margin-top: 6px; transition: var(--transition); line-height: var(--mr-lh-btn); }
-        .text-link:hover { color: var(--white); }
-
-        /* --- Services Section --- */
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; margin-top: 52px; }
-        .service-item {
-            text-align: center; padding: 44px 28px; transition: var(--transition);
-            text-decoration: none; color: inherit; display: block;
-            background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(197, 160, 89, 0.1);
-        }
-        .service-item:hover { transform: translateY(-8px); background: rgba(197, 160, 89, 0.05); border-color: var(--gold); }
-        .service-icon { font-size: 2.6rem; color: var(--gold); margin-bottom: 18px; display: inline-block; }
-        .service-item h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: var(--mr-fs-card); color: var(--gold); margin-bottom: 14px; line-height: var(--mr-lh-card); }
-        .service-item p { color: var(--text-gray); line-height: var(--mr-lh-card-text); font-size: var(--mr-fs-card-text); }
-
-        /* --- Explore Categories Section --- */
-        .explore-section { background: #121212; border-top: 1px solid rgba(197, 160, 89, 0.1); border-bottom: 1px solid rgba(197, 160, 89, 0.1); }
-        .explore-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 48px; }
-        .explore-card {
-            background: var(--card-bg); border: 1px solid rgba(197, 160, 89, 0.12);
-            padding: 36px 30px; display: flex; flex-direction: column; justify-content: space-between;
-            transition: var(--transition);
-        }
-        .explore-card:hover { border-color: var(--gold); transform: translateY(-5px); }
-        .explore-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: var(--mr-fs-card); color: var(--gold); margin-bottom: 12px; line-height: var(--mr-lh-card); }
-        .explore-card p { color: var(--text-gray); line-height: var(--mr-lh-card-text); font-size: var(--mr-fs-card-text); margin-bottom: 18px; }
-        .explore-card p a { color: #e2c588; text-decoration: underline; text-underline-offset: 3px; }
-        .explore-card p a:hover { color: var(--white); }
-
-        /* --- Why Book Direct Section --- */
-        .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
-        .why-card {
-            background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(197, 160, 89, 0.1);
-            padding: 30px 24px;
-        }
-        .why-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .why-card p { color: var(--text-gray); line-height: var(--mr-lh-card-text); font-size: var(--mr-fs-card-text); }
-
-        /* --- Trust Counter & Linked Reviews --- */
-        .trust-section { background: #080808; border-top: 1px solid rgba(197, 160, 89, 0.1); padding: 76px 0; }
-        .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; text-align: center; align-items: center; }
-        .counter-box { font-size: var(--mr-fs-stat); font-weight: 700; color: var(--gold); line-height: var(--mr-lh-stat); font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
-        .stars { color: #f1c40f; font-size: 1.15rem; margin: 8px 0; }
-        .trust-item p.trust-date { margin-top: 4px; color: #a8a8a8; text-transform: none; letter-spacing: 0; font-size: var(--mr-fs-small); }
-        .trust-item p { color: #a8a8a8; text-transform: uppercase; letter-spacing: var(--mr-ls-label); font-size: var(--mr-fs-label); margin-top: 8px; }
-
-        .reviews-link-btn {
-            display: inline-block; margin-top: 18px; color: var(--gold); text-decoration: none;
-            border: 1px solid var(--gold); padding: 12px 24px; font-size: var(--mr-fs-btn);
-            font-weight: var(--mr-fw-btn); letter-spacing: var(--mr-ls-btn); box-shadow: none; -webkit-tap-highlight-color: transparent;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.12s ease; line-height: var(--mr-lh-btn);
-        }
-        .reviews-link-btn:hover { background: var(--gold); color: #000; box-shadow: none; }
-
-        /* --- Closing CTA Section --- */
-        .closing-cta {
-            background: #121212; border-top: 1px solid rgba(197, 160, 89, 0.12);
-            padding: 72px 0; text-align: center;
-        }
-        .closing-cta p { color: var(--text-gray); max-width: 680px; margin: 0 auto 28px; line-height: var(--mr-lh-body); font-size: var(--mr-fs-body); }
-        .closing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-
-        /* --- Footer Section & MAP FIX --- */
-        .main-footer { background: #050505; padding: 80px 0 30px; border-top: 1px solid var(--gold); }
-        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.5fr; gap: 50px; }
-        .footer-info p { color: #aaa; margin: 20px 0; line-height: 1.7; font-size: 0.9rem; }
-        .footer-list { list-style: none; }
-        .footer-list li { margin-bottom: 12px; color: #ccc; font-size: 0.9rem; }
-        .footer-list a { color: #ccc; text-decoration: none; transition: 0.3s; }
-        .footer-list a:hover { color: var(--gold); padding-left: 5px; }
-
-        /* Map Box Responsive Adjustment */
-        .map-box {
-            width: 100%;
-            max-width: 100%;
-            height: 250px;
-            border: 1px solid var(--gold);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-        .map-box iframe {
-            width: 100% !important;
-            height: 100% !important;
-            border: 0;
-        }
-        .map-consent { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 16px; text-align: center; background: #0b0b0b; }
-        .map-consent p { margin: 0; font-size: var(--mr-fs-small); color: #ccc; line-height: var(--mr-lh-small); }
-        .map-load-btn { min-height: 44px; padding: 10px 22px; background: var(--gold); color: #000; border: 0; border-radius: 4px; font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; }
-        .map-load-btn:hover { background: #d8b874; }
-        .map-load-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-
-        @media (max-width: 992px) {
-            .explore-grid { grid-template-columns: 1fr; }
-            .why-grid { grid-template-columns: repeat(2, 1fr); }
-            .footer-grid, .trust-grid { grid-template-columns: 1fr; text-align: center; }
-            .map-box { height: 200px; }
-        }
-
-        @media (max-width: 768px) {
-            .section-padding { padding: 68px 0; }
-            .slider-container { height: 80vh; min-height: 480px; }
-            .slide-1 { object-position: 55% 40%; }
-            .slide-2 { object-position: 55% 35%; }
-            .slide-3 { object-position: 48% 50%; }
-            .slide-4 { object-position: 52% 40%; }
-            .slide-5 { object-position: 52% 30%; }
-            .why-grid { grid-template-columns: 1fr; }
-            .hero-eyebrow { letter-spacing: 1.5px; font-size: var(--mr-fs-label); }
-            .btn-outline { padding: 12px 22px; font-size: var(--mr-fs-btn); }
-        }
-
-        /* Fixed Buttons */
-        .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
-        .wa-float:hover { transform: scale(1.1); }
-
-        /* Accessibility: visible keyboard focus */
-        a:focus-visible, button:focus-visible {
-            outline: 2px solid var(--gold);
-            outline-offset: 3px;
-        }
-
+        html { overflow-x: clip; scroll-behavior: smooth; }
+        body { background: #0F0F0F; color: #FFFFFF; overflow-x: clip; }
+        a { color: #C5A059; text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #FFFFFF; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #C5A059; outline-offset: 3px; }
         @media (prefers-reduced-motion: reduce) {
-            .slide { transition: none; }
-            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
-        @media (max-width: 480px) { .slider-container { min-height: 640px; } .hero-overlay { padding-bottom: 60px; } }
-        @media (max-width: 480px) and (max-height: 700px) {
-            .hero-overlay { justify-content: flex-start; padding-top: 10px; }
-            .hero-eyebrow { margin-bottom: 8px; }
-            .hero-overlay h1 { margin-bottom: 10px; }
-            .hero-subtitle { margin-bottom: 16px; line-height: 1.55; }
-            .hero-actions { gap: 10px; }
-            .hero-trust { margin-top: 10px; }
-        }
-        @media (max-width: 480px) and (max-height: 600px) { .hero-trust { margin-top: max(10px, calc(100vh - 458px)); } }
     </style>
+    <link rel="stylesheet" href="/components.css?v=7">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
-<body>
+<body class="mr-ds">
 
-    <header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-        <div class="container header-container">
-            <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" decoding="async"></a>
-            <nav class="nav-container" id="nav-container" aria-label="Main">
-                <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/" class="active" aria-current="page">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/">Our Tours</a></li>
@@ -423,53 +138,53 @@
                 <li><a href="/egypt-tour-reviews/">Reviews</a></li>
                 <li><a href="/contact/">Contact</a></li>
                 <li><a href="/blogs/">Travel Guide</a></li>
-                </ul>
-            </nav>
-            <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
-        </div>
-    </header>
+            </ul>
+        </nav>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
+    </div>
+</header>
 
-    <main id="main-content">
-        <section class="slider-container" aria-roledescription="carousel" aria-label="Featured Egypt private tour photographs">
-            <div class="slides">
+    <main id="main-content" class="mr-home">
+        <section class="mr-home-hero" aria-roledescription="carousel" aria-label="Featured Egypt private tour photographs">
+            <div class="mr-home-slides">
                 <img src="/family-tour-great-sphinx-giza-pyramids.webp" class="slide slide-1 active" alt="Family of four smiling in front of the Great Sphinx and a pyramid at Giza during a private tour with Egyptian Tour Guide Merna and Rania" width="824" height="739" loading="eager" fetchpriority="high" decoding="async">
                 <img data-src="/guide-and-family-grand-egyptian-museum-hall.webp" class="slide slide-2" aria-hidden="true" alt="Licensed Egyptian tour guide smiling with a family inside the Grand Egyptian Museum atrium in Giza" width="960" height="541" decoding="async">
                 <img data-src="/travelers-waving-stone-temple-colonnade-egyp.webp" class="slide slide-3" aria-hidden="true" alt="Group of travelers waving between the granite pillars inside the Valley Temple of Khafre at the Giza Plateau" width="958" height="540" decoding="async">
                 <img data-src="/mosque-courtyard-group-selfie-cairo-tour.webp" class="slide slide-4" aria-hidden="true" alt="Tour guide taking a group selfie with travelers in a sunlit historic mosque courtyard in Cairo" width="1440" height="1080" decoding="async">
                 <img data-src="/three-women-smiling-giza-sphinx-pyramid.webp" class="slide slide-5" aria-hidden="true" alt="Licensed tour guide with two women travelers on the Giza Plateau with the Great Sphinx and a pyramid in the background" width="1600" height="1200" decoding="async">
             </div>
-            <div class="hero-overlay">
-                <p class="hero-eyebrow">Licensed Private Egyptologists</p>
-                <h1 class="playfair">Private Egyptian Tour Guides in Cairo &amp; Beyond</h1>
-                <p class="hero-subtitle">Personalized tours across Ancient, Islamic, and Coptic Egypt with Merna &amp; Rania.</p>
-                <div class="hero-actions">
-                    <a href="/tours/" class="btn-outline">Explore Private Tours</a>
-                    <a href="/contact/" class="btn-outline">Plan Your Custom Trip</a>
+            <div class="mr-home-overlay">
+                <p class="mr-kicker mr-home-kicker">Licensed Private Egyptologists</p>
+                <h1 class="mr-hero-title mr-home-title">Private Egyptian Tour Guides in Cairo &amp; Beyond</h1>
+                <p class="mr-hero-lead mr-home-lead">Personalized tours across Ancient, Islamic, and Coptic Egypt with Merna &amp; Rania.</p>
+                <div class="mr-hero-cta mr-home-cta">
+                    <a href="/tours/" class="mr-btn mr-btn-primary">Explore Private Tours</a>
+                    <a href="/contact/" class="mr-btn mr-btn-secondary">Plan Your Custom Trip</a>
                 </div>
-                <div class="hero-trust">
-                    <ul class="tb-row" role="list" aria-label="Private tour booking assurances">
+                <div class="mr-home-trust">
+                    <ul class="mr-trust-row mr-home-trust-row" role="list" aria-label="Private tour booking assurances">
                         <li>No deposit</li>
                         <li>Free cancellation</li>
                         <li>Pay when you meet your guide</li>
                     </ul>
-                    <p class="tb-scope">For standard private tours · Hotels, cruises &amp; flights follow separate terms · <a href="/process-policies/">Booking policies</a></p>
+                    <p class="mr-trust-note mr-home-trust-note">For standard private tours · Hotels, cruises &amp; flights follow separate terms · <a href="/process-policies/">Booking policies</a></p>
                 </div>
             </div>
-            <div class="slider-controls" role="group" aria-label="Hero slideshow controls">
-                <button type="button" class="slider-nav-btn" id="slider-prev" aria-label="Previous slide">&#8249;</button>
-                <div class="slider-dots" role="group" aria-label="Choose hero slide">
-                    <button type="button" class="slider-dot active" data-slide="0" aria-label="Slide 1 of 5" aria-current="true"></button>
-                    <button type="button" class="slider-dot" data-slide="1" aria-label="Slide 2 of 5"></button>
-                    <button type="button" class="slider-dot" data-slide="2" aria-label="Slide 3 of 5"></button>
-                    <button type="button" class="slider-dot" data-slide="3" aria-label="Slide 4 of 5"></button>
-                    <button type="button" class="slider-dot" data-slide="4" aria-label="Slide 5 of 5"></button>
+            <div class="mr-home-controls" role="group" aria-label="Hero slideshow controls">
+                <button type="button" class="mr-home-ctrl" id="slider-prev" aria-label="Previous slide">&#8249;</button>
+                <div class="mr-home-dots" role="group" aria-label="Choose hero slide">
+                    <button type="button" class="slider-dot mr-home-dot active" data-slide="0" aria-label="Slide 1 of 5" aria-current="true"></button>
+                    <button type="button" class="slider-dot mr-home-dot" data-slide="1" aria-label="Slide 2 of 5"></button>
+                    <button type="button" class="slider-dot mr-home-dot" data-slide="2" aria-label="Slide 3 of 5"></button>
+                    <button type="button" class="slider-dot mr-home-dot" data-slide="3" aria-label="Slide 4 of 5"></button>
+                    <button type="button" class="slider-dot mr-home-dot" data-slide="4" aria-label="Slide 5 of 5"></button>
                 </div>
-                <button type="button" class="slider-nav-btn" id="slider-next" aria-label="Next slide">&#8250;</button>
-                <button type="button" class="slider-nav-btn slider-pause-btn" id="slider-pause" aria-label="Pause slideshow">&#10074;&#10074;</button>
+                <button type="button" class="mr-home-ctrl" id="slider-next" aria-label="Next slide">&#8250;</button>
+                <button type="button" class="mr-home-ctrl mr-home-pause" id="slider-pause" aria-label="Pause slideshow">&#10074;&#10074;</button>
             </div>
         </section>
 
-        <aside class="tripadvisor-strip" aria-label="TripAdvisor rating">
+        <aside class="mr-ta-badge" aria-label="TripAdvisor rating">
             <div class="ta-consent" data-click-load data-script-src="https://www.jscache.com/wejs?wtype=rated&amp;uniq=839&amp;locationId=34005106&amp;lang=en_US&amp;display_version=2">
                 <div class="ta-consent-row">
                     <a class="ta-profile-link" target="_blank" rel="noopener noreferrer" href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html">View our TripAdvisor profile<span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -490,187 +205,214 @@
             </div>
         </aside>
 
-        <section class="intro-section">
-            <div class="container">
-                <div class="intro-box">
-                    <span class="intro-eyebrow">Your Guides in Egypt</span>
-                    <h2 class="gold-text playfair section-heading">Meet Merna &amp; Rania</h2>
+        <section class="mr-section mr-home-intro">
+            <div class="mr-container">
+                <div class="mr-home-intro-box">
+                    <span class="mr-kicker mr-home-kicker-block">Your Guides in Egypt</span>
+                    <h2 class="mr-home-heading">Meet Merna &amp; Rania</h2>
                     <p>We are Merna and Rania, two licensed Egyptian Egyptologist tour guides welcoming international travelers from around the world. Rania has over 10 years of guiding experience, while Merna has over 5 years. Every tour we arrange is private, flexible, and tailored to your pace—whether you are traveling solo, as a couple, with family, or in a private group.</p>
                     <p>Alongside us, a team of 32 licensed male and female guides covers destinations across Egypt, with guiding available in nine languages, subject to availability. We help you find a suitable licensed guide for your itinerary and travel dates.</p>
                     <p>Having <a href="/female-tour-guides-egypt/">licensed female guides</a> often offers added comfort and ease for women travelers and <a href="/family-private-tours-egypt/">families</a>, while every guest enjoys clear communication, deep historical context, and genuine local insight.</p>
-                    <a href="/about/" class="text-link">Meet Your Guides →</a>
+                    <a href="/about/" class="mr-home-link">Meet Your Guides →</a>
                 </div>
             </div>
         </section>
 
-        <section class="services-clean section-padding">
-            <div class="container text-center">
-                <h2 class="gold-text playfair section-heading">The Art of Discovery</h2>
-                <p class="section-subtitle">Thoughtfully organized private guiding, comfortable transportation, and custom itineraries built around your interests.</p>
-                <div class="services-grid">
-                    <a href="/about/" class="service-item">
-                        <div class="service-icon" aria-hidden="true">🏺</div>
-                        <h3>Expert Guidance</h3>
-                        <p>Licensed Egyptologists bringing Ancient Egyptian, Islamic, and Coptic history to life alongside living local culture.</p>
+        <section class="mr-section mr-home-band">
+            <div class="mr-container mr-home-center">
+                <h2 class="mr-home-heading">The Art of Discovery</h2>
+                <p class="mr-home-sub">Thoughtfully organized private guiding, comfortable transportation, and custom itineraries built around your interests.</p>
+                <div class="mr-option-grid mr-home-services">
+                    <a href="/about/" class="mr-card mr-card-pad mr-home-service">
+                        <div class="mr-home-icon" aria-hidden="true">🏺</div>
+                        <h3 class="mr-card-title">Expert Guidance</h3>
+                        <p class="mr-card-text">Licensed Egyptologists bringing Ancient Egyptian, Islamic, and Coptic history to life alongside living local culture.</p>
                     </a>
-                    <a href="/transportation/" class="service-item">
-                        <div class="service-icon" aria-hidden="true">🚙</div>
-                        <h3>Private Transport</h3>
-                        <p>Modern, air-conditioned private vehicles and experienced drivers for airport transfers, day trips, and multi-day travel.</p>
+                    <a href="/transportation/" class="mr-card mr-card-pad mr-home-service">
+                        <div class="mr-home-icon" aria-hidden="true">🚙</div>
+                        <h3 class="mr-card-title">Private Transport</h3>
+                        <p class="mr-card-text">Modern, air-conditioned private vehicles and experienced drivers for airport transfers, day trips, and multi-day travel.</p>
                     </a>
-                    <a href="/itineraries/" class="service-item">
-                        <div class="service-icon" aria-hidden="true">📜</div>
-                        <h3>Custom Programs</h3>
-                        <p>Tailor-made itineraries built around your travel dates, interests, and preferred pace across Egypt.</p>
+                    <a href="/itineraries/" class="mr-card mr-card-pad mr-home-service">
+                        <div class="mr-home-icon" aria-hidden="true">📜</div>
+                        <h3 class="mr-card-title">Custom Programs</h3>
+                        <p class="mr-card-text">Tailor-made itineraries built around your travel dates, interests, and preferred pace across Egypt.</p>
                     </a>
                 </div>
             </div>
         </section>
 
-        <section class="explore-section section-padding">
-            <div class="container">
-                <div class="text-center">
-                    <h2 class="gold-text playfair section-heading">Explore Egypt at Your Own Pace</h2>
-                    <p class="section-subtitle">From iconic ancient monuments and major museums to historic neighborhoods, local food, and journeys beyond Cairo.</p>
+        <section class="mr-section mr-home-band mr-home-alt">
+            <div class="mr-container">
+                <div class="mr-home-center">
+                    <h2 class="mr-home-heading">Explore Egypt at Your Own Pace</h2>
+                    <p class="mr-home-sub">From iconic ancient monuments and major museums to historic neighborhoods, local food, and journeys beyond Cairo.</p>
                 </div>
-                <div class="explore-grid">
-                    <div class="explore-card">
+                <div class="mr-home-grid-2">
+                    <div class="mr-card mr-card-pad mr-home-explore">
                         <div>
-                            <h3>Cairo &amp; Beyond Day Tours</h3>
-                            <p>Private guided visits to the <a href="/giza-gem/">Giza Pyramids &amp; Grand Egyptian Museum</a>, <a href="/memphis-saqqara-dahshur/">Memphis, Saqqara &amp; Dahshur</a>, <a href="/islamic-coptic-cairo/">Islamic &amp; Coptic Cairo</a>, the <a href="/egyptian-museum-nmec-tour/">Egyptian Museum &amp; NMEC</a>, <a href="/garbage-city-cave-church-tour/">Garbage City &amp; the Cave Church</a>, <a href="/alexandria-day-tour/">Alexandria</a>, and <a href="/fayoum-day-tour/">Fayoum</a>, as well as private <a href="/day-trips-from-hurghada/">trips from Hurghada and nearby Red Sea resorts</a> to Cairo and Luxor.</p>
+                            <h3 class="mr-card-title">Cairo &amp; Beyond Day Tours</h3>
+                            <p class="mr-card-text">Private guided visits to the <a href="/giza-gem/">Giza Pyramids &amp; Grand Egyptian Museum</a>, <a href="/memphis-saqqara-dahshur/">Memphis, Saqqara &amp; Dahshur</a>, <a href="/islamic-coptic-cairo/">Islamic &amp; Coptic Cairo</a>, the <a href="/egyptian-museum-nmec-tour/">Egyptian Museum &amp; NMEC</a>, <a href="/garbage-city-cave-church-tour/">Garbage City &amp; the Cave Church</a>, <a href="/alexandria-day-tour/">Alexandria</a>, and <a href="/fayoum-day-tour/">Fayoum</a>, as well as private <a href="/day-trips-from-hurghada/">trips from Hurghada and nearby Red Sea resorts</a> to Cairo and Luxor.</p>
                         </div>
-                        <a href="/day-tours/" class="text-link">View Day Tours →</a>
+                        <a href="/day-tours/" class="mr-home-link">View Day Tours →</a>
                     </div>
-                    <div class="explore-card">
+                    <div class="mr-card mr-card-pad mr-home-explore">
                         <div>
-                            <h3>Multi-Day Itineraries &amp; Nile Cruises</h3>
-                            <p>Seamless private journeys from <a href="/itinerary-2-tours/">2-tour Cairo stays</a> to <a href="/itinerary-8-days/">multi-city itineraries covering Cairo, Luxor, and Aswan</a>, as well as <a href="/itinerary-nile-cruise/">Nile Cruises</a> with private guided excursions.</p>
+                            <h3 class="mr-card-title">Multi-Day Itineraries &amp; Nile Cruises</h3>
+                            <p class="mr-card-text">Seamless private journeys from <a href="/itinerary-2-tours/">2-tour Cairo stays</a> to <a href="/itinerary-8-days/">multi-city itineraries covering Cairo, Luxor, and Aswan</a>, as well as <a href="/itinerary-nile-cruise/">Nile Cruises</a> with private guided excursions.</p>
                         </div>
-                        <a href="/itineraries/" class="text-link">Explore Itineraries →</a>
+                        <a href="/itineraries/" class="mr-home-link">Explore Itineraries →</a>
                     </div>
-                    <div class="explore-card">
+                    <div class="mr-card mr-card-pad mr-home-explore">
                         <div>
-                            <h3>Local Culture, Food &amp; Cairo Experiences</h3>
-                            <p>Walk through <a href="/khan-el-khalili-bazaar-tour/">Khan El Khalili Bazaar</a>, taste authentic Egyptian food, relax on a sunset <a href="/nile-felucca-ride/">Nile felucca ride</a>, or explore desert adventures.</p>
+                            <h3 class="mr-card-title">Local Culture, Food &amp; Cairo Experiences</h3>
+                            <p class="mr-card-text">Walk through <a href="/khan-el-khalili-bazaar-tour/">Khan El Khalili Bazaar</a>, taste authentic Egyptian food, relax on a sunset <a href="/nile-felucca-ride/">Nile felucca ride</a>, or explore desert adventures.</p>
                         </div>
-                        <a href="/things-to-do-in-cairo/" class="text-link">Discover Cairo Experiences →</a>
+                        <a href="/things-to-do-in-cairo/" class="mr-home-link">Discover Cairo Experiences →</a>
                     </div>
-                    <div class="explore-card">
+                    <div class="mr-card mr-card-pad mr-home-explore">
                         <div>
-                            <h3>Private Transfers &amp; Vehicles</h3>
-                            <p>Door-to-door Cairo airport pickups, intercity transfers, and private air-conditioned vehicles with professional drivers. Have a long connection? Our <a href="/cairo-layover-tour/">Cairo airport layover tour</a> includes sightseeing between flights.</p>
+                            <h3 class="mr-card-title">Private Transfers &amp; Vehicles</h3>
+                            <p class="mr-card-text">Door-to-door Cairo airport pickups, intercity transfers, and private air-conditioned vehicles with professional drivers. Have a long connection? Our <a href="/cairo-layover-tour/">Cairo airport layover tour</a> includes sightseeing between flights.</p>
                         </div>
-                        <a href="/transportation/" class="text-link">View Transport Options →</a>
+                        <a href="/transportation/" class="mr-home-link">View Transport Options →</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="section-padding">
-            <div class="container">
-                <div class="text-center">
-                    <h2 class="gold-text playfair section-heading">Why Travelers Book Directly With Us</h2>
-                    <p class="section-subtitle">Book directly with our team for honest advice, flexible timing, and clear, transparent quotations.</p>
+        <section class="mr-section mr-home-band">
+            <div class="mr-container">
+                <div class="mr-home-center">
+                    <h2 class="mr-home-heading">Why Travelers Book Directly With Us</h2>
+                    <p class="mr-home-sub">Book directly with our team for honest advice, flexible timing, and clear, transparent quotations.</p>
                 </div>
-                <div class="why-grid">
-                    <div class="why-card">
-                        <h3>100% Private &amp; Flexible</h3>
-                        <p>Your tour is never combined with strangers. Spend more time at the sites you love and move at your own pace.</p>
+                <div class="mr-home-grid-4">
+                    <div class="mr-card mr-card-pad">
+                        <h3 class="mr-card-title">100% Private &amp; Flexible</h3>
+                        <p class="mr-card-text">Your tour is never combined with strangers. Spend more time at the sites you love and move at your own pace.</p>
                     </div>
-                    <div class="why-card">
-                        <h3>Transparent Pricing</h3>
-                        <p>Clear inclusions from the start, no deposit required for private tours, no hidden fees, and no forced shopping stops or unwanted detours.</p>
+                    <div class="mr-card mr-card-pad">
+                        <h3 class="mr-card-title">Transparent Pricing</h3>
+                        <p class="mr-card-text">Clear inclusions from the start, no deposit required for private tours, no hidden fees, and no forced shopping stops or unwanted detours.</p>
                     </div>
-                    <div class="why-card">
-                        <h3>Direct Communication</h3>
-                        <p>Speak directly with Merna &amp; Rania while planning your route, museum tickets, and pickup details.</p>
+                    <div class="mr-card mr-card-pad">
+                        <h3 class="mr-card-title">Direct Communication</h3>
+                        <p class="mr-card-text">Speak directly with Merna &amp; Rania while planning your route, museum tickets, and pickup details.</p>
                     </div>
-                    <div class="why-card">
-                        <h3>Genuine Guest Moments</h3>
-                        <p>Real photographs from our tours and a 5.0 rating on Google and Tripadvisor (as of December 2026) from travelers across the globe.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="trust-section" aria-label="Guest reviews and experience highlights">
-            <div class="container">
-                <div class="trust-grid">
-                    <div class="trust-item">
-                        <div class="counter-box" data-target="300" data-suffix="+">300+</div>
-                        <p>Tours Completed</p>
-                        <p class="trust-date">As of Nov 2026</p>
-                    </div>
-                    <div class="trust-item">
-                        <div class="counter-box" data-target="84">84</div>
-                        <p>Reviews &amp; Recommendations</p>
-                        <p class="trust-date">Google, Tripadvisor &amp; Facebook · Dec 2026</p>
-                    </div>
-                    <div class="trust-item">
-                        <div class="counter-box" data-target="5" data-format="decimal" data-suffix=" / 5">5.0 / 5</div>
-                        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-                        <p>Rating on Google &amp; Tripadvisor</p>
-                        <p class="trust-date">All Facebook recommendations positive · Dec 2026</p>
-                    </div>
-                    <div class="trust-item">
-                        <h3 class="gold-text playfair">Guest Stories</h3>
-                        <p>Real experiences from our international guests</p>
-                        <a href="/egypt-tour-reviews/" class="reviews-link-btn">VIEW ALL REVIEWS →</a>
+                    <div class="mr-card mr-card-pad">
+                        <h3 class="mr-card-title">Genuine Guest Moments</h3>
+                        <p class="mr-card-text">Real photographs from our tours and a 5.0 rating on Google and Tripadvisor (as of December 2026) from travelers across the globe.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="closing-cta">
-            <div class="container">
-                <h2 class="gold-text playfair section-heading">Ready to Plan Your Egypt Journey?</h2>
+        <section class="trust-section mr-home-stats" aria-label="Guest reviews and experience highlights">
+            <div class="mr-container">
+                <div class="mr-home-stats-grid">
+                    <div class="mr-home-stat">
+                        <div class="counter-box mr-stat-num" data-target="300" data-suffix="+">300+</div>
+                        <p class="mr-stat-label">Tours Completed</p>
+                        <p class="mr-home-stat-date">As of Nov 2026</p>
+                    </div>
+                    <div class="mr-home-stat">
+                        <div class="counter-box mr-stat-num" data-target="84">84</div>
+                        <p class="mr-stat-label">Reviews &amp; Recommendations</p>
+                        <p class="mr-home-stat-date">Google, Tripadvisor &amp; Facebook · Dec 2026</p>
+                    </div>
+                    <div class="mr-home-stat">
+                        <div class="counter-box mr-stat-num" data-target="5" data-format="decimal" data-suffix=" / 5">5.0 / 5</div>
+                        <div class="mr-home-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+                        <p class="mr-stat-label">Rating on Google &amp; Tripadvisor</p>
+                        <p class="mr-home-stat-date">All Facebook recommendations positive · Dec 2026</p>
+                    </div>
+                    <div class="mr-home-stat">
+                        <h3 class="mr-card-title">Guest Stories</h3>
+                        <p class="mr-home-stat-text">Real experiences from our international guests</p>
+                        <a href="/egypt-tour-reviews/" class="mr-btn mr-btn-secondary mr-home-reviews-btn">VIEW ALL REVIEWS →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mr-final-cta mr-section mr-home-final">
+            <div class="mr-container">
+                <h2>Ready to Plan Your Egypt Journey?</h2>
                 <p>Share your travel dates, group size, and interests directly with Merna &amp; Rania. We will reply with a personalized private itinerary and clear pricing.</p>
-                <div class="closing-actions">
-                    <a href="https://wa.me/201029545765" class="btn-outline" target="_blank" rel="noopener noreferrer">Chat on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-                    <a href="/process-policies/" class="btn-outline">Booking Process</a>
-                    <a href="/contact/" class="btn-outline">Contact Us</a>
+                <div class="mr-hero-cta mr-home-actions">
+                    <a href="https://wa.me/201029545765" class="mr-btn mr-btn-primary" target="_blank" rel="noopener noreferrer">Chat on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                    <a href="/process-policies/" class="mr-btn mr-btn-secondary">Booking Process</a>
+                    <a href="/contact/" class="mr-btn mr-btn-secondary">Contact Us</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="main-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-info">
-                    <h3 class="playfair gold-text" style="font-size: 1.5rem;">Merna &amp; Rania</h3>
-                    <p>Egyptian Tour Guide – Merna &amp; Rania, providing licensed tours across Egypt with trusted experts.</p>
-                    <ul class="footer-list">
-                        <li>📍 Egypt</li>
-                        <li>📞 <a href="tel:+201029545765">+20 102 954 5765</a></li>
-                        <li>✉️ <a href="mailto:mmernaguide@mmernaguide.info">mmernaguide@mmernaguide.info</a></li>
-                        <li><a href="/privacy-policy/">Privacy Policy</a></li>
-                        <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
-                    </ul>
-                </div>
-                <div class="footer-social">
-                    <h4 class="gold-text" style="font-size: 0.9rem; letter-spacing: 2px;">Social Media</h4>
-                    <ul class="footer-list">
-                        <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer">TripAdvisor<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    </ul>
-                </div>
-                <div class="footer-map">
-                    <h4 class="gold-text" style="font-size: 0.9rem; letter-spacing: 2px;">Find Us</h4>
-                    <div class="map-box">
-                        <div class="map-consent" data-embed-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27640.877424110746!2d31.222095705214368!3d30.00500695131799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145839715e259693%3A0x4fb96052d7da875b!2sEgyptian%20Tour%20Guide%20%E2%80%93%20Merna%20%26%20Rania!5e0!3m2!1sen!2seg!4v1772812687006!5m2!1sen!2seg" data-embed-title="Merna &amp; Rania office location map"><p>The map is provided by Google Maps and loads only if you choose to show it.</p><button type="button" class="map-load-btn" data-embed-load>Show map</button></div>
-                    </div>
-                </div>
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
+                <p>Egyptian Tour Guide – Merna &amp; Rania, providing licensed tours across Egypt with trusted experts.</p>
             </div>
-            <div class="text-center" style="margin-top: 50px; color: #777; font-size: 0.8rem; border-top: 1px solid #111; padding-top: 20px;">
-                © <span class="copyright-years" data-start="2025">2025</span> Egyptian Tour Guide – Merna &amp; Rania. All rights reserved.
+            <div>
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://mmernaguide.info/">Home Page</a></li>
+                    <li><a href="/day-tours/">Daily Private Tours</a></li>
+                    <li><a href="/itineraries/">Multi-Day Programs</a></li>
+                    <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
+                    <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                    <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer">TripAdvisor<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
             </div>
         </div>
-    </footer>
+        <div class="mr-footer-extra">
+            <div>
+                <h2 class="mr-footer-head">Find Us</h2>
+                <ul class="mr-footer-links mr-footer-contact">
+                    <li>📍 Egypt</li>
+                    <li>📞 <a href="tel:+201029545765">+20 102 954 5765</a></li>
+                    <li>✉️ <a href="mailto:mmernaguide@mmernaguide.info">mmernaguide@mmernaguide.info</a></li>
+                </ul>
+            </div>
+            <div class="mr-map mr-footer-map">
+                <div class="mr-map-consent" data-embed-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27640.877424110746!2d31.222095705214368!3d30.00500695131799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145839715e259693%3A0x4fb96052d7da875b!2sEgyptian%20Tour%20Guide%20%E2%80%93%20Merna%20%26%20Rania!5e0!3m2!1sen!2seg!4v1772812687006!5m2!1sen!2seg" data-embed-title="Merna &amp; Rania office location map"><p>The map is provided by Google Maps and loads only if you choose to show it.</p><button type="button" class="mr-btn mr-btn-primary mr-map-btn" data-embed-load>Show map</button></div>
+            </div>
+        </div>
+        <div class="mr-footer-bottom">
+            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
+        </div>
+    </div>
+</footer>
 
-    <aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
+    <aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
         <img src="/whatsapp-icon.svg" alt="" width="35" height="35" aria-hidden="true">
     </a></aside>
 
@@ -887,6 +629,7 @@
             });
         })();
     </script>
+<script src="/wa-float.js?v=2" defer></script>
 <script src="/copyright-year.js" defer></script>
 </body>
 </html>
