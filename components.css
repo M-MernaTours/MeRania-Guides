@@ -442,3 +442,96 @@
 @media (max-width: 480px) {
     .mr-ds .mr-timeline { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* =====================================================================
+ * 12. Multi-day itinerary template (Phase 4D). Used only inside
+ *     <main class="mr-itin">: day cards, route overview, tour steps,
+ *     programme option cards, bullet lists and split booking terms.
+ * ===================================================================== */
+
+/* Links inside running text */
+.mr-ds .mr-itin .mr-tour-content p a:not(.mr-btn), .mr-ds .mr-itin .mr-tour-content li a:not(.mr-btn), .mr-ds .mr-itin .mr-more a { color: var(--mr-gold); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.mr-ds .mr-itin .mr-tour-content p a:not(.mr-btn):hover, .mr-ds .mr-itin .mr-tour-content li a:not(.mr-btn):hover, .mr-ds .mr-itin .mr-more a:hover { color: #FFFFFF; }
+.mr-ds .mr-itin .mr-more { color: #CFCFCF; }
+
+/* Hero: two supporting photos under the main photo */
+.mr-ds .mr-itin .mr-gallery-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mr-ds .mr-itin .mr-gallery-2 img { aspect-ratio: 16 / 9; }
+
+/* Day-by-day cards */
+.mr-ds .mr-itin .mr-days { display: grid; gap: 18px; }
+.mr-ds .mr-itin .mr-day { min-width: 0; }
+.mr-ds .mr-itin .mr-day .mr-card-title { margin-bottom: 14px; }
+.mr-ds .mr-itin .mr-day-option { color: #EEEEEE; font-size: var(--mr-fs-h3); font-weight: 600; line-height: var(--mr-lh-h3); margin: 20px 0 8px; }
+.mr-ds .mr-itin .mr-day-list { list-style: none; margin: 4px 0 16px; padding: 0; }
+.mr-ds .mr-itin .mr-day-list:last-child { margin-bottom: 0; }
+.mr-ds .mr-itin .mr-day-list li { position: relative; padding-left: 26px; color: #D0D0D0; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); margin: 0 0 12px; }
+.mr-ds .mr-itin .mr-day-list li:last-child { margin-bottom: 0; }
+.mr-ds .mr-itin .mr-day-list li::before { content: "\25C8"; content: "\25C8" / ""; color: var(--mr-gold); position: absolute; left: 0; }
+.mr-ds .mr-itin .mr-day-list strong { color: #EEEEEE; }
+.mr-ds .mr-itin .mr-day-list em { color: #D9C08C; }   /* overnight city */
+.mr-ds .mr-itin .mr-day .mr-note { margin-top: 18px; }
+.mr-ds .mr-itin .mr-days + .mr-note { margin-top: 22px; }
+
+/* Label + text rows (how it works, recommended sequence) */
+.mr-ds .mr-itin .mr-detail-list { list-style: none; margin: 0 0 20px; padding: 0; max-width: var(--mr-measure); }
+.mr-ds .mr-itin .mr-detail-list li { color: #CFCFCF; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.mr-ds .mr-itin .mr-detail-list li:first-child { padding-top: 0; }
+.mr-ds .mr-itin .mr-detail-list li:last-child { border-bottom: 0; }
+
+/* Bullet lists (nested lists allowed) */
+.mr-ds .mr-itin .mr-bullet-list { list-style: disc; margin: 0 0 16px; padding-left: 22px; max-width: var(--mr-measure); }
+.mr-ds .mr-itin .mr-bullet-list li { color: #CFCFCF; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin: 0 0 8px; }
+.mr-ds .mr-itin .mr-bullet-list li::marker { color: var(--mr-gold); }
+.mr-ds .mr-itin .mr-bullet-list ul { list-style: circle; margin: 8px 0 0; padding-left: 22px; }
+.mr-ds .mr-itin .mr-tour-section .mr-bullet-list li p { margin: 8px 0 0; }
+
+/* Recommended tour order (flexible programmes) */
+.mr-ds .mr-itin .mr-tour-steps { list-style: none; margin: 0; padding: 0; }
+.mr-ds .mr-itin .mr-tour-steps li { color: #EEEEEE; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.mr-ds .mr-itin .mr-tour-steps li:first-child { padding-top: 0; }
+.mr-ds .mr-itin .mr-tour-steps li:last-child { padding-bottom: 0; border-bottom: 0; }
+.mr-ds .mr-itin .mr-step-label { display: inline-block; background: var(--mr-gold); color: var(--mr-ink); font-size: var(--mr-fs-label); font-weight: 700; letter-spacing: var(--mr-ls-label); text-transform: uppercase; border-radius: 3px; padding: 2px 8px; margin-right: 10px; }
+.mr-ds .mr-itin .mr-tour-section .mr-tour-steps p { color: #C4C4C4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin: 6px 0 0; }
+
+/* Programme / tour option cards with a link at the bottom */
+.mr-ds .mr-itin .mr-option { display: flex; flex-direction: column; }
+.mr-ds .mr-itin .mr-option-grid { margin: 4px 0 20px; }
+.mr-ds .mr-itin .mr-card-link { display: inline-block; margin-top: auto; padding-top: 12px; color: var(--mr-gold); font-size: var(--mr-fs-card-text); font-weight: 600; }
+.mr-ds .mr-itin .mr-card-link:hover { color: #FFFFFF; }
+
+/* Optional extras */
+.mr-ds .mr-itin .mr-card .mr-card-text { margin-bottom: 16px; }
+.mr-ds .mr-itin .mr-opt-list { list-style: none; margin: 0; padding: 0; }
+.mr-ds .mr-itin .mr-opt-list li { display: flex; align-items: flex-start; gap: 12px; color: #D0D0D0; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-list); margin: 0 0 10px; }
+.mr-ds .mr-itin .mr-opt-list li:last-child { margin-bottom: 0; }
+.mr-ds .mr-itin .mr-opt-list li::before { content: "+"; content: "+" / ""; color: var(--mr-gold); font-weight: 700; flex-shrink: 0; }
+
+/* Route at a glance: table (stacks on phones via .mr-compare) and short day strip */
+.mr-ds .mr-itin .mr-route-table { margin-bottom: 0; }
+.mr-ds .mr-itin .mr-tour-section .mr-table-note { color: #A8A8A8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin: 12px 0 0; }
+.mr-ds .mr-itin .mr-timeline { margin-bottom: 0; }
+.mr-ds .mr-itin .mr-timeline-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* Booking sidebar: separate terms for private guiding and for supplier bookings */
+.mr-ds .mr-itin .mr-sidebar .mr-sidebar-highlights { text-align: left; }
+.mr-ds .mr-itin .mr-trust-split { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: left; }
+.mr-ds .mr-itin .mr-trust-head { color: var(--mr-gold); font-size: var(--mr-fs-label); font-weight: 600; letter-spacing: var(--mr-ls-label); text-transform: uppercase; line-height: 1.5; margin: 0 0 8px; }
+.mr-ds .mr-itin .mr-trust-split .mr-trust-list { margin: 0 0 14px; padding: 0; border-top: 0; }
+.mr-ds .mr-itin .mr-terms-list { list-style: none; margin: 0; padding: 0; }
+.mr-ds .mr-itin .mr-terms-list li { position: relative; padding-left: 16px; color: #C8C8C8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin: 0 0 8px; }
+.mr-ds .mr-itin .mr-terms-list li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--mr-gold); }
+.mr-ds .mr-itin .mr-trust-note a { color: var(--mr-gold); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 992px) {
+    .mr-ds .mr-itin .mr-timeline-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+    .mr-ds .mr-itin .mr-gallery-2 > :first-child { grid-column: auto; }
+}
+@media (max-width: 480px) {
+    .mr-ds .mr-itin .mr-timeline-4 { grid-template-columns: minmax(0, 1fr); }
+    .mr-ds .mr-itin .mr-gallery-2 { gap: 10px; }
+    .mr-ds .mr-itin .mr-timeline li { text-align: left; padding: 12px 14px 12px 52px; }
+    .mr-ds .mr-itin .mr-timeline li::before { left: 14px; top: 50%; transform: translateY(-50%); }
+}

@@ -169,141 +169,28 @@
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 600 900; size-adjust: 100.50%; ascent-override: 104.48%; descent-override: 34.83%; line-gap-override: 9.95%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
         @font-face { font-family: 'Playfair Display Fallback'; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold'); font-weight: 100 900; size-adjust: 105.54%; ascent-override: 102.52%; descent-override: 23.78%; line-gap-override: 0.00%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-        :root { --gold: #C5A059; --bg-dark: #0F0F0F; --card-bg: #1A1A1A; --white: #FFFFFF; --transition: all 0.4s ease; }
+        /* Page base. Components (header, hero, cards, sidebar, FAQ, footer) come from /components.css */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
-        body { background: var(--bg-dark); color: var(--white); overflow-x: hidden; scroll-behavior: smooth; }
-
-        /* Fixed Gold Links - No Blue */
-        a { color: var(--gold); text-decoration: none; transition: var(--transition); }
-        a:hover { color: var(--white); }
-
-        .playfair { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
-        .container { max-width: 1300px; margin: 0 auto; width: 92%; }
-        .gold-text { color: var(--gold); }
-        .text-center { text-align: center; }
-
-        /* Navigation */
-        .main-header { background: rgba(15, 15, 15, 0.98); padding: 20px 0; border-bottom: 1px solid rgba(197, 160, 89, 0.1); position: sticky; top: 0; z-index: 4000; }
-        .header-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 50px; display: block; margin-bottom: 7px; }
-        .nav-container { flex-grow: 1; display: flex; justify-content: center; }
-        .nav-menu { list-style: none; display: flex; gap: 30px; }
-        .nav-menu a { color: var(--white); font-size: 0.75rem; white-space: nowrap; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
-
-        .hamburger { display: none; cursor: pointer; background: none; border: none; z-index: 5000; }
-        .hamburger span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.4s; }
-
-        @media (max-width: 992px) {
-            .hamburger { display: block; }
-            .nav-container { position: fixed; right: -100%; top: 0; width: 100%; height: 100vh; background: #0A0A0A; flex-direction: column; justify-content: center; transition: 0.5s; z-index: 4500; visibility: hidden; }
-            .nav-container.active { right: 0; visibility: visible; }
-            .nav-menu { flex-direction: column; align-items: center; gap: 30px; }
-            .hamburger.open span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
-            .hamburger.open span:nth-child(2) { opacity: 0; }
-            .hamburger.open span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+        html { overflow-x: clip; scroll-behavior: smooth; }
+        body { background: #0F0F0F; color: #FFFFFF; overflow-x: clip; }
+        a { color: #C5A059; text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #FFFFFF; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #C5A059; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
-
-        /* Hero & Breadcrumbs */
-        .breadcrumbs { padding: 30px 0 10px; font-size: var(--mr-fs-crumb); color: #7d7d7d; text-transform: uppercase; letter-spacing: var(--mr-ls-crumb); }
-        .breadcrumbs a { text-decoration: underline; text-underline-offset: 3px; }
-        .hero-banner { text-align: center; padding-bottom: 60px; }
-        .hero-banner h1 { font-size: var(--mr-fs-h1-large); margin-bottom: 20px; color: var(--gold); line-height: var(--mr-lh-h1-large); text-wrap: balance; }
-        .hero-banner p { color: #888; font-size: var(--mr-fs-lead-hero); max-width: 850px; margin: 0 auto; line-height: var(--mr-lh-lead); }
-
-        /* Itinerary Timeline */
-        .itinerary-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 60px; margin: 60px 0; }
-        .option-heading { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); margin-bottom: 30px; border-bottom: 1px solid rgba(197,160,89,0.1); padding-bottom: 10px; line-height: var(--mr-lh-h2); }
-        .internal-link { color: var(--gold); text-decoration: underline; font-weight: 600; }
-        .day-box { background: #151515; border-left: 4px solid var(--gold); padding: 40px; margin-bottom: 35px; border-radius: 4px; transition: var(--transition); }
-        .day-box:hover { background: #1a1a1a; transform: translateX(5px); }
-        .day-box h3 { color: var(--gold); font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: var(--mr-fs-card); margin-bottom: 20px; line-height: var(--mr-lh-card); }
-        .day-box ul { list-style: none; margin-top: 15px; }
-        .day-box li { color: #ccc; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 15px; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); }
-        .day-box li::before { content: "◈"; color: var(--gold); font-weight: bold; }
-
-        /* Included/Excluded Grid */
-        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin: 40px 0; }
-        .info-card { background: #151515; padding: 35px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05); }
-        .info-card h4 { color: var(--gold); margin-bottom: 20px; font-size: var(--mr-fs-h3); text-transform: uppercase; letter-spacing: 2px; line-height: var(--mr-lh-h3); }
-        .list-style { list-style: none; }
-        .list-style li { margin-bottom: 12px; display: flex; align-items: center; gap: 15px; color: #aaa; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-list); }
-        .inc li::before { content: "✔"; color: var(--gold); font-weight: bold; }
-        .exc li::before { content: "✕"; color: #777; font-weight: bold; }
-
-        /* Sidebar Sidebar */
-        .booking-sidebar { background: var(--card-bg); border: 1px solid var(--gold); padding: 45px; position: sticky; top: 120px; text-align: center; }
-        .book-btn { display: block; width: 100%; padding: 20px; background: var(--gold); color: #000; font-weight: var(--mr-fw-btn); text-transform: uppercase; letter-spacing: var(--mr-ls-btn); font-size: var(--mr-fs-btn); line-height: var(--mr-lh-btn); }
-
-        /* FAQ */
-        .faq-wrap { padding: 80px 0; border-top: 1px solid #222; margin-top: 50px; }
-        .faq-wrap h2 { margin-bottom: 30px; font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); }
-        .faq-item { border-bottom: 1px solid #222; padding: 25px 0; max-width: var(--mr-measure-faq); margin-left: auto; margin-right: auto; }
-        .faq-item strong { color: var(--gold); display: block; margin-bottom: 10px; font-size: var(--mr-fs-h3); line-height: var(--mr-lh-h3); }
-        .faq-item p { color: #888; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
-
-        /* Footer & Copyright Center */
-        .master-footer { background: #050505; padding: 100px 0 40px; border-top: 1px solid var(--gold); }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
-        .footer-head { color: var(--gold); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px; font-weight: 700; }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 15px; }
-        .footer-links a { color: #888; text-decoration: none; font-size: 0.9rem; }
-        .footer-links a:hover { color: var(--gold); padding-left: 8px; }
-
-        .copyright-center { text-align: center; border-top: 1px solid #222; padding-top: 40px; color: #777; font-size: 0.8rem; letter-spacing: 1px; }
-
-        @media (max-width: 992px) {
-            .itinerary-grid, .details-grid, .footer-grid { grid-template-columns: 1fr; text-align: center; }
-            .booking-sidebar { position: static; margin-top: 40px; }
-            .list-style { display: inline-block; text-align: left; }
-        }
-        .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
-        .wa-float:hover { transform: scale(1.1); }
-        .internal-link { text-decoration: underline; text-underline-offset: 3px; }
-        .day-box h4 { color: var(--gold); font-size: var(--mr-fs-h3); margin: 25px 0 5px; letter-spacing: 1px; line-height: var(--mr-lh-h3); }
-        .day-box p { color: #ccc; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin-top: 12px; }
-        .day-box p.day-note { color: #aaa; font-size: var(--mr-fs-card-text); }
-        .info-card.wide { margin: 0 0 40px; }
-        .opt li::before { content: "+"; color: var(--gold); font-weight: bold; }
-        .notes-list { list-style: none; max-width: var(--mr-measure-faq); }
-        .notes-list li { color: #ccc; line-height: var(--mr-lh-list); margin-bottom: 14px; font-size: var(--mr-fs-body); }
-        .notes-list strong { color: var(--white); }
-        /* Itinerary photo strip: authentic tour photographs */
-        .itin-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 0 0 20px; }
-        .itin-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid #222; border-radius: 8px; }
-        .itin-photos img.pos-top { object-position: 50% 8%; }
-        @media (max-width: 600px) {
-            .itin-photos { grid-template-columns: 1fr 1fr; gap: 10px; }
-            .itin-photos img:first-child { grid-column: 1 / -1; }
-        }
-        /* Booking assurances (shared trust pattern) */
-        .tb-list { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,0.08); text-align: left; }
-        .tb-list li { display: flex; align-items: flex-start; gap: 10px; color: #d0d0d0; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin: 0 0 8px; }
-        .tb-list li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-        p.tb-note { margin: 12px 0 0; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-        .tb-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-        .tb-split { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); text-align: left; }
-        p.tb-head { color: var(--gold); font-size: var(--mr-fs-label); font-weight: 600; letter-spacing: var(--mr-ls-label); text-transform: uppercase; line-height: 1.5; margin: 0 0 8px; }
-        .tb-split .tb-list { margin: 0 0 14px; padding: 0; border-top: 0; }
-        .tb-terms { list-style: none; margin: 0; padding: 0; }
-        .tb-terms li { position: relative; padding-left: 16px; color: #c8c8c8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin: 0 0 8px; }
-        .tb-terms li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
-        /* Typography Phase 3: shared tokens for elements that had no rule of their own */
-        .booking-sidebar h2 { font-size: var(--mr-fs-card); line-height: var(--mr-lh-card); }
-        .option-heading + p { font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); max-width: var(--mr-measure); }
-        .booking-sidebar > p:not([class]) { font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); }
-        .itinerary-timeline > h2 { font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); }
     </style>
+    <link rel="stylesheet" href="/components.css?v=5">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
-<body>
+<body class="mr-ds">
 
-<header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
-        <nav class="nav-container" id="nav-container" aria-label="Main">
-            <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/" class="active">Our Tours</a></li>
@@ -313,282 +200,327 @@
                 <li><a href="/blogs/">Travel Guide</a></li>
             </ul>
         </nav>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main id="main-content" class="container">
-    <div class="breadcrumbs">
-        <a href="https://mmernaguide.info/">Home</a> › <a href="/itineraries/">Itineraries</a> › 5-Day Cairo &amp; Luxor
-    </div>
+<main id="main-content" class="mr-container mr-itin">
 
-    <section class="hero-banner">
-        <h1 class="playfair">5-Day Private Cairo &amp; Luxor Tour</h1>
-        <p>Five days, two great capitals of ancient Egypt. Start with the Giza Pyramids and the Grand Egyptian Museum in Cairo, choose between ancient Memphis, Saqqara and Dahshur or historic Islamic and Coptic Cairo, then fly south to explore Luxor's West and East Banks. Fully private, with a licensed tour guide and private air-conditioned transport, and the freedom to choose your own hotels.</p>
+
+    <nav class="mr-breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://mmernaguide.info/">Home</a> › <a href="/itineraries/">Itineraries</a> › <span aria-current="page">5-Day Cairo &amp; Luxor</span>
+    </nav>
+
+    <section class="mr-tour-hero">
+        <div class="mr-hero-split">
+            <div>
+                <h1 class="mr-hero-title">5-Day Private Cairo &amp; Luxor Tour</h1>
+                <p class="mr-hero-lead">Five days, two great capitals of ancient Egypt. Start with the Giza Pyramids and the Grand Egyptian Museum in Cairo, choose between ancient Memphis, Saqqara and Dahshur or historic Islamic and Coptic Cairo, then fly south to explore Luxor's West and East Banks. Fully private, with a licensed tour guide and private air-conditioned transport, and the freedom to choose your own hotels.</p>
+                <ul class="mr-facts" role="list" aria-label="Quick tour information">
+                    <li class="mr-fact"><span class="mr-fact-label">Route</span><span class="mr-fact-value">Cairo, then a domestic flight to Luxor on Day 3</span></li>
+                    <li class="mr-fact"><span class="mr-fact-label">Transfers</span><span class="mr-fact-value">Cairo and Luxor airport transfers listed in What Is Included</span></li>
+                    <li class="mr-fact"><span class="mr-fact-label">Not included</span><span class="mr-fact-value">Hotels and domestic flights</span></li>
+                </ul>
+                <div class="mr-hero-cta"><a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20request%20a%20private%20quote%20for%20the%205-Day%20Cairo%20%26%20Luxor%20Tour." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Get 5-Day Offer<span class="visually-hidden"> (opens in a new tab)</span></a></div>
+            </div>
+            <figure class="mr-hero-media mr-hero-media-natural">
+                <img src="/rania-licensed-tour-guide-giza-pyramids.webp" alt="Licensed guide Rania on horseback in front of the Giza Pyramids" width="1600" height="1450" fetchpriority="high" decoding="async">
+            </figure>
+        </div>
+        <div class="mr-gallery mr-gallery-2">
+            <img src="/Saqqara.webp" alt="The Step Pyramid of Djoser at Saqqara with visitors at its base" width="780" height="975" loading="lazy" decoding="async">
+            <img src="/luxor-temple-ramses-ii-statues-private-tour-group.webp" alt="Private tour group holding the Egyptian Tour Guide sign in front of the entrance pylon and colossal statues of Ramses II at Luxor Temple" width="730" height="730" loading="lazy" decoding="async">
+        </div>
     </section>
 
-    <div class="itin-photos">
-        <img src="/rania-licensed-tour-guide-giza-pyramids.webp" alt="Licensed guide Rania on horseback in front of the Giza Pyramids" width="1600" height="1450" fetchpriority="high" decoding="async">
-        <img src="/Saqqara.webp" alt="The Step Pyramid of Djoser at Saqqara with visitors at its base" width="780" height="975" loading="lazy" decoding="async">
-        <img src="/luxor-temple-ramses-ii-statues-private-tour-group.webp" alt="Private tour group holding the Egyptian Tour Guide sign in front of the entrance pylon and colossal statues of Ramses II at Luxor Temple" width="730" height="730" loading="lazy" decoding="async">
-    </div>
+    <div class="mr-tour-layout">
+        <div class="mr-tour-content">
+            <section class="mr-tour-section" aria-labelledby="route-at-a-glance-heading">
+                <h2 id="route-at-a-glance-heading">Your Route at a Glance</h2>
+                <ol class="mr-timeline">
+                    <li><strong>Day 1</strong>Arrival in Cairo &amp; Free Time</li>
+                    <li><strong>Day 2</strong>Giza Pyramids, the Great Sphinx &amp; the Grand Egyptian Museum</li>
+                    <li><strong>Day 3</strong>Choose Your Cairo Experience &amp; Fly to Luxor</li>
+                    <li><strong>Day 4</strong>Luxor West Bank</li>
+                    <li><strong>Day 5</strong>Luxor East Bank &amp; Departure</li>
+                </ol>
+            </section>
 
-    <div class="itinerary-grid">
-        <div class="itinerary-timeline">
-            <h2 class="playfair gold-text" style="margin-bottom: 30px;">Your 5-Day Route, Day by Day</h2>
+            <section class="mr-tour-section" aria-labelledby="your-5-day-route-day-by-day-heading">
+                <h2 id="your-5-day-route-day-by-day-heading">Your 5-Day Route, Day by Day</h2>
+                <div class="mr-days">
+                    <article class="mr-card mr-card-accent mr-card-pad mr-day">
+                        <h3 class="mr-card-title">Day 1 — Arrival in Cairo &amp; Free Time</h3>
+                        <p>Arrive in Cairo, where your driver meets you at Cairo International Airport. Use the rest of the day to settle in and recover from your journey.</p>
+                        <ul class="mr-day-list">
+                            <li>Your driver meets you on arrival at Cairo International Airport for a private transfer to your hotel.</li>
+                            <li>The rest of the day is yours to rest after your journey.</li>
+                            <li>Overnight in Cairo (accommodation not included: book your own, or ask us to arrange it in a separate quotation).</li>
+                        </ul>
+                        <p class="mr-note"><span>Optional, depending on your arrival time and availability: an evening at <a href="/khan-el-khalili-bazaar-tour/" class="internal-link mr-link">Khan el-Khalili</a> or a <a href="/nile-felucca-ride/" class="internal-link mr-link">Nile felucca ride</a>. These are not part of the base program and are arranged and priced separately in advance.</span></p>
+                    </article>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-day">
+                        <h3 class="mr-card-title">Day 2 — Giza Pyramids, the Great Sphinx &amp; the Grand Egyptian Museum</h3>
+                        <p>Spend the morning on the Giza Plateau, home to the pyramids of Khufu, Khafre and Menkaure, built more than 4,500 years ago, and the Great Sphinx. In the afternoon, continue to the Grand Egyptian Museum, where your guide focuses on the highlights that interest you most, such as the colossal statue of Ramesses II, the Grand Staircase and the Tutankhamun Galleries.</p>
+                        <ul class="mr-day-list">
+                            <li>Private guided visit to the Giza Pyramids complex, including the panoramic viewpoint over the plateau.</li>
+                            <li>The Great Sphinx and the Valley Temple beside it.</li>
+                            <li>The Grand Egyptian Museum (GEM).</li>
+                            <li>Private transfer back to your hotel. Overnight in Cairo.</li>
+                        </ul>
+                        <p class="mr-note"><span>Optional: entry inside the Great Pyramid of Khufu (subject to ticket availability and opening conditions) and a <a href="/camel-ride-pyramids/" class="internal-link mr-link">camel ride at Giza</a>, at an agreed additional cost. More about this day: <a href="/giza-gem/" class="internal-link mr-link">Giza Pyramids &amp; GEM Private Tour</a>.</span></p>
+                    </article>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-day">
+                        <h3 class="mr-card-title">Day 3 — Choose Your Cairo Experience &amp; Fly to Luxor</h3>
+                        <p>Choose between the origins of the pyramids at Memphis, Saqqara and Dahshur, or the mosques, citadel and churches of Islamic and Coptic Cairo, before your domestic flight south to Luxor, ancient Thebes.</p>
+                        <p>Choose <strong>one</strong> of the following two options:</p>
+                        <h4 class="mr-day-option">Option A — Memphis, Saqqara &amp; Dahshur</h4>
+                        <p>Explore ancient Memphis, the Step Pyramid of Djoser complex at Saqqara, and the Red and Bent Pyramids at Dahshur. This excursion usually takes around 7–9 hours including local transfers, so it works best with a late flight to Luxor. <a href="/memphis-saqqara-dahshur/" class="internal-link mr-link">See the full Memphis, Saqqara &amp; Dahshur tour</a>.</p>
+                        <h4 class="mr-day-option">Option B — Islamic &amp; Coptic Cairo</h4>
+                        <p>Visit the Citadel of Salah El-Din with the Mosque of Muhammad Ali and the Sultan Hassan Mosque, then continue to Coptic Cairo for the Hanging Church and the Church of St. Sergius and Bacchus (Abu Serga). A walk through Khan el-Khalili can be added when the schedule allows. <a href="/islamic-coptic-cairo/" class="internal-link mr-link">See the full Islamic &amp; Coptic Cairo tour</a>.</p>
+                        <p>After your visits, a private transfer takes you to Cairo Airport for your domestic flight to Luxor. On arrival, we meet you and transfer you privately to your hotel. Overnight in Luxor.</p>
+                        <p class="mr-note">Your sightseeing is planned around your actual flight time. An evening flight is preferred when available. If the flight schedule makes the full program impractical, we will agree any adjustment with you in advance.</p>
+                    </article>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-day">
+                        <h3 class="mr-card-title">Day 4 — Luxor West Bank</h3>
+                        <p>Cross to Luxor's West Bank, the royal burial ground of the New Kingdom: the Valley of the Kings, where pharaohs were buried in rock-cut tombs; the terraced Temple of Queen Hatshepsut at Deir el-Bahari; and the two colossal seated statues of Amenhotep III known as the Colossi of Memnon.</p>
+                        <ul class="mr-day-list">
+                            <li>The Valley of the Kings.</li>
+                            <li>The Temple of Queen Hatshepsut.</li>
+                            <li>The Colossi of Memnon.</li>
+                            <li>Return to your hotel. Overnight in Luxor.</li>
+                        </ul>
+                        <p class="mr-note"><span>Optional: the Tomb of Tutankhamun and other tombs that require separate admission, subject to opening conditions and availability. More about this day: <a href="/luxor-west-bank-tour/" class="internal-link mr-link">Luxor West Bank Private Tour</a>.</span></p>
+                    </article>
+                    <article class="mr-card mr-card-accent mr-card-pad mr-day">
+                        <h3 class="mr-card-title">Day 5 — Luxor East Bank &amp; Departure</h3>
+                        <p>Finish on the East Bank at Karnak, the vast temple complex dedicated to the god Amun, and Luxor Temple in the heart of the modern city, before your private transfer to Luxor Airport.</p>
+                        <ul class="mr-day-list">
+                            <li>Karnak Temple.</li>
+                            <li>Luxor Temple.</li>
+                            <li>Private transfer to Luxor Airport for your departure flight.</li>
+                        </ul>
+                        <p class="mr-note"><span>If your flight leaves early, we adapt the visits to your schedule, so time at each temple may be shorter. The program normally ends in Luxor; a return flight to Cairo can be arranged as an optional service at an additional cost. More about this day: <a href="/luxor-east-bank-tour/" class="internal-link mr-link">Luxor East Bank Private Tour</a>.</span></p>
+                    </article>
+                </div>
+            </section>
 
-            <div class="day-box">
-                <h3>Day 1 — Arrival in Cairo &amp; Free Time</h3>
-                <p>Arrive in Cairo, where your driver meets you at Cairo International Airport. Use the rest of the day to settle in and recover from your journey.</p>
-                <ul>
-                    <li>Your driver meets you on arrival at Cairo International Airport for a private transfer to your hotel.</li>
-                    <li>The rest of the day is yours to rest after your journey.</li>
-                    <li>Overnight in Cairo (accommodation not included: book your own, or ask us to arrange it in a separate quotation).</li>
+            <section class="mr-tour-section" aria-labelledby="who-this-tour-suits-heading">
+                <h2 id="who-this-tour-suits-heading">Who This Tour Suits</h2>
+                <ul class="mr-star-list">
+                    <li>First-time visitors who want both Cairo and Luxor in under a week.</li>
+                    <li>Travelers who prefer flying between Cairo and Luxor to a longer journey by road or river.</li>
+                    <li>Couples and families who want a private guide and private transport throughout, with hotels of their own choice.</li>
+                    <li>Guests who may later extend to Aswan and Abu Simbel on a longer programme.</li>
                 </ul>
-                <p class="day-note"><span>Optional, depending on your arrival time and availability: an evening at <a href="/khan-el-khalili-bazaar-tour/" class="internal-link">Khan el-Khalili</a> or a <a href="/nile-felucca-ride/" class="internal-link">Nile felucca ride</a>. These are not part of the base program and are arranged and priced separately in advance.</span></p>
-            </div>
+            </section>
 
-            <div class="day-box">
-                <h3>Day 2 — Giza Pyramids, the Great Sphinx &amp; the Grand Egyptian Museum</h3>
-                <p>Spend the morning on the Giza Plateau, home to the pyramids of Khufu, Khafre and Menkaure, built more than 4,500 years ago, and the Great Sphinx. In the afternoon, continue to the Grand Egyptian Museum, where your guide focuses on the highlights that interest you most, such as the colossal statue of Ramesses II, the Grand Staircase and the Tutankhamun Galleries.</p>
-                <ul>
-                    <li>Private guided visit to the Giza Pyramids complex, including the panoramic viewpoint over the plateau.</li>
-                    <li>The Great Sphinx and the Valley Temple beside it.</li>
-                    <li>The Grand Egyptian Museum (GEM).</li>
-                    <li>Private transfer back to your hotel. Overnight in Cairo.</li>
+            <section class="mr-tour-section" aria-labelledby="guiding-transport-accommodation-heading">
+                <h2 id="guiding-transport-accommodation-heading">Guiding, Transport &amp; Accommodation</h2>
+                <ul class="mr-star-list">
+                    <li><strong>Guiding in Cairo:</strong> on Days 2 and 3 you can request Merna or Rania personally, subject to availability, or another licensed guide from our team.</li>
+                    <li><strong>Guiding in Luxor:</strong> on Days 4 and 5 you are guided by a licensed member of our Luxor team. Licensed female guides are available in Luxor on request, subject to availability.</li>
+                    <li><strong>Transport:</strong> private air-conditioned transportation for the agreed sightseeing and the airport transfers listed below, in both Cairo and Luxor.</li>
+                    <li><strong>Domestic flights:</strong> not included. Book them yourself or ask us to help arrange them; flights we help arrange follow the airline's own conditions.</li>
+                    <li><strong>Accommodation:</strong> Hotels are not included in the programme price. You can book your own, or ask us to arrange them in a separate quotation; hotels arranged by us follow separate payment and cancellation terms, shared before you confirm.</li>
                 </ul>
-                <p class="day-note"><span>Optional: entry inside the Great Pyramid of Khufu (subject to ticket availability and opening conditions) and a <a href="/camel-ride-pyramids/" class="internal-link">camel ride at Giza</a>, at an agreed additional cost. More about this day: <a href="/giza-gem/" class="internal-link">Giza Pyramids &amp; GEM Private Tour</a>.</span></p>
-            </div>
+                <p>Send us your travel dates and flight times, and we will shape this private Cairo and Luxor route around your schedule.</p>
+                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20request%20a%20private%20quote%20for%20the%205-Day%20Cairo%20%26%20Luxor%20Tour." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary mr-inline-cta">Plan My Cairo &amp; Luxor Tour on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </section>
 
-            <div class="day-box">
-                <h3>Day 3 — Choose Your Cairo Experience &amp; Fly to Luxor</h3>
-                <p>Choose between the origins of the pyramids at Memphis, Saqqara and Dahshur, or the mosques, citadel and churches of Islamic and Coptic Cairo, before your domestic flight south to Luxor, ancient Thebes.</p>
-                <p>Choose <strong>one</strong> of the following two options:</p>
-                <h4>Option A — Memphis, Saqqara &amp; Dahshur</h4>
-                <p>Explore ancient Memphis, the Step Pyramid of Djoser complex at Saqqara, and the Red and Bent Pyramids at Dahshur. This excursion usually takes around 7–9 hours including local transfers, so it works best with a late flight to Luxor. <a href="/memphis-saqqara-dahshur/" class="internal-link">See the full Memphis, Saqqara &amp; Dahshur tour</a>.</p>
-                <h4>Option B — Islamic &amp; Coptic Cairo</h4>
-                <p>Visit the Citadel of Salah El-Din with the Mosque of Muhammad Ali and the Sultan Hassan Mosque, then continue to Coptic Cairo for the Hanging Church and the Church of St. Sergius and Bacchus (Abu Serga). A walk through Khan el-Khalili can be added when the schedule allows. <a href="/islamic-coptic-cairo/" class="internal-link">See the full Islamic &amp; Coptic Cairo tour</a>.</p>
-                <p>After your visits, a private transfer takes you to Cairo Airport for your domestic flight to Luxor. On arrival, we meet you and transfer you privately to your hotel. Overnight in Luxor.</p>
-                <p class="day-note">Your sightseeing is planned around your actual flight time. An evening flight is preferred when available. If the flight schedule makes the full program impractical, we will agree any adjustment with you in advance.</p>
-            </div>
+            <section class="mr-tour-section">
+                <div class="mr-incl-grid">
+                    <div class="mr-card mr-card-accent-top mr-card-pad">
+                        <h3 class="mr-card-title">What Is Included</h3>
+                        <ul class="mr-check-list">
+                            <li>Private air-conditioned transportation for the agreed sightseeing and transfers</li>
+                            <li>A licensed private tour guide during the guided visits</li>
+                            <li>Cairo Airport arrival pickup and hotel transfer (Day 1)</li>
+                            <li>Transfer to Cairo Airport for your domestic flight (Day 3)</li>
+                            <li>Luxor Airport arrival pickup and hotel transfer (Day 3)</li>
+                            <li>Transfer to Luxor Airport for departure (Day 5)</li>
+                            <li>Hotel pickup and drop-off for the guided tours</li>
+                            <li>Bottled water during the guided tours</li>
+                            <li>Flexible scheduling and your choice of one Day 3 experience</li>
+                        </ul>
+                    </div>
+                    <div class="mr-card mr-card-pad">
+                        <h3 class="mr-card-title">What Is Excluded</h3>
+                        <ul class="mr-cross-list">
+                            <li>Hotel accommodation</li>
+                            <li>International flights</li>
+                            <li>Domestic flights (Cairo–Luxor and any optional Luxor–Cairo flight)</li>
+                            <li>Egyptian entry visa fees</li>
+                            <li>Archaeological site and museum entrance tickets</li>
+                            <li>Breakfast, lunch and dinner</li>
+                            <li>Personal expenses</li>
+                            <li>Optional activities</li>
+                            <li>Separately ticketed pyramid interiors or tombs</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
 
-            <div class="day-box">
-                <h3>Day 4 — Luxor West Bank</h3>
-                <p>Cross to Luxor's West Bank, the royal burial ground of the New Kingdom: the Valley of the Kings, where pharaohs were buried in rock-cut tombs; the terraced Temple of Queen Hatshepsut at Deir el-Bahari; and the two colossal seated statues of Amenhotep III known as the Colossi of Memnon.</p>
-                <ul>
-                    <li>The Valley of the Kings.</li>
-                    <li>The Temple of Queen Hatshepsut.</li>
-                    <li>The Colossi of Memnon.</li>
-                    <li>Return to your hotel. Overnight in Luxor.</li>
-                </ul>
-                <p class="day-note"><span>Optional: the Tomb of Tutankhamun and other tombs that require separate admission, subject to opening conditions and availability. More about this day: <a href="/luxor-west-bank-tour/" class="internal-link">Luxor West Bank Private Tour</a>.</span></p>
-            </div>
-
-            <div class="day-box">
-                <h3>Day 5 — Luxor East Bank &amp; Departure</h3>
-                <p>Finish on the East Bank at Karnak, the vast temple complex dedicated to the god Amun, and Luxor Temple in the heart of the modern city, before your private transfer to Luxor Airport.</p>
-                <ul>
-                    <li>Karnak Temple.</li>
-                    <li>Luxor Temple.</li>
-                    <li>Private transfer to Luxor Airport for your departure flight.</li>
-                </ul>
-                <p class="day-note"><span>If your flight leaves early, we adapt the visits to your schedule, so time at each temple may be shorter. The program normally ends in Luxor; a return flight to Cairo can be arranged as an optional service at an additional cost. More about this day: <a href="/luxor-east-bank-tour/" class="internal-link">Luxor East Bank Private Tour</a>.</span></p>
-            </div>
-
-            <h2 class="playfair gold-text" style="margin: 10px 0 20px;">Who This Tour Suits</h2>
-            <ul class="notes-list" style="margin-bottom:35px;">
-                <li>First-time visitors who want both Cairo and Luxor in under a week.</li>
-                <li>Travelers who prefer flying between Cairo and Luxor to a longer journey by road or river.</li>
-                <li>Couples and families who want a private guide and private transport throughout, with hotels of their own choice.</li>
-                <li>Guests who may later extend to Aswan and Abu Simbel on a longer programme.</li>
-            </ul>
-
-            <h2 class="playfair gold-text" style="margin: 10px 0 20px;">Guiding, Transport &amp; Accommodation</h2>
-            <ul class="notes-list" style="margin-bottom:35px;">
-                <li><strong>Guiding in Cairo:</strong> on Days 2 and 3 you can request Merna or Rania personally, subject to availability, or another licensed guide from our team.</li>
-                <li><strong>Guiding in Luxor:</strong> on Days 4 and 5 you are guided by a licensed member of our Luxor team. Licensed female guides are available in Luxor on request, subject to availability.</li>
-                <li><strong>Transport:</strong> private air-conditioned transportation for the agreed sightseeing and the airport transfers listed below, in both Cairo and Luxor.</li>
-                <li><strong>Domestic flights:</strong> not included. Book them yourself or ask us to help arrange them; flights we help arrange follow the airline's own conditions.</li>
-                <li><strong>Accommodation:</strong> Hotels are not included in the programme price. You can book your own, or ask us to arrange them in a separate quotation; hotels arranged by us follow separate payment and cancellation terms, shared before you confirm.</li>
-            </ul>
-            <p style="color:#ccc; margin-bottom:20px;">Send us your travel dates and flight times, and we will shape this private Cairo and Luxor route around your schedule.</p>
-            <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20request%20a%20private%20quote%20for%20the%205-Day%20Cairo%20%26%20Luxor%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn" style="display:inline-block; width:auto; padding:18px 30px; margin-bottom:40px;">Plan My Cairo &amp; Luxor Tour on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-
-            <div class="details-grid">
-                <div class="info-card">
-                    <h4>What Is Included</h4>
-                    <ul class="list-style inc">
-                        <li>Private air-conditioned transportation for the agreed sightseeing and transfers</li>
-                        <li>A licensed private tour guide during the guided visits</li>
-                        <li>Cairo Airport arrival pickup and hotel transfer (Day 1)</li>
-                        <li>Transfer to Cairo Airport for your domestic flight (Day 3)</li>
-                        <li>Luxor Airport arrival pickup and hotel transfer (Day 3)</li>
-                        <li>Transfer to Luxor Airport for departure (Day 5)</li>
-                        <li>Hotel pickup and drop-off for the guided tours</li>
-                        <li>Bottled water during the guided tours</li>
-                        <li>Flexible scheduling and your choice of one Day 3 experience</li>
+            <section class="mr-tour-section">
+                <div class="mr-card mr-card-pad">
+                    <h3 class="mr-card-title">Optional Extras</h3>
+                    <p class="mr-card-text">Subject to availability and timing, at a separately agreed cost.</p>
+                    <ul class="mr-opt-list">
+                        <li>Khan el-Khalili experience or Nile felucca ride (Day 1)</li>
+                        <li>Entry inside the Great Pyramid and a camel ride (Day 2)</li>
+                        <li>Separately ticketed tombs, including Tutankhamun's (Day 4)</li>
+                        <li>Help arranging your domestic flights, including a return flight from Luxor to Cairo</li>
+                        <li>Hotel arrangements through a separate quotation</li>
                     </ul>
                 </div>
-                <div class="info-card">
-                    <h4>What Is Excluded</h4>
-                    <ul class="list-style exc">
-                        <li>Hotel accommodation</li>
-                        <li>International flights</li>
-                        <li>Domestic flights (Cairo–Luxor and any optional Luxor–Cairo flight)</li>
-                        <li>Egyptian entry visa fees</li>
-                        <li>Archaeological site and museum entrance tickets</li>
-                        <li>Breakfast, lunch and dinner</li>
-                        <li>Personal expenses</li>
-                        <li>Optional activities</li>
-                        <li>Separately ticketed pyramid interiors or tombs</li>
-                    </ul>
+            </section>
+
+            <section class="mr-tour-section" aria-labelledby="which-short-programme-is-right-for-you-heading">
+                <h2 id="which-short-programme-is-right-for-you-heading">Which Short Programme Is Right for You?</h2>
+                <p>All four programmes are fully private, with a licensed guide and private air-conditioned transportation. They differ in how many tours you take, how much flexibility you have, and whether you travel beyond Cairo.</p>
+                <div class="mr-option-grid mr-option-grid-2">
+                    <div class="mr-card mr-card-pad mr-option">
+                        <h3 class="mr-card-title"><a href="/itinerary-2-tours/">2-Tour Cairo Highlights</a></h3>
+                        <p>Two private tours of your choice from our seven Cairo-based tours, taken on the days that suit you. Includes a complimentary private arrival airport transfer. Best for short breaks, business extensions and stopovers of a couple of days.</p>
+                    </div>
+                    <div class="mr-card mr-card-pad mr-option">
+                        <h3 class="mr-card-title"><a href="/itinerary-3-days/">3-Day Custom Cairo &amp; Day-Trip Itinerary</a></h3>
+                        <p>Three private tours across three days, usually two core days in Greater Cairo plus Old Cairo or a full-day trip to Alexandria or Fayoum. Includes a complimentary private arrival airport transfer. Best for first-time visitors with three full days.</p>
+                    </div>
+                    <div class="mr-card mr-card-pad mr-option">
+                        <h3 class="mr-card-title"><a href="/itinerary-4-tours/">4-Tour Cairo, Alexandria &amp; Fayoum Package</a></h3>
+                        <p>Four private tours of your choice, which do not have to be on consecutive days and can be spread across a 5- to 7-day stay. Includes a complimentary private arrival airport transfer. Best for travelers who want monuments and a day trip without rushing.</p>
+                    </div>
+                    <div class="mr-card mr-card-accent-top mr-card-pad mr-option">
+                        <h3 class="mr-card-title">5-Day Private Cairo &amp; Luxor Tour (this programme)</h3>
+                        <p>A set five-day route: Giza and the Grand Egyptian Museum, a choice of Memphis, Saqqara &amp; Dahshur or Islamic &amp; Coptic Cairo, then a domestic flight to Luxor for the West and East Banks. Includes the four airport transfers listed above, in Cairo and Luxor; domestic flights are quoted separately. Best for travelers who want Cairo and Luxor in under a week.</p>
+                    </div>
                 </div>
-            </div>
-            <div class="info-card wide">
-                <h4>Optional Extras</h4>
-                <p style="color: #888; font-size: 0.9rem; margin-bottom: 20px;">Subject to availability and timing, at a separately agreed cost.</p>
-                <ul class="list-style opt">
-                    <li>Khan el-Khalili experience or Nile felucca ride (Day 1)</li>
-                    <li>Entry inside the Great Pyramid and a camel ride (Day 2)</li>
-                    <li>Separately ticketed tombs, including Tutankhamun's (Day 4)</li>
-                    <li>Help arranging your domestic flights, including a return flight from Luxor to Cairo</li>
-                    <li>Hotel arrangements through a separate quotation</li>
+            </section>
+
+            <section class="mr-tour-section" aria-labelledby="practical-notes-for-this-route-heading">
+                <h2 id="practical-notes-for-this-route-heading">Practical Notes for This Route</h2>
+                <ul class="mr-star-list">
+                    <li><strong>Flight times shape the plan.</strong> Please share your arrival, domestic and departure flight details as early as possible so we can plan Days 3 and 5 realistically.</li>
+                    <li><strong>Entrance tickets.</strong> Each site and museum has its own official ticket. You can buy them yourself or ask us to include them in your quotation at an agreed cost; your quotation will always state clearly what is and isn't included. See our <a href="/process-policies/" class="internal-link mr-link">Booking Process &amp; Tour Policies</a>.</li>
+                    <li><strong>Domestic flights.</strong> Booking them is up to you: arrange them yourself or ask us to help.</li>
+                    <li><strong>Dress modestly</strong> for mosque and church visits if you choose Option B.</li>
+                    <li><strong>No deposit is required.</strong> Payment is made when you meet your guide.</li>
                 </ul>
-            </div>
+            </section>
         </div>
 
-        <aside>
-            <div class="booking-sidebar">
-                <h2 class="playfair gold-text">Plan Your 5-Day Route</h2>
-                <p style="color: #888; margin-top: 15px;">Tell us your travel dates and flight times, and we'll shape this private Cairo and Luxor route around your schedule.</p>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20request%20a%20private%20quote%20for%20the%205-Day%20Cairo%20%26%20Luxor%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn" style="margin-top: 30px;">Get 5-Day Offer<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <div class="tb-split">
-                    <p class="tb-head">Private guiding &amp; transport</p>
-                    <ul class="tb-list" role="list" aria-label="Private guiding booking assurances">
+        <aside aria-label="Booking">
+            <div class="mr-card mr-card-feature mr-sidebar">
+                <h2 class="mr-sidebar-title">Plan Your 5-Day Route</h2>
+                <p class="mr-sidebar-text">Tell us your travel dates and flight times, and we'll shape this private Cairo and Luxor route around your schedule.</p>
+                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20request%20a%20private%20quote%20for%20the%205-Day%20Cairo%20%26%20Luxor%20Tour." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary mr-btn-block">Get 5-Day Offer<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <div class="mr-trust-split">
+                    <p class="mr-trust-head">Private guiding &amp; transport</p>
+                    <ul class="mr-trust-list" role="list" aria-label="Private guiding booking assurances">
                         <li>No deposit</li>
                         <li>Free cancellation</li>
                         <li>Pay when you meet your guide</li>
                     </ul>
-                    <p class="tb-head">Hotels &amp; domestic flights</p>
-                    <ul class="tb-terms">
+                    <p class="mr-trust-head">Hotels &amp; domestic flights</p>
+                    <ul class="mr-terms-list">
                         <li>Hotels: book your own, or ask us to arrange them in a separate quotation; separate payment and cancellation terms apply</li>
                         <li>Domestic flights we help arrange: the airline&#x27;s terms apply</li>
                     </ul>
-                    <p class="tb-note">Direct reply on WhatsApp · <a href="/process-policies/">Booking policies</a></p>
+                    <p class="mr-trust-note">Direct reply on WhatsApp · <a href="/process-policies/">Booking policies</a></p>
                 </div>
             </div>
         </aside>
     </div>
 
-    <section>
-        <h2 class="option-heading">Which Short Programme Is Right for You?</h2>
-        <p style="color:#ccc; margin-bottom:25px;">All four programmes are fully private, with a licensed guide and private air-conditioned transportation. They differ in how many tours you take, how much flexibility you have, and whether you travel beyond Cairo.</p>
-        <div class="details-grid">
-            <div class="info-card">
-                <h3 style="color:var(--gold); font-family:'Playfair Display', 'Playfair Display Fallback', serif; font-size:var(--mr-fs-card); line-height:var(--mr-lh-card); margin-bottom:15px;"><a href="/itinerary-2-tours/">2-Tour Cairo Highlights</a></h3>
-                <p style="color:#aaa;">Two private tours of your choice from our seven Cairo-based tours, taken on the days that suit you. Includes a complimentary private arrival airport transfer. Best for short breaks, business extensions and stopovers of a couple of days.</p>
-            </div>
-            <div class="info-card">
-                <h3 style="color:var(--gold); font-family:'Playfair Display', 'Playfair Display Fallback', serif; font-size:var(--mr-fs-card); line-height:var(--mr-lh-card); margin-bottom:15px;"><a href="/itinerary-3-days/">3-Day Custom Cairo &amp; Day-Trip Itinerary</a></h3>
-                <p style="color:#aaa;">Three private tours across three days, usually two core days in Greater Cairo plus Old Cairo or a full-day trip to Alexandria or Fayoum. Includes a complimentary private arrival airport transfer. Best for first-time visitors with three full days.</p>
-            </div>
-            <div class="info-card">
-                <h3 style="color:var(--gold); font-family:'Playfair Display', 'Playfair Display Fallback', serif; font-size:var(--mr-fs-card); line-height:var(--mr-lh-card); margin-bottom:15px;"><a href="/itinerary-4-tours/">4-Tour Cairo, Alexandria &amp; Fayoum Package</a></h3>
-                <p style="color:#aaa;">Four private tours of your choice, which do not have to be on consecutive days and can be spread across a 5- to 7-day stay. Includes a complimentary private arrival airport transfer. Best for travelers who want monuments and a day trip without rushing.</p>
-            </div>
-            <div class="info-card">
-                <h3 style="color:var(--gold); font-family:'Playfair Display', 'Playfair Display Fallback', serif; font-size:var(--mr-fs-card); line-height:var(--mr-lh-card); margin-bottom:15px;">5-Day Private Cairo &amp; Luxor Tour (this programme)</h3>
-                <p style="color:#aaa;">A set five-day route: Giza and the Grand Egyptian Museum, a choice of Memphis, Saqqara &amp; Dahshur or Islamic &amp; Coptic Cairo, then a domestic flight to Luxor for the West and East Banks. Includes the four airport transfers listed above, in Cairo and Luxor; domestic flights are quoted separately. Best for travelers who want Cairo and Luxor in under a week.</p>
-            </div>
-        </div>
+
+
+    <section class="mr-tour-section mr-related" aria-labelledby="more-itineraries-heading">
+        <h2 id="more-itineraries-heading">Explore More Egypt Itineraries</h2>
+        <p class="mr-more">Prefer to stay in Cairo? See the <a href="/itinerary-3-days/" class="internal-link mr-link">3-Day Custom Cairo Itinerary</a>. Have more time for Aswan and Abu Simbel? Compare our <a href="/itinerary-8-days/" class="internal-link mr-link">8-Day Egypt Tour</a>. Curious what other travelers say? Read our <a href="/egypt-tour-reviews/" class="internal-link mr-link">guest reviews</a>.</p>
     </section>
 
-    <section>
-        <h2 class="option-heading">Practical Notes for This Route</h2>
-        <ul class="notes-list">
-            <li><strong>Flight times shape the plan.</strong> Please share your arrival, domestic and departure flight details as early as possible so we can plan Days 3 and 5 realistically.</li>
-            <li><strong>Entrance tickets.</strong> Each site and museum has its own official ticket. You can buy them yourself or ask us to include them in your quotation at an agreed cost; your quotation will always state clearly what is and isn't included. See our <a href="/process-policies/" class="internal-link">Booking Process &amp; Tour Policies</a>.</li>
-            <li><strong>Domestic flights.</strong> Booking them is up to you: arrange them yourself or ask us to help.</li>
-            <li><strong>Dress modestly</strong> for mosque and church visits if you choose Option B.</li>
-            <li><strong>No deposit is required.</strong> Payment is made when you meet your guide.</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2 class="option-heading">Explore More Egypt Itineraries</h2>
-        <p style="color:#ccc;">Prefer to stay in Cairo? See the <a href="/itinerary-3-days/" class="internal-link">3-Day Custom Cairo Itinerary</a>. Have more time for Aswan and Abu Simbel? Compare our <a href="/itinerary-8-days/" class="internal-link">8-Day Egypt Tour</a>. Curious what other travelers say? Read our <a href="/egypt-tour-reviews/" class="internal-link">guest reviews</a>.</p>
-    </section>
-
-    <section class="faq-wrap">
-        <h2 class="playfair gold-text text-center">Frequently Asked Questions</h2>
-        <div class="faq-item">
-            <strong>Can we do both Day 3 options?</strong>
-            <p>Day 3 includes one of the two options. If both interest you, mention it when you request your quote and we will discuss what is realistic for your dates.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Are hotels and flights included?</strong>
-            <p>No. Hotels are not included in the programme price: you can book your own, or ask us to arrange them in a separate quotation. International flights are not included. Domestic flights are also not included: you can book them yourself or ask us to help arrange them at an agreed additional cost. Flights we help arrange follow the airline's own booking, payment and cancellation conditions, shared before you confirm. Hotels you book yourself follow the hotel's own terms, and hotels arranged by us follow separate payment and cancellation terms, shared before you confirm; our free cancellation covers the private guiding and transport we provide.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Can the tour end in Cairo instead of Luxor?</strong>
-            <p>Yes. The program normally ends in Luxor, but a return flight to Cairo can be arranged as an optional service at an additional cost.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Will Merna or Rania guide us?</strong>
-            <p>In Cairo, you can request Merna or Rania personally, subject to availability. In Luxor, you are guided by a licensed member of our team, and a licensed female guide is available on request, subject to availability. Otherwise, they assign a suitable guide from their team of 32 licensed male and female guides, with guiding available in nine languages, subject to availability.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Which airport transfers are included?</strong>
-            <p>Your Cairo Airport arrival pickup on Day 1, the transfer to Cairo Airport for your domestic flight and the Luxor Airport arrival pickup on Day 3, and the transfer to Luxor Airport for your departure on Day 5.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Are entrance tickets included?</strong>
-            <p>Entrance tickets are not included by default. Each site and museum has its own official ticket. You can buy them yourself or ask us to include them in your quotation at an agreed cost, and your quotation will always state clearly what is and isn't included.</p>
+    <section class="mr-faq mr-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="mr-faq-title">Frequently Asked Questions</h2>
+        <div class="mr-faq-list">
+            <div class="mr-faq-item">
+                <h3>Can we do both Day 3 options?</h3>
+                <p>Day 3 includes one of the two options. If both interest you, mention it when you request your quote and we will discuss what is realistic for your dates.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Are hotels and flights included?</h3>
+                <p>No. Hotels are not included in the programme price: you can book your own, or ask us to arrange them in a separate quotation. International flights are not included. Domestic flights are also not included: you can book them yourself or ask us to help arrange them at an agreed additional cost. Flights we help arrange follow the airline's own booking, payment and cancellation conditions, shared before you confirm. Hotels you book yourself follow the hotel's own terms, and hotels arranged by us follow separate payment and cancellation terms, shared before you confirm; our free cancellation covers the private guiding and transport we provide.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Can the tour end in Cairo instead of Luxor?</h3>
+                <p>Yes. The program normally ends in Luxor, but a return flight to Cairo can be arranged as an optional service at an additional cost.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Will Merna or Rania guide us?</h3>
+                <p>In Cairo, you can request Merna or Rania personally, subject to availability. In Luxor, you are guided by a licensed member of our team, and a licensed female guide is available on request, subject to availability. Otherwise, they assign a suitable guide from their team of 32 licensed male and female guides, with guiding available in nine languages, subject to availability.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Which airport transfers are included?</h3>
+                <p>Your Cairo Airport arrival pickup on Day 1, the transfer to Cairo Airport for your domestic flight and the Luxor Airport arrival pickup on Day 3, and the transfer to Luxor Airport for your departure on Day 5.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Are entrance tickets included?</h3>
+                <p>Entrance tickets are not included by default. Each site and museum has its own official ticket. You can buy them yourself or ask us to include them in your quotation at an agreed cost, and your quotation will always state clearly what is and isn't included.</p>
+            </div>
         </div>
     </section>
 </main>
 
-<footer class="master-footer">
-    <div class="container footer-grid">
-        <div class="footer-col">
-            <div class="footer-brand"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" style="height: 50px; margin-bottom: 25px;" width="75" height="50" decoding="async"></div>
-            <p style="color: #777; font-size: 0.85rem; line-height: 1.8;">Official Licensed Private Tour Guides providing guided archaeological experiences and full trip planning across Egypt.</p>
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
+                <p>Official Licensed Private Tour Guides providing guided archaeological experiences and full trip planning across Egypt.</p>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://mmernaguide.info/">Home Page</a></li>
+                    <li><a href="/day-tours/">Daily Private Tours</a></li>
+                    <li><a href="/itineraries/">Multi-Day Programs</a></li>
+                    <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
+                    <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                    <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Explore</h2>
-            <ul class="footer-links">
-                <li><a href="https://mmernaguide.info/">Home Page</a></li>
-                <li><a href="/day-tours/">Daily Private Tours</a></li>
-                <li><a href="/itineraries/">Multi-Day Programs</a></li>
-                <li><a href="/transportation/">Private Transport</a></li>
-            </ul>
+        <div class="mr-footer-bottom">
+            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
         </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Planning</h2>
-            <ul class="footer-links">
-                <li><a href="/about/">Our Story</a></li>
-                <li><a href="/things-to-do-in-cairo/">Activities</a></li>
-                <li><a href="/process-policies/">Policies</a></li>
-                <li><a href="/contact/">Contact Us</a></li>
-                <li><a href="/privacy-policy/">Privacy Policy</a></li>
-                <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
-            </ul>
-        </div>
-        <div class="footer-col">
-            <h2 class="footer-head">Social</h2>
-            <ul class="footer-links">
-                <li><a href="https://www.facebook.com/mmernaguide">Facebook</a></li>
-                <li><a href="https://www.instagram.com/mmerna.guide/">Instagram</a></li>
-                <li><a href="https://www.tiktok.com/@egyptiantour.guide">TikTok</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="copyright-center">
-        © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA & RANIA. ALL RIGHTS RESERVED.
     </div>
 </footer>
 
-<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)"><img src="/whatsapp-icon.svg" alt="" width="35" aria-hidden="true"></a></aside>
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)"><img src="/whatsapp-icon.svg" alt="" width="35" aria-hidden="true"></a></aside>
 
 <script>
     const hb = document.getElementById('hamburger');
@@ -638,6 +570,7 @@
             });
         })();
     </script>
+<script src="/wa-float.js?v=2" defer></script>
 <script src="/copyright-year.js" defer></script>
 </body>
 </html>
