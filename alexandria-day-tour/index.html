@@ -168,112 +168,28 @@
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 600 900; size-adjust: 100.50%; ascent-override: 104.48%; descent-override: 34.83%; line-gap-override: 9.95%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
         @font-face { font-family: 'Playfair Display Fallback'; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold'); font-weight: 100 900; size-adjust: 105.54%; ascent-override: 102.52%; descent-override: 23.78%; line-gap-override: 0.00%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-        :root {
-            --gold: #C5A059;
-            --bg-dark: #0F0F0F;
-            --card-bg: #1A1A1A;
-            --white: #FFFFFF;
-            --text-gray: #A0A0A0;
-            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-
+        /* Page base. Components (header, hero, cards, sidebar, FAQ, footer) come from /components.css */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
-        body { background: var(--bg-dark); color: var(--white); overflow-x: hidden; scroll-behavior: smooth; }
-        .playfair { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
-        .container { max-width: 1300px; margin: 0 auto; width: 92%; }
-        .gold-text { color: var(--gold); }
-        
-        /* --- Navigation --- */
-        .main-header { background: rgba(15, 15, 15, 0.98); padding: 20px 0; border-bottom: 1px solid rgba(197, 160, 89, 0.1); position: sticky; top: 0; z-index: 4000; }
-        .header-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 50px; display: block; margin-bottom: 7px; }
-        .nav-container { flex-grow: 1; display: flex; justify-content: center; }
-        .nav-menu { list-style: none; display: flex; gap: 30px; }
-        .nav-menu a { text-decoration: none; color: var(--white); font-size: 0.75rem; white-space: nowrap; letter-spacing: 2px; text-transform: uppercase; transition: var(--transition); }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
-
-        .hamburger { display: none; cursor: pointer; background: none; border: none; z-index: 5000; }
-        .hamburger span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.4s; }
-        
-        @media (max-width: 992px) {
-            .hamburger { display: block; }
-            .nav-container { position: fixed; right: -100%; top: 0; width: 100%; height: 100vh; background: #0A0A0A; flex-direction: column; justify-content: center; transition: 0.5s; z-index: 4500; visibility: hidden; }
-            .nav-container.active { right: 0; visibility: visible; }
-            .nav-menu { flex-direction: column; align-items: center; gap: 30px; }
-            .nav-menu a { font-size: 1.5rem; }
-            .hamburger.open span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
-            .hamburger.open span:nth-child(2) { opacity: 0; }
-            .hamburger.open span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+        html { overflow-x: clip; scroll-behavior: smooth; }
+        body { background: #0F0F0F; color: #FFFFFF; overflow-x: clip; }
+        a { color: #C5A059; text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #FFFFFF; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #C5A059; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
-
-        /* --- Tour Styles --- */
-        .breadcrumbs { padding: 30px 0 10px; font-size: var(--mr-fs-crumb); color: #7d7d7d; text-transform: uppercase; letter-spacing: var(--mr-ls-crumb); }
-        .breadcrumbs a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-        .hero-banner { text-align: center; margin-bottom: 40px; }
-        .hero-banner > h1 { font-size: var(--mr-fs-h1); line-height: var(--mr-lh-h1); text-wrap: balance; }
-        .hero-banner > p { font-size: var(--mr-fs-lead); line-height: var(--mr-lh-lead); }
-        .hero-banner img { width: 100%; height: 550px; object-fit: cover; object-position: 20% 50%; border-radius: 4px; border: 1px solid rgba(197,160,89,0.1); margin-top: 20px; }
-
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 40px 0; }
-        .gallery-grid img { width: 100%; height: 200px; object-fit: cover; border: 1px solid #222; border-radius: 8px; transition: 0.3s; }
-        .gallery-grid img:hover { border-color: var(--gold); transform: translateY(-5px); }
-        .gallery-grid img.pos-30 { object-position: 50% 30%; }
-        .gallery-grid img.pos-left { object-position: 30% 50%; }
-
-        .tour-content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 60px; margin-bottom: 80px; }
-        .info-block h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); margin-bottom: 25px; border-bottom: 1px solid rgba(197,160,89,0.1); padding-bottom: 10px; line-height: var(--mr-lh-h2); }
-        .info-block p { line-height: var(--mr-lh-body); color: #ccc; margin-bottom: 30px; font-size: var(--mr-fs-body); max-width: var(--mr-measure); }
-        .internal-link { color: var(--gold); text-decoration: underline; font-weight: 600; }
-        
-        .check-list { list-style: none; margin-bottom: 40px; }
-        .check-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 15px; color: #aaa; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); }
-        .check-list li::before { content: "✔"; color: var(--gold); font-weight: bold; }
-        
-        .excluded-list li::before { content: "✕"; color: #777; font-weight: bold; }
-
-        .booking-sidebar { background: var(--card-bg); border: 1px solid var(--gold); padding: 40px; position: sticky; top: 120px; }
-        .booking-sidebar h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 20px; line-height: var(--mr-lh-card); }
-        .sidebar-btn { display: block; width: 100%; padding: 18px; background: var(--gold); color: #000; text-align: center; text-decoration: none; font-weight: var(--mr-fw-btn); text-transform: uppercase; letter-spacing: var(--mr-ls-btn); transition: 0.3s; font-size: var(--mr-fs-btn); line-height: var(--mr-lh-btn); }
-        .sidebar-btn:hover { background: #fff; }
-
-        /* --- FAQ --- */
-        .faq-section { margin-bottom: 100px; padding-top: 40px; border-top: 1px solid #222; }
-        .faq-item { border-bottom: 1px solid #222; padding: 25px 0; max-width: var(--mr-measure-faq); margin-left: auto; margin-right: auto; }
-        .faq-item strong { color: var(--gold); display: block; margin-bottom: 10px; font-size: var(--mr-fs-h3); line-height: var(--mr-lh-h3); }
-        .faq-item p { color: #888; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
-
-        .master-footer { background: #050505; padding: 100px 0 30px; border-top: 1px solid var(--gold); }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; }
-        .footer-head { color: var(--gold); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px; font-weight: 700; }
-        .footer-links a { color: #888; text-decoration: none; display: block; margin-bottom: 12px; font-size: 0.85rem; transition: 0.3s; }
-        .footer-links a:hover { color: var(--gold); padding-left: 8px; }
-
-        @media (max-width: 992px) {
-            .tour-content-grid { grid-template-columns: 1fr; }
-            .booking-sidebar { position: static; margin-top: 40px; }
-            .hero-banner img { height: 350px; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 600px) { .hero-banner img { height: auto; } }
-
-        .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
-        .wa-float:hover { transform: scale(1.1); }
-        /* Booking assurances (shared trust pattern) */
-        .tb-list { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,0.08); text-align: left; }
-        .tb-list li { display: flex; align-items: flex-start; gap: 10px; color: #d0d0d0; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin: 0 0 8px; }
-        .tb-list li::before { content: "\2713"; content: "\2713" / ""; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-        p.tb-note { margin: 12px 0 0; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-        .tb-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
     </style>
+    <link rel="stylesheet" href="/components.css?v=3">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
-<body>
+<body class="mr-ds">
 
-<header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
-        <nav class="nav-container" id="nav-container" aria-label="Main">
-            <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/" class="active">Our Tours</a></li>
@@ -283,155 +199,247 @@
                 <li><a href="/blogs/">Travel Guide</a></li>
             </ul>
         </nav>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main id="main-content" class="container">
-    <div class="breadcrumbs">
-        <a href="https://mmernaguide.info/">Home</a> › <a href="/day-tours/">Day Tours</a> › Alexandria
-    </div>
+<main id="main-content" class="mr-container">
+    <nav class="mr-breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://mmernaguide.info/">Home</a> › <a href="/day-tours/">Day Tours</a> › <span aria-current="page">Alexandria</span>
+    </nav>
 
-    <section class="hero-banner">
-        <h1 class="playfair gold-text">Alexandria Day Tour from Cairo</h1>
-        <p style="color: #888; margin-top: 10px;">Private 10–12-hour archaeological journey to the Pearl of the Mediterranean.</p>
-        <img src="/alexandria-qaitbay-citadel-private-tour-group.webp" alt="Private tour group standing by the harbor beside the walls of the Citadel of Qaitbay in Alexandria" width="1600" height="720" fetchpriority="high" decoding="async">
+    <section class="mr-tour-hero">
+        <div class="mr-hero-split">
+            <div>
+                <p class="mr-kicker">Private Day Tour from Cairo &amp; Giza</p>
+                <h1 class="mr-hero-title">Alexandria Day Tour from Cairo</h1>
+                <p class="mr-hero-lead">Private 10–12-hour archaeological journey to the Pearl of the Mediterranean.</p>
+                <ul class="mr-facts" role="list" aria-label="Quick tour information">
+                    <li class="mr-fact"><span class="mr-fact-label">Duration</span><span class="mr-fact-value">About 10–12 hours, including the drive from and back to Cairo or Giza</span></li>
+                    <li class="mr-fact"><span class="mr-fact-label">Tour Type</span><span class="mr-fact-value">100% private – no shared groups</span></li>
+                    <li class="mr-fact"><span class="mr-fact-label">Pickup</span><span class="mr-fact-value">Hotel pickup and drop-off in Cairo or Giza</span></li>
+                </ul>
+                <div class="mr-hero-cta"><a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20the%20Alexandria%20Day%20Tour%20from%20Cairo.%20Please%20confirm%20availability." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Check Availability on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></div>
+            </div>
+            <figure class="mr-hero-media mr-hero-media-natural">
+                <img src="/alexandria-qaitbay-citadel-private-tour-group.webp" alt="Private tour group standing by the harbor beside the walls of the Citadel of Qaitbay in Alexandria" width="1600" height="720" fetchpriority="high" decoding="async">
+            </figure>
+        </div>
+        <div class="mr-gallery mr-gallery-4">
+            <img src="/alex1.webp" alt="Two travelers on the harbor wall with the Citadel of Qaitbay behind them in Alexandria" srcset="/alex1-600w.webp 600w, /alex1-800w.webp 800w, /alex1.webp 1169w" sizes="(max-width: 624px) 92vw, (max-width: 949px) 46vw, (max-width: 1269px) 30vw, 315px" width="1169" height="768" fetchpriority="high" decoding="async">
+            <img src="/alexandria-kom-el-shoqafa-catacombs-interior-visitors.webp" alt="View looking up from inside the Catacombs of Kom El Shoqafa toward two visitors at an opening above" class="mr-pos-30" width="1204" height="1600" loading="lazy" decoding="async">
+            <img src="/alexandria-waterfront-private-tour-selfie.webp" alt="Two travelers taking a selfie on the Alexandria waterfront with fishing boats behind them" width="3264" height="1464" loading="lazy" decoding="async">
+            <img src="/cairo-to-alexandria-private-tour-road-trip.webp" alt="Smiling travelers inside a private air-conditioned vehicle on the road from Cairo to Alexandria" width="1599" height="1200" loading="lazy" decoding="async">
+        </div>
     </section>
 
-    <div class="gallery-grid">
-        <img src="/alex1.webp" alt="Two travelers on the harbor wall with the Citadel of Qaitbay behind them in Alexandria" srcset="/alex1-600w.webp 600w, /alex1-800w.webp 800w, /alex1.webp 1169w" sizes="(max-width: 624px) 92vw, (max-width: 949px) 46vw, (max-width: 1269px) 30vw, 315px" width="1169" height="768" fetchpriority="high" decoding="async">
-        <img src="/alexandria-kom-el-shoqafa-catacombs-interior-visitors.webp" alt="View looking up from inside the Catacombs of Kom El Shoqafa toward two visitors at an opening above" class="pos-30" width="1204" height="1600" loading="lazy" decoding="async">
-        <img src="/alexandria-waterfront-private-tour-selfie.webp" alt="Two travelers taking a selfie on the Alexandria waterfront with fishing boats behind them" width="3264" height="1464" loading="lazy" decoding="async">
-        <img src="/cairo-to-alexandria-private-tour-road-trip.webp" alt="Smiling travelers inside a private air-conditioned vehicle on the road from Cairo to Alexandria" width="1599" height="1200" loading="lazy" decoding="async">
-    </div>
+    <div class="mr-tour-layout">
+        <div class="mr-tour-content">
+            <section class="mr-tour-section" aria-labelledby="experience-heading">
+                <h2 id="experience-heading">The Mediterranean Experience</h2>
+                <p>Step away from the desert and breathe the Mediterranean air. Founded by Alexander the Great, Alexandria is a city where history meets the sea. On this private journey, we explore the 15th-century Citadel of Qaitbay, built on the site of the ancient Lighthouse of Alexandria.</p>
+                <p>You will see the striking modern architecture of the Bibliotheca Alexandrina, which honors the legacy of the ancient Library of Alexandria, and descend into the Catacombs of Kom El Shoqafa. Every step is curated and guided by a licensed Egyptologist for a deep, insightful experience.</p>
+                <p>Want Alexandria as part of a grand Egypt journey? Our <a href="/itinerary-12-days/" class="internal-link mr-link">12-Day Private Egypt Itinerary</a> combines this coastal escape with Cairo, Luxor, and Aswan. To see what to expect on the day, read our <a href="/post-alexandria-day/" class="internal-link mr-link">Alexandria day trip guide</a>.</p>
+            </section>
 
-    <div class="tour-content-grid">
-        <div class="info-block">
-            <h2>The Mediterranean Experience</h2>
-            <p>Step away from the desert and breathe the Mediterranean air. Founded by Alexander the Great, Alexandria is a city where history meets the sea. On this private journey, we explore the 15th-century Citadel of Qaitbay, built on the site of the ancient Lighthouse of Alexandria.</p>
-            
-            <p>You will see the striking modern architecture of the Bibliotheca Alexandrina, which honors the legacy of the ancient Library of Alexandria, and descend into the Catacombs of Kom El Shoqafa. Every step is curated and guided by a licensed Egyptologist for a deep, insightful experience.</p>
+            <section class="mr-tour-section" aria-labelledby="steps-heading">
+                <h2 id="steps-heading">Your Day in Alexandria</h2>
+                <p><em>About 10–12 hours in total, including the drive from and back to Cairo or Giza. The order and timing are planned with you around site opening hours and traffic.</em></p>
+                    <div class="mr-card mr-card-accent mr-card-pad">
+                        <ol class="mr-steps">
+                            <li><strong>1. Early hotel pickup in Cairo or Giza,</strong> then the drive along the desert road in a private air-conditioned vehicle.</li>
+                            <li><strong>2. The Catacombs of Kom El Shoqafa.</strong> Walk down into this Roman-era burial complex, where Egyptian, Greek and Roman art meet in carved tomb chambers and a banquet hall used for funeral feasts.</li>
+                            <li><strong>3. The Citadel of Qaitbay.</strong> Explore the stone halls and ramparts of the 15th-century fortress at the tip of the Eastern Harbour, with the sea around you.</li>
+                            <li><strong>4. A seaside break, on request.</strong> Lunch or coffee by the sea, paid separately.</li>
+                            <li><strong>5. The Bibliotheca Alexandrina.</strong> See the tilted, disc-shaped roof and the granite wall carved with characters from many of the world's scripts.</li>
+                            <li><strong>6. Return drive</strong> to your hotel in Cairo or Giza.</li>
+                        </ol>
+                    </div>
+            </section>
 
-            <p>Want Alexandria as part of a grand Egypt journey? Our <a href="/itinerary-12-days/" class="internal-link">12-Day Private Egypt Itinerary</a> combines this coastal escape with Cairo, Luxor, and Aswan. To see what to expect on the day, read our <a href="/post-alexandria-day/" class="internal-link">Alexandria day trip guide</a>.</p>
+            <section class="mr-tour-section" aria-labelledby="optional-heading">
+                <h2 id="optional-heading">Optional Stops</h2>
+                <p>These are not part of the standard itinerary. One or more can be added, depending on your preferences, the time available and site opening hours. Access and timing cannot be guaranteed, entrance tickets are paid separately unless included in your quotation, and each added stop makes the day longer.</p>
+                    <div class="mr-option-grid">
+                        <div class="mr-card mr-card-pad">
+                            <h3 class="mr-card-title">Pompey's Pillar</h3>
+                            <p class="mr-card-text">a Roman granite column standing among the remains of the ancient Serapeum.</p>
+                        </div>
+                        <div class="mr-card mr-card-pad">
+                            <h3 class="mr-card-title">The Roman Amphitheatre at Kom El Dikka</h3>
+                            <p class="mr-card-text">a Roman theatre with marble tiers, beside excavated remains of the ancient city.</p>
+                        </div>
+                        <div class="mr-card mr-card-pad">
+                            <h3 class="mr-card-title">Montaza Gardens</h3>
+                            <p class="mr-card-text">seaside gardens around the former royal palace, for a relaxed walk by the Mediterranean.</p>
+                        </div>
+                    </div>
+            </section>
 
-            <h2>Your Day in Alexandria</h2>
-            <p><em>About 10–12 hours in total, including the drive from and back to Cairo or Giza. The order and timing are planned with you around site opening hours and traffic.</em></p>
-            <p><strong>1. Early hotel pickup in Cairo or Giza,</strong> then the drive along the desert road in a private air-conditioned vehicle.</p>
-            <p><strong>2. The Catacombs of Kom El Shoqafa.</strong> Walk down into this Roman-era burial complex, where Egyptian, Greek and Roman art meet in carved tomb chambers and a banquet hall used for funeral feasts.</p>
-            <p><strong>3. The Citadel of Qaitbay.</strong> Explore the stone halls and ramparts of the 15th-century fortress at the tip of the Eastern Harbour, with the sea around you.</p>
-            <p><strong>4. A seaside break, on request.</strong> Lunch or coffee by the sea, paid separately.</p>
-            <p><strong>5. The Bibliotheca Alexandrina.</strong> See the tilted, disc-shaped roof and the granite wall carved with characters from many of the world's scripts.</p>
-            <p><strong>6. Return drive</strong> to your hotel in Cairo or Giza.</p>
+            <section class="mr-tour-section">
+                <div class="mr-incl-grid">
+                    <div class="mr-card mr-card-accent-top mr-card-pad">
+                        <h2>Included</h2>
+                        <ul class="mr-check-list">
+                            <li>Licensed Professional Egyptologist Guide</li>
+                            <li>Private Air-Conditioned Vehicle (HiAce/Sedan)</li>
+                            <li>Hotel Pickup & Drop-off (Cairo or Giza)</li>
+                            <li><strong>Guidance on Official Entrance Tickets</strong></li>
+                            <li>Chilled Bottled Water during the tour</li>
+                        </ul>
+                    </div>
+                    <div class="mr-card mr-card-pad">
+                        <h2>What is Excluded</h2>
+                        <ul class="mr-cross-list">
+                            <li>Site entrance tickets in Alexandria, unless included in your agreed quotation</li>
+                            <li>Lunch and Beverages during meals</li>
+                            <li>Gratuities for the Guide and Driver</li>
+                            <li>Any personal expenses or optional activities</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
 
-            <h2>Optional Stops</h2>
-            <p>These are not part of the standard itinerary. One or more can be added, depending on your preferences, the time available and site opening hours. Access and timing cannot be guaranteed, entrance tickets are paid separately unless included in your quotation, and each added stop makes the day longer.</p>
-            <p><strong>Pompey's Pillar:</strong> a Roman granite column standing among the remains of the ancient Serapeum.</p>
-            <p><strong>The Roman Amphitheatre at Kom El Dikka:</strong> a Roman theatre with marble tiers, beside excavated remains of the ancient city.</p>
-            <p><strong>Montaza Gardens:</strong> seaside gardens around the former royal palace, for a relaxed walk by the Mediterranean.</p>
+            <section class="mr-tour-section" aria-labelledby="good-heading">
+                <h2 id="good-heading">Good to Know</h2>
+                <div class="mr-card mr-card-accent mr-card-pad mr-divided">
+                        <p><strong>Walking:</strong> the catacombs are underground and reached by stairs, and the citadel has uneven stone floors and steps. If anyone in your group has mobility needs, tell us when you book so we can discuss what is practical.</p>
+                        <p><strong>Tickets:</strong> entrance tickets follow official requirements and availability. You can buy them yourself through official channels or ask us to include them in your quotation.</p>
+                        <p><strong>Pickup:</strong> pickup from areas outside standard Cairo and Giza hotel locations may carry an extra charge, confirmed in your quotation.</p>
+                    </div>
+            </section>
 
-            <h2>Included</h2>
-            <ul class="check-list">
-                <li>Licensed Professional Egyptologist Guide</li>
-                <li>Private Air-Conditioned Vehicle (HiAce/Sedan)</li>
-                <li>Hotel Pickup & Drop-off (Cairo or Giza)</li>
-                <li><strong>Guidance on Official Entrance Tickets</strong></li>
-                <li>Chilled Bottled Water during the tour</li>
-            </ul>
+            <section class="mr-tour-section" aria-labelledby="suits-heading">
+                <h2 id="suits-heading">Who This Tour Suits</h2>
+                <div class="mr-card mr-card-accent mr-card-pad mr-divided">
+                        <p><strong>Travellers who have already seen Giza</strong> and want a different side of Egypt: Greek, Roman and Islamic history by the sea.</p>
+                        <p><strong>Families and couples</strong> who prefer their own vehicle and breaks on a long day.</p>
+                        <p><strong>Guests staying several days in Cairo</strong> who would like a day by the Mediterranean. If 10–12 hours is too long for your group, tell us and we can suggest day tours closer to Cairo.</p>
+                    </div>
+            </section>
 
-            <h2>What is Excluded</h2>
-            <ul class="check-list excluded-list">
-                <li>Site entrance tickets in Alexandria, unless included in your agreed quotation</li>
-                <li>Lunch and Beverages during meals</li>
-                <li>Gratuities for the Guide and Driver</li>
-                <li>Any personal expenses or optional activities</li>
-            </ul>
+            <section class="mr-tour-section" aria-labelledby="why-heading">
+                <h2 id="why-heading">Why Book With Our Guides</h2>
+                <div class="mr-card mr-card-accent mr-card-pad mr-divided">
+                        <p><strong>Licensed guides who know Alexandria:</strong> Merna and Rania personally guide in Alexandria, as do other licensed guides from our team. Female guides can be requested, subject to availability.</p>
+                        <p><strong>One person coordinates the day:</strong> your guide manages timing, tickets and the order of visits, and adjusts the time at each site within the agreed tour length and site opening hours.</p>
+                    </div>
+            </section>
 
-            <h2>Good to Know</h2>
-            <p><strong>Walking:</strong> the catacombs are underground and reached by stairs, and the citadel has uneven stone floors and steps. If anyone in your group has mobility needs, tell us when you book so we can discuss what is practical.</p>
-            <p><strong>Tickets:</strong> entrance tickets follow official requirements and availability. You can buy them yourself through official channels or ask us to include them in your quotation.</p>
-            <p><strong>Pickup:</strong> pickup from areas outside standard Cairo and Giza hotel locations may carry an extra charge, confirmed in your quotation.</p>
-
-            <h2>Who This Tour Suits</h2>
-            <p><strong>Travellers who have already seen Giza</strong> and want a different side of Egypt: Greek, Roman and Islamic history by the sea.</p>
-            <p><strong>Families and couples</strong> who prefer their own vehicle and breaks on a long day.</p>
-            <p><strong>Guests staying several days in Cairo</strong> who would like a day by the Mediterranean. If 10–12 hours is too long for your group, tell us and we can suggest day tours closer to Cairo.</p>
-
-            <h2>Why Book With Our Guides</h2>
-            <p><strong>Licensed guides who know Alexandria:</strong> Merna and Rania personally guide in Alexandria, as do other licensed guides from our team. Female guides can be requested, subject to availability.</p>
-            <p><strong>One person coordinates the day:</strong> your guide manages timing, tickets and the order of visits, and adjusts the time at each site within the agreed tour length and site opening hours.</p>
-
-            <h2>Plan Your Day in Alexandria</h2>
-            <p>Tell us your date, hotel and group size, and we will confirm availability and plan your day.</p>
-            <p><a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20the%20Alexandria%20Day%20Tour%20from%20Cairo.%20Please%20confirm%20availability." target="_blank" rel="noopener noreferrer" class="sidebar-btn">Ask on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            <section class="mr-tour-section" aria-labelledby="plan-heading">
+                <div class="mr-card mr-card-accent-top mr-card-pad mr-cta-box">
+                    <h2 id="plan-heading">Plan Your Day in Alexandria</h2>
+                    <p>Tell us your date, hotel and group size, and we will confirm availability and plan your day.</p>
+                    <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20the%20Alexandria%20Day%20Tour%20from%20Cairo.%20Please%20confirm%20availability." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Ask on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                </div>
+            </section>
         </div>
 
-        <aside>
-            <div class="booking-sidebar">
-                <h3>Private Booking</h3>
-                <p>Enjoy a bespoke 100% private itinerary. No shared groups, no rushing.</p>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20the%20Alexandria%20Day%20Tour%20from%20Cairo.%20Please%20confirm%20availability." target="_blank" rel="noopener noreferrer" class="sidebar-btn">Check Availability<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <ul class="tb-list" role="list" aria-label="Booking assurances">
+        <aside aria-label="Booking">
+            <div class="mr-card mr-card-feature mr-sidebar">
+                <h3 class="mr-sidebar-title">Private Booking</h3>
+                <p class="mr-sidebar-text">Enjoy a bespoke 100% private itinerary. No shared groups, no rushing.</p>
+                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I'd%20like%20to%20book%20the%20Alexandria%20Day%20Tour%20from%20Cairo.%20Please%20confirm%20availability." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary mr-btn-block">Check Availability<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <ul class="mr-trust-list" role="list" aria-label="Booking assurances">
                     <li>No deposit</li>
                     <li>Free cancellation</li>
                     <li>Pay when you meet your guide (cash or agreed bank transfer)</li>
                     <li>Hotel pickup and drop-off in Cairo or Giza</li>
                 </ul>
-                <p class="tb-note">Standard private tour terms. <a href="/process-policies/">Booking policies</a></p>
+                <p class="mr-trust-note">Standard private tour terms. <a href="/process-policies/">Booking policies</a></p>
             </div>
         </aside>
     </div>
 
-    <section class="faq-section">
-        <h2 class="playfair gold-text" style="text-align: center; margin-bottom: 40px;">Tour Intelligence (FAQ)</h2>
-        <div class="faq-item">
-            <strong>How long is the drive from Cairo to Alexandria?</strong>
-            <p>The journey takes approximately 3 hours each way via the desert road, conducted in a modern, private air-conditioned vehicle for your comfort.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Is the tour itinerary flexible?</strong>
-            <p>Yes. As this is a private tour, we can adjust the time spent at each site or add a stop at a seaside cafe based on your preference.</p>
-        </div>
-        <div class="faq-item">
-            <strong>What should I wear for the Alexandria tour?</strong>
-            <p>Comfortable walking shoes are recommended for the Catacombs and Citadel. Modest clothing is best for the library and city walking.</p>
-        </div>
-        <div class="faq-item">
-            <strong>How long is the whole day?</strong>
-            <p>Plan for about 10–12 hours in total, including the drive. The exact length depends on traffic, your pickup point and the time you spend at each site.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Can we add Pompey's Pillar, the Roman Amphitheatre or Montaza Gardens?</strong>
-            <p>Yes, as optional stops. They are not part of the standard itinerary and depend on your preferences, the time available and site opening hours. Entrance tickets are paid separately unless included in your quotation.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Is the Alexandria tour suitable for children?</strong>
-            <p>Yes, if your children are comfortable with a long day. You have your own vehicle, so breaks can be planned as needed. Child seats are available by prior arrangement, subject to availability, at an additional charge.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Can a female guide lead the Alexandria tour?</strong>
-            <p>Yes. Merna and Rania both personally guide in Alexandria, and other licensed female guides from our team can be requested, subject to availability.</p>
-        </div>
-        <div class="faq-item">
-            <strong>Do we need to pay in advance?</strong>
-            <p>No deposit is needed for standard private tours. You pay when you meet your guide, in cash or by bank transfer in USD, EUR or EGP.</p>
+    <section class="mr-faq mr-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="mr-faq-title">Tour Intelligence (FAQ)</h2>
+        <div class="mr-faq-list">
+            <div class="mr-faq-item">
+                <h3>How long is the drive from Cairo to Alexandria?</h3>
+                <p>The journey takes approximately 3 hours each way via the desert road, conducted in a modern, private air-conditioned vehicle for your comfort.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Is the tour itinerary flexible?</h3>
+                <p>Yes. As this is a private tour, we can adjust the time spent at each site or add a stop at a seaside cafe based on your preference.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>What should I wear for the Alexandria tour?</h3>
+                <p>Comfortable walking shoes are recommended for the Catacombs and Citadel. Modest clothing is best for the library and city walking.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>How long is the whole day?</h3>
+                <p>Plan for about 10–12 hours in total, including the drive. The exact length depends on traffic, your pickup point and the time you spend at each site.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Can we add Pompey's Pillar, the Roman Amphitheatre or Montaza Gardens?</h3>
+                <p>Yes, as optional stops. They are not part of the standard itinerary and depend on your preferences, the time available and site opening hours. Entrance tickets are paid separately unless included in your quotation.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Is the Alexandria tour suitable for children?</h3>
+                <p>Yes, if your children are comfortable with a long day. You have your own vehicle, so breaks can be planned as needed. Child seats are available by prior arrangement, subject to availability, at an additional charge.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Can a female guide lead the Alexandria tour?</h3>
+                <p>Yes. Merna and Rania both personally guide in Alexandria, and other licensed female guides from our team can be requested, subject to availability.</p>
+            </div>
+            <div class="mr-faq-item">
+                <h3>Do we need to pay in advance?</h3>
+                <p>No deposit is needed for standard private tours. You pay when you meet your guide, in cash or by bank transfer in USD, EUR or EGP.</p>
+            </div>
         </div>
     </section>
 </main>
 
-<footer class="master-footer">
-    <div class="container footer-grid">
-        <div class="footer-brand">
-            <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" style="height: 60px; margin-bottom: 25px;" width="90" height="60" decoding="async">
-            <p style="color: #777; font-size: 0.85rem; line-height: 1.8;">Official Licensed Private Tour Guides providing authentic archaeological experiences in Egypt.</p>
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
+                <p>Official Licensed Private Tour Guides providing authentic archaeological experiences in Egypt.</p>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://mmernaguide.info/">Home Page</a></li>
+                    <li><a href="/day-tours/">Daily Private Tours</a></li>
+                    <li><a href="/itineraries/">Multi-Day Programs</a></li>
+                    <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
+                    <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                    <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </div>
         </div>
-        <div><h2 class="footer-head">Explore</h2><div class="footer-links"><a href="https://mmernaguide.info/">Home</a><a href="/tours/">Our Tours</a><a href="/day-tours/">Day Tours</a></div></div>
-        <div><h2 class="footer-head">Direct</h2><div class="footer-links"><a href="mailto:mmernaguide@mmernaguide.info">Email Us</a><a href="https://wa.me/201029545765">WhatsApp</a><a href="/privacy-policy/">Privacy Policy</a><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></div></div>
-        <div><h2 class="footer-head">Social</h2><div class="footer-links"><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></div></div>
+        <div class="mr-footer-bottom">
+            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
+        </div>
     </div>
-    <p style="margin-top: 50px; color: #777; font-size: 0.8rem; text-align: center;">© <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.</p>
 </footer>
 
-<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)"><img src="/whatsapp-icon.svg" alt="" width="35" aria-hidden="true"></a></aside>
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)"><img src="/whatsapp-icon.svg" alt="" width="35" aria-hidden="true"></a></aside>
 
 <script>
     const hb = document.getElementById('hamburger');
@@ -481,6 +489,7 @@
             });
         })();
     </script>
+<script src="/wa-float.js?v=2" defer></script>
 <script src="/copyright-year.js" defer></script>
 </body>
 </html>

@@ -267,3 +267,84 @@
     .mr-ds .mr-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
     .mr-ds .mr-gallery > :first-child { grid-column: 1 / -1; }
 }
+
+/* =====================================================================
+ * 10. Day-tour extended components (Phase 4C-2). Optional blocks for tour
+ *     pages with richer content: attractions, packages, activities, notes,
+ *     photo grids, related tours and a closing call to action.
+ * ===================================================================== */
+
+/* Hero extras */
+.mr-ds .mr-hero-sub { color: var(--mr-text-muted); font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin: -10px 0 24px; max-width: var(--mr-measure); }
+.mr-ds .mr-hero-media-natural img { aspect-ratio: auto; }   /* wide photos shown whole */
+
+/* Card headings that are links (related tours) */
+.mr-ds .mr-card-title a { color: var(--mr-gold); text-decoration: none; }
+.mr-ds .mr-card-title a:hover { color: #FFFFFF; }
+.mr-ds .mr-card-title a:focus-visible { outline: 2px solid var(--mr-gold); outline-offset: 3px; }
+
+/* In-content booking button */
+.mr-ds .mr-inline-cta { margin-top: 8px; }
+
+/* Attraction / site cards with an optional photo */
+.mr-ds .mr-attraction { padding: 30px 28px; margin-top: 22px; }
+.mr-ds .mr-attraction-media { margin: 18px 0 0; }
+.mr-ds .mr-attraction-media img { display: block; width: 100%; max-width: 720px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; border: 1px solid #2A2A2A; border-radius: var(--mr-radius); }
+.mr-ds .mr-attraction-media.mr-media-portrait img { max-width: 420px; aspect-ratio: 3 / 4; }
+
+/* Notes */
+.mr-ds .mr-tour-section .mr-note, .mr-ds .mr-note { background: rgba(197, 160, 89, 0.07); border: 1px solid rgba(197, 160, 89, 0.28); border-radius: var(--mr-radius); padding: 18px 20px; margin-top: 22px; max-width: none; color: #DCDCDC; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
+.mr-ds .mr-tour-section .mr-note-dark, .mr-ds .mr-note-dark { background: #101010; border-color: rgba(197, 160, 89, 0.25); padding: 16px 18px; color: #D6D6D6; }
+.mr-ds .mr-card .mr-note { margin-top: 18px; }
+.mr-ds .mr-tour-section .mr-note + .mr-note { margin-top: 12px; }
+
+/* Packages */
+.mr-ds .mr-package-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+.mr-ds .mr-package { display: flex; flex-direction: column; padding: 26px 24px; }
+.mr-ds .mr-tour-section .mr-package p { color: #C4C4C4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin: 0 0 16px; }
+.mr-ds .mr-tour-section .mr-package .mr-package-note { margin: auto 0 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); color: #A8A8A8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
+.mr-ds .mr-package .mr-check-list { margin-bottom: 18px; }
+
+/* Optional activities with photos */
+.mr-ds .mr-activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+.mr-ds .mr-activity { display: flex; flex-direction: column; overflow: hidden; }
+.mr-ds .mr-activity > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 1px solid var(--mr-border); }
+.mr-ds .mr-activity-body { padding: 22px; }
+.mr-ds .mr-tag { display: inline-block; color: var(--mr-gold); font-size: var(--mr-fs-label); font-weight: 600; letter-spacing: var(--mr-ls-label); text-transform: uppercase; border: 1px solid rgba(197, 160, 89, 0.4); border-radius: 3px; padding: 3px 8px; margin-bottom: 10px; }
+
+/* Photo grid (portrait guest photos); -2 = two landscape photos */
+.mr-ds .mr-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.mr-ds .mr-photo { margin: 0; overflow: hidden; }
+.mr-ds .mr-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.mr-ds .mr-photo-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mr-ds .mr-photo-grid-2 .mr-photo img { aspect-ratio: 4 / 3; }
+.mr-ds .mr-wide-media { margin: 18px 0 0; }
+.mr-ds .mr-wide-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid #2A2A2A; border-radius: var(--mr-radius); }
+.mr-ds .mr-pos-top { object-position: center 20%; }
+.mr-ds .mr-pos-mid { object-position: center 38%; }
+.mr-ds .mr-pos-center { object-position: center center; }
+.mr-ds .mr-pos-bottom { object-position: center bottom; }
+.mr-ds .mr-pos-30 { object-position: 50% 30%; }
+.mr-ds .mr-gallery-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* Sidebar: highlight list placed above the buttons */
+.mr-ds .mr-sidebar .mr-sidebar-highlights { margin: 0 0 24px; }
+
+/* Related tours and closing call to action (full width, after the FAQ) */
+.mr-ds .mr-related { margin-bottom: 0; padding-bottom: var(--mr-section-y); }
+.mr-ds .mr-final-cta { text-align: center; border-top: 1px solid #222; }
+.mr-ds .mr-final-cta h2 { color: var(--mr-gold); font-family: 'Playfair Display', 'Playfair Display Fallback', serif; font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); margin: 0 0 14px; }
+.mr-ds .mr-final-cta p { color: #C2C2C2; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); max-width: var(--mr-measure); margin: 0 auto 24px; }
+
+@media (max-width: 992px) {
+    .mr-ds .mr-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mr-ds .mr-gallery-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+    .mr-ds .mr-attraction { padding: 24px 20px; }
+    .mr-ds .mr-package-grid, .mr-ds .mr-activity-grid { grid-template-columns: minmax(0, 1fr); }
+    .mr-ds .mr-gallery-4 > :first-child { grid-column: auto; }
+}
+@media (max-width: 480px) {
+    .mr-ds .mr-photo-grid, .mr-ds .mr-photo-grid-2 { grid-template-columns: minmax(0, 1fr); }
+}

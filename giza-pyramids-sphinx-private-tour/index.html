@@ -271,249 +271,18 @@
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 600 900; size-adjust: 100.50%; ascent-override: 104.48%; descent-override: 34.83%; line-gap-override: 9.95%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
         @font-face { font-family: 'Playfair Display Fallback'; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold'); font-weight: 100 900; size-adjust: 105.54%; ascent-override: 102.52%; descent-override: 23.78%; line-gap-override: 0.00%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-        :root {
-            --gold: #C5A059;
-            --bg-dark: #0F0F0F;
-            --card-bg: #1A1A1A;
-            --surface: #151515;
-            --white: #FFFFFF;
-            --text-muted: #B8B8B8;
-            --transition: all 0.35s ease;
-        }
+        /* Page base. Components (header, hero, cards, sidebar, FAQ, footer) come from /components.css */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
         html { overflow-x: clip; scroll-behavior: smooth; }
-        body { background: var(--bg-dark); color: var(--white); overflow-x: clip; }
-
-        a { color: var(--gold); text-decoration: none; transition: var(--transition); }
-        a:hover { color: var(--white); }
-
-        .playfair { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
-        .gold-text { color: var(--gold); }
-        .container { max-width: 1300px; margin: 0 auto; width: 92%; }
-
-        /* Navigation (Unified) */
-        .main-header { background: rgba(15, 15, 15, 0.98); padding: 20px 0; border-bottom: 1px solid rgba(197, 160, 89, 0.12); position: sticky; top: 0; z-index: 4000; }
-        .header-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 50px; display: block; }
-        .nav-container { flex-grow: 1; display: flex; justify-content: center; }
-        .nav-menu { list-style: none; display: flex; gap: 30px; }
-        .nav-menu a { color: var(--white); font-size: 0.75rem; white-space: nowrap; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
-
-        .hamburger { display: none; cursor: pointer; background: none; border: none; z-index: 5000; }
-        .hamburger span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.4s; }
-
-        @media (max-width: 992px) {
-            .hamburger { display: block; }
-            .nav-container {
-                position: fixed; right: -100%; top: 0; width: 100%; height: 100vh;
-                background: #0A0A0A; flex-direction: column; justify-content: center;
-                transition: 0.5s; z-index: 4500; display: flex; visibility: hidden;
-            }
-            .nav-container.active { right: 0; visibility: visible; }
-            .nav-menu { flex-direction: column; align-items: center; gap: 30px; }
-            .nav-menu a { font-size: 1.45rem; }
-            .hamburger.open span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
-            .hamburger.open span:nth-child(2) { opacity: 0; }
-            .hamburger.open span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
-        }
-
-        /* Breadcrumbs & Hero */
-        .breadcrumbs { padding: 26px 0 12px; font-size: var(--mr-fs-crumb); color: #888; text-transform: uppercase; letter-spacing: var(--mr-ls-crumb); }
-        .breadcrumbs a { color: #b8b8b8; text-decoration: underline; text-underline-offset: 3px; }
-        .breadcrumbs a:hover { color: var(--gold); }
-
-        .hero-section { padding: 14px 0 36px; border-bottom: 1px solid rgba(197, 160, 89, 0.16); }
-        .hero-split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 42px; align-items: center; }
-        .hero-kicker { color: var(--gold); font-size: var(--mr-fs-label); letter-spacing: var(--mr-ls-kicker); text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
-        .hero-section h1 { color: var(--gold); font-size: var(--mr-fs-h1); line-height: var(--mr-lh-h1); margin-bottom: 18px; }
-        .hero-lead { color: #d6d6d6; font-size: var(--mr-fs-lead-hero); line-height: var(--mr-lh-lead); margin-bottom: 14px; }
-        .hero-sub { color: var(--text-muted); font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin-bottom: 24px; }
-
-        .facts-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-        .fact-pill { background: var(--surface); border: 1px solid rgba(197, 160, 89, 0.2); border-radius: 4px; padding: 14px; min-width: 0; }
-        .fact-label { display: block; color: var(--gold); font-size: var(--mr-fs-label); text-transform: uppercase; letter-spacing: var(--mr-ls-label); font-weight: 600; margin-bottom: 5px; }
-        .fact-val { color: #e2e2e2; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-
-        .hero-media { margin: 0; }
-        .hero-img {
-            width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%;
-            border: 1px solid rgba(197, 160, 89, 0.25); border-radius: 6px; display: block;
-        }
-
-        /* Main Two-Column Layout */
-        .tour-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 52px; margin: 56px 0 70px; align-items: start; }
-        .content-col { min-width: 0; }
-        .section-block { margin-bottom: 52px; }
-        .section-block:last-child { margin-bottom: 0; }
-        .section-block h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); line-height: var(--mr-lh-h2); margin-bottom: 20px; }
-        .section-block p { color: #cfcfcf; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin-bottom: 16px; max-width: var(--mr-measure); }
-        .section-block p:last-child { margin-bottom: 0; }
-        .internal-link { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
-        .internal-link:hover { color: var(--white); }
-
-        /* Site Cards */
-        .site-card {
-            background: var(--surface); border: 1px solid #242424; border-left: 3px solid var(--gold);
-            border-radius: 4px; padding: 30px 28px; margin-bottom: 22px;
-        }
-        .site-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); line-height: var(--mr-lh-card); margin-bottom: 14px; }
-        .site-media { margin-top: 18px; }
-        .site-media img {
-            width: 100%; max-width: 720px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%;
-            border-radius: 6px; border: 1px solid #2a2a2a; display: block;
-        }
-        .schedule-note {
-            background: rgba(197, 160, 89, 0.07); border: 1px solid rgba(197, 160, 89, 0.28);
-            border-radius: 4px; padding: 18px 20px; color: #dcdcdc; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small);
-        }
-
-        /* Photo Gallery (5 Real Tour Photos) */
-        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
-        .gallery-card { margin: 0; background: var(--surface); border: 1px solid #242424; border-radius: 6px; overflow: hidden; }
-        .gallery-card img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; display: block; transition: transform 0.35s ease; }
-        .gallery-card:hover img { transform: scale(1.02); }
-        .pos-top { object-position: center 20%; }
-        .pos-mid { object-position: center 38%; }
-        .pos-center { object-position: center center; }
-        .pos-bottom { object-position: center bottom; }
-
-        /* Lists & Info Cards */
-        .info-panel { background: var(--surface); border: 1px solid #242424; border-left: 3px solid var(--gold); border-radius: 4px; padding: 28px; }
-        .check-list { list-style: none; margin-bottom: 18px; }
-        .check-list:last-child { margin-bottom: 0; }
-        .check-list li { color: #d0d0d0; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); margin-bottom: 11px; display: flex; align-items: flex-start; gap: 12px; }
-        .check-list li::before { content: "✔"; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-        .callout-note {
-            background: #101010; border: 1px solid rgba(197, 160, 89, 0.25); border-radius: 4px;
-            padding: 16px 18px; color: #d6d6d6; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small);
-        }
-
-        .optional-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        .optional-card { background: var(--surface); border: 1px solid #242424; border-radius: 4px; padding: 22px; min-width: 0; }
-        .optional-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .optional-card p { font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); color: #c4c4c4; margin-bottom: 0; }
-
-        .policy-list { list-style: none; }
-        .policy-list li { color: #d0d0d0; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); margin-bottom: 12px; display: flex; align-items: flex-start; gap: 12px; }
-        .policy-list li::before { content: "✔"; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-
-        /* Sticky Booking Sidebar */
-        .booking-sidebar {
-            background: var(--card-bg); border: 1px solid var(--gold); border-radius: 4px;
-            padding: 36px 28px; position: sticky; top: 112px; text-align: center;
-        }
-        .booking-sidebar h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 12px; line-height: var(--mr-lh-card); }
-        .booking-sidebar p { color: #c2c2c2; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 22px; }
-        .sidebar-highlights { list-style: none; text-align: left; margin-bottom: 24px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
-        .sidebar-highlights li { color: #d0d0d0; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin-bottom: 9px; display: flex; align-items: flex-start; gap: 10px; }
-        .sidebar-highlights li::before { content: "✔"; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-
-        .book-btn {
-            display: block; width: 100%; max-width: 100%; padding: 16px 18px;
-            background: var(--gold); color: #0F0F0F; font-size: var(--mr-fs-btn); font-weight: var(--mr-fw-btn);
-            text-transform: uppercase; letter-spacing: var(--mr-ls-btn); border: 1px solid var(--gold); margin-bottom: 12px; line-height: var(--mr-lh-btn);
-        }
-        .book-btn:hover { background: #fff; border-color: #fff; color: #0F0F0F; }
-        .secondary-btn {
-            display: block; width: 100%; max-width: 100%; padding: 13px 18px;
-            background: transparent; color: var(--white); font-size: var(--mr-fs-btn); font-weight: var(--mr-fw-btn);
-            text-transform: uppercase; letter-spacing: var(--mr-ls-btn); border: 1px solid rgba(197, 160, 89, 0.55); line-height: var(--mr-lh-btn);
-        }
-        .secondary-btn:hover { background: var(--gold); color: #0F0F0F; border-color: var(--gold); }
-        .sidebar-note { margin-top: 14px; color: #9c9c9c; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-
-        /* FAQ */
-        .faq-section { padding: 56px 0 68px; border-top: 1px solid #222; }
-        .faq-section h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); text-align: center; margin-bottom: 34px; line-height: var(--mr-lh-h2); }
-        .faq-list { max-width: var(--mr-measure-faq); margin: 0 auto; }
-        .faq-item { border-bottom: 1px solid #222; padding: 22px 0; }
-        .faq-item h3 { color: var(--gold); font-size: var(--mr-fs-h3); font-weight: 600; margin-bottom: 10px; line-height: var(--mr-lh-h3); }
-        .faq-item p { color: #bdbdbd; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
-
-        /* Footer (Unified) */
-        .master-footer { background: #050505; padding: 90px 0 36px; border-top: 1px solid var(--gold); }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 54px; margin-bottom: 56px; }
-        .footer-brand img { height: 55px; margin-bottom: 24px; display: block; }
-        .footer-brand p { color: #777; font-size: 0.88rem; line-height: 1.8; max-width: 380px; }
-        .footer-head { color: var(--gold); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 26px; font-weight: 700; }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 14px; }
-        .footer-links a { color: #888; font-size: 0.9rem; }
-        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
-        .copyright-center { text-align: center; border-top: 1px solid #222; padding-top: 28px; color: #777; font-size: 0.8rem; letter-spacing: 1px; }
-
-        .wa-float { position: fixed; bottom: 30px; left: 30px; width: 62px; height: 62px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
-        .wa-float:hover { transform: scale(1.08); }
-
-        a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-
-        @media (max-width: 992px) {
-            .hero-split, .tour-grid { grid-template-columns: 1fr; gap: 32px; }
-            .booking-sidebar { position: static; }
-            .optional-grid { grid-template-columns: 1fr; }
-            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 768px) {
-            .facts-strip { grid-template-columns: 1fr; }
-            .site-card, .info-panel, .booking-sidebar { padding: 24px 20px; }
-            .footer-grid { grid-template-columns: 1fr; text-align: center; }
-            .footer-brand img { margin: 0 auto 20px; }
-            .footer-brand p { margin: 0 auto; }
-            .wa-float { bottom: 20px; left: 20px; width: 56px; height: 56px; }
-        }
-        @media (max-width: 480px) {
-            .gallery-grid { grid-template-columns: 1fr; }
-        }
+        body { background: #0F0F0F; color: #FFFFFF; overflow-x: clip; }
+        a { color: #C5A059; text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #FFFFFF; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #C5A059; outline-offset: 3px; }
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
-
-        /* NMEC page additions */
-        .info-panel h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin: 20px 0 12px; line-height: var(--mr-lh-card); }
-        .cross-list li::before { content: "✕"; color: #8a8a8a; }
-        .site-media.media-portrait img { max-width: 420px; aspect-ratio: 3 / 4; }
-        .obj-mid { object-position: center 45%; }
-        /* Booking assurances (shared trust pattern) */
-        p.tb-note { margin: 12px 0 0; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-        .tb-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-        /* GEM page additions */
-        .hero-cta { display: inline-block; width: auto; padding: 16px 30px; margin: 24px 0 0; text-align: center; }
-        .package-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-        .package-card { background: var(--surface); border: 1px solid #242424; border-top: 3px solid var(--gold); border-radius: 4px; padding: 26px 24px; min-width: 0; display: flex; flex-direction: column; }
-        .package-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .package-card p { color: #c4c4c4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 16px; }
-        .package-card .check-list li { font-size: var(--mr-fs-card-text); }
-        .package-note { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
-        .wide-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid #2a2a2a; display: block; margin-top: 18px; }
-        .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-        .related-card { background: var(--surface); border: 1px solid #242424; border-radius: 4px; padding: 22px; min-width: 0; }
-        .related-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .related-card h3 a { color: var(--gold); }
-        .related-card h3 a:hover { color: var(--white); }
-        .related-card p { color: #c4c4c4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 0; }
-        .final-cta { text-align: center; padding: 56px 0 72px; border-top: 1px solid #222; }
-        .final-cta h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); margin-bottom: 14px; line-height: var(--mr-lh-h2); }
-        .final-cta p { color: #c2c2c2; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); max-width: var(--mr-measure); margin: 0 auto 24px; }
-        .final-cta .book-btn { display: inline-block; width: auto; padding: 16px 34px; }
-        .faq-item .internal-link { font-weight: 500; }
-        @media (max-width: 992px) { .related-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 768px) { .package-grid { grid-template-columns: 1fr; } .hero-cta { display: block; } }
-        /* Giza page additions */
-        .activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-        .activity-card { background: var(--surface); border: 1px solid #242424; border-radius: 6px; overflow: hidden; min-width: 0; display: flex; flex-direction: column; }
-        .activity-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-bottom: 1px solid #242424; }
-        .activity-body { padding: 22px; }
-        .activity-tag { display: inline-block; color: var(--gold); font-size: var(--mr-fs-label); letter-spacing: var(--mr-ls-label); text-transform: uppercase; font-weight: 600; border: 1px solid rgba(197, 160, 89, 0.4); border-radius: 3px; padding: 3px 8px; margin-bottom: 10px; }
-        .activity-card h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .activity-card p { color: #c4c4c4; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); margin-bottom: 0; }
-        .gallery-grid.two-up { grid-template-columns: repeat(2, 1fr); }
-        .gallery-grid.two-up img { aspect-ratio: 4 / 3; }
-        @media (max-width: 768px) { .activity-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 480px) { .gallery-grid.two-up { grid-template-columns: 1fr; } }
     </style>
-    <link rel="stylesheet" href="/components.css?v=1">
+    <link rel="stylesheet" href="/components.css?v=3">
     <script>document.documentElement.classList.add('mr-js');</script>
 </head>
 <body class="mr-ds">
@@ -537,47 +306,38 @@
     </div>
 </header>
 
-<main id="main-content" class="container mr-container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="https://mmernaguide.info/">Home</a> › <a href="/day-tours/">Day Tours</a> › Giza Pyramids &amp; Sphinx Private Tour
+<main id="main-content" class="mr-container">
+    <nav class="mr-breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://mmernaguide.info/">Home</a> › <a href="/day-tours/">Day Tours</a> › <span aria-current="page">Giza Pyramids &amp; Sphinx Private Tour</span>
     </nav>
 
-    <section class="hero-section">
-        <div class="hero-split">
+    <section class="mr-tour-hero">
+        <div class="mr-hero-split">
             <div>
-                <p class="hero-kicker">100% Private Half-Day Tour from Cairo &amp; Giza</p>
-                <h1 class="playfair">Giza Pyramids &amp; Sphinx Private Tour with an Egyptologist</h1>
-                <p class="hero-lead">Stand before the last surviving wonder of the ancient world with your own licensed Egyptologist guide. Explore the Great Pyramid of Khufu, the Pyramids of Khafre and Menkaure, the Great Sphinx, and the Valley Temple, with time for photographs at the panoramic viewpoint.</p>
-                <p class="hero-sub">Private air-conditioned transportation, hotel pickup and drop-off in Cairo and Giza, and a pickup time you choose. No deposit and free cancellation.</p>
-                <div class="facts-strip">
-                    <div class="fact-pill">
-                        <span class="fact-label">Duration</span>
-                        <span class="fact-val">Approx. 4–5 hours including pickup &amp; return</span>
-                    </div>
-                    <div class="fact-pill">
-                        <span class="fact-label">Tour Type</span>
-                        <span class="fact-val">100% Private — No Shared Groups</span>
-                    </div>
-                    <div class="fact-pill">
-                        <span class="fact-label">Best Time</span>
-                        <span class="fact-val">Early morning, at a pickup time you choose</span>
-                    </div>
-                </div>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn hero-cta mr-btn mr-btn-primary">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <p class="mr-kicker">100% Private Half-Day Tour from Cairo &amp; Giza</p>
+                <h1 class="mr-hero-title">Giza Pyramids &amp; Sphinx Private Tour with an Egyptologist</h1>
+                <p class="mr-hero-lead">Stand before the last surviving wonder of the ancient world with your own licensed Egyptologist guide. Explore the Great Pyramid of Khufu, the Pyramids of Khafre and Menkaure, the Great Sphinx, and the Valley Temple, with time for photographs at the panoramic viewpoint.</p>
+                <p class="mr-hero-sub">Private air-conditioned transportation, hotel pickup and drop-off in Cairo and Giza, and a pickup time you choose. No deposit and free cancellation.</p>
+                <ul class="mr-facts" role="list" aria-label="Quick tour information">
+                    <li class="mr-fact"><span class="mr-fact-label">Duration</span><span class="mr-fact-value">Approx. 4–5 hours including pickup &amp; return</span></li>
+                    <li class="mr-fact"><span class="mr-fact-label">Tour Type</span><span class="mr-fact-value">100% Private — No Shared Groups</span></li>
+                    <li class="mr-fact"><span class="mr-fact-label">Best Time</span><span class="mr-fact-value">Early morning, at a pickup time you choose</span></li>
+                </ul>
+                <div class="mr-hero-cta"><a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></div>
             </div>
-            <figure class="hero-media">
-                <img src="/giza-pyramids-family-tour-selfie.webp" alt="Smiling family with a young child taking a selfie on the Giza Plateau, with two of the Giza Pyramids in the background" width="1280" height="960" fetchpriority="high" decoding="async" class="hero-img">
+            <figure class="mr-hero-media">
+                <img src="/giza-pyramids-family-tour-selfie.webp" alt="Smiling family with a young child taking a selfie on the Giza Plateau, with two of the Giza Pyramids in the background" width="1280" height="960" fetchpriority="high" decoding="async">
             </figure>
         </div>
     </section>
 
-    <div class="tour-grid">
-        <div class="content-col">
-            <section class="section-block" aria-labelledby="overview-heading">
+    <div class="mr-tour-layout">
+        <div class="mr-tour-content">
+            <section class="mr-tour-section" aria-labelledby="overview-heading">
                 <h2 id="overview-heading">Tour Overview</h2>
                 <p>This private Giza Pyramids tour focuses entirely on the Giza Plateau, giving you unhurried time with the pyramids and the Great Sphinx instead of combining them with a museum visit on the same day.</p>
-                <div class="info-panel mr-card mr-card-accent">
-                    <ul class="check-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li><span><strong>Private:</strong> just you, your companions, and your licensed Egyptologist guide.</span></li>
                         <li><span><strong>Duration:</strong> approximately 4–5 hours, including hotel pickup and return.</span></li>
                         <li><span><strong>Transportation:</strong> private air-conditioned vehicle with hotel pickup and drop-off in Cairo and Giza.</span></li>
@@ -588,133 +348,138 @@
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="compare-heading">
+            <section class="mr-tour-section" aria-labelledby="compare-heading">
                 <h2 id="compare-heading">Which Giza Tour Is Right for You?</h2>
                 <p>We run three different private tours around Giza. All three are fully private with a licensed Egyptologist guide and private air-conditioned transportation; they differ in focus and length.</p>
-                <div class="related-grid mr-card-grid">
-                    <article class="related-card mr-card">
-                        <h3>Giza Pyramids &amp; Sphinx Private Tour (this tour)</h3>
-                        <p><strong>Approximately 4–5 hours</strong>, including hotel pickup and return. The Giza Plateau only: the pyramids of Khufu, Khafre and Menkaure, the panoramic viewpoint, the Great Sphinx and the Valley Temple. Best for guests who want unhurried time on the plateau, or who are visiting the museum on another day.</p>
+                <div class="mr-option-grid">
+                    <article class="mr-card mr-card-pad">
+                        <h3 class="mr-card-title">Giza Pyramids &amp; Sphinx Private Tour (this tour)</h3>
+                        <p class="mr-card-text"><strong>Approximately 4–5 hours</strong>, including hotel pickup and return. The Giza Plateau only: the pyramids of Khufu, Khafre and Menkaure, the panoramic viewpoint, the Great Sphinx and the Valley Temple. Best for guests who want unhurried time on the plateau, or who are visiting the museum on another day.</p>
                     </article>
-                    <article class="related-card mr-card">
-                        <h3><a href="/grand-egyptian-museum-private-tour/">Grand Egyptian Museum Private Tour</a></h3>
-                        <p><strong>Approximately 4–6 hours</strong>, including hotel pickup and return. The museum only: the Grand Hall, the Grand Staircase, the main galleries, the Tutankhamun Galleries and the Khufu Boats Museum, subject to official access. Best for museum lovers and guests who want time for the Tutankhamun Galleries.</p>
+                    <article class="mr-card mr-card-pad">
+                        <h3 class="mr-card-title"><a href="/grand-egyptian-museum-private-tour/">Grand Egyptian Museum Private Tour</a></h3>
+                        <p class="mr-card-text"><strong>Approximately 4–6 hours</strong>, including hotel pickup and return. The museum only: the Grand Hall, the Grand Staircase, the main galleries, the Tutankhamun Galleries and the Khufu Boats Museum, subject to official access. Best for museum lovers and guests who want time for the Tutankhamun Galleries.</p>
                     </article>
-                    <article class="related-card mr-card">
-                        <h3><a href="/giza-gem/">Giza Pyramids &amp; Grand Egyptian Museum Tour</a></h3>
-                        <p><strong>About 8 hours</strong>, including hotel pickup and return. Both in one day: the plateau and the Sphinx, then a selective museum visit planned around your interests. Best for first-time visitors with one full day in Cairo.</p>
+                    <article class="mr-card mr-card-pad">
+                        <h3 class="mr-card-title"><a href="/giza-gem/">Giza Pyramids &amp; Grand Egyptian Museum Tour</a></h3>
+                        <p class="mr-card-text"><strong>About 8 hours</strong>, including hotel pickup and return. Both in one day: the plateau and the Sphinx, then a selective museum visit planned around your interests. Best for first-time visitors with one full day in Cairo.</p>
                     </article>
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="itinerary-heading">
+            <section class="mr-tour-section" aria-labelledby="itinerary-heading">
                 <h2 id="itinerary-heading">Your Visit, Step by Step</h2>
                 <p><em>Approximately 4–5 hours, including hotel pickup and return. The order below is typical; your guide adjusts it around crowds, light, the heat and your interests.</em></p>
-                <div class="info-panel mr-card mr-card-accent">
-                    <p><strong>1. Hotel pickup in Cairo or Giza at the time you choose.</strong> We recommend an early start, when the plateau is usually cooler and calmer.</p>
-                    <p><strong>2. The Great Pyramid of Khufu.</strong> Start beside the largest pyramid at Giza, where your guide introduces the plateau and the Fourth Dynasty kings who built it.</p>
-                    <p><strong>3. The pyramids of Khafre and Menkaure.</strong> Continue to the pyramid of Khafre, which still keeps part of its original casing near the top, and the smaller pyramid of Menkaure.</p>
-                    <p><strong>4. The panoramic viewpoint.</strong> A short drive takes you to the desert viewpoint where the pyramids line up for the classic photograph.</p>
-                    <p><strong>5. The Valley Temple and the Great Sphinx.</strong> Walk through the granite halls of Khafre's Valley Temple to stand in front of the Great Sphinx.</p>
-                    <p><strong>6. Optional extras, only if you ask.</strong> A visit inside the Great Pyramid with a separate ticket, or a camel, horse or quad ride, with any charges agreed in advance.</p>
-                    <p><strong>7. Return to your hotel.</strong> Or continue to a meal stop, if you have requested one.</p>
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ol class="mr-steps">
+                        <li><strong>1. Hotel pickup in Cairo or Giza at the time you choose.</strong> We recommend an early start, when the plateau is usually cooler and calmer.</li>
+                        <li><strong>2. The Great Pyramid of Khufu.</strong> Start beside the largest pyramid at Giza, where your guide introduces the plateau and the Fourth Dynasty kings who built it.</li>
+                        <li><strong>3. The pyramids of Khafre and Menkaure.</strong> Continue to the pyramid of Khafre, which still keeps part of its original casing near the top, and the smaller pyramid of Menkaure.</li>
+                        <li><strong>4. The panoramic viewpoint.</strong> A short drive takes you to the desert viewpoint where the pyramids line up for the classic photograph.</li>
+                        <li><strong>5. The Valley Temple and the Great Sphinx.</strong> Walk through the granite halls of Khafre's Valley Temple to stand in front of the Great Sphinx.</li>
+                        <li><strong>6. Optional extras, only if you ask.</strong> A visit inside the Great Pyramid with a separate ticket, or a camel, horse or quad ride, with any charges agreed in advance.</li>
+                        <li><strong>7. Return to your hotel.</strong> Or continue to a meal stop, if you have requested one.</li>
+                    </ol>
                 </div>
                 <p style="margin-top: 16px;">Tell us your hotel and preferred pickup time, and we will plan your morning at Giza.</p>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn hero-cta mr-btn mr-btn-primary">Request a Giza Tour Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary mr-inline-cta">Request a Giza Tour Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
             </section>
 
-            <section class="section-block" aria-labelledby="highlights-heading">
+            <section class="mr-tour-section" aria-labelledby="highlights-heading">
                 <h2 id="highlights-heading">Giza Pyramids &amp; Sphinx Highlights</h2>
                 <p>Your guide brings together the monuments of the Giza necropolis, the royal burial ground of the Fourth Dynasty kings, into one clear story.</p>
 
-                <article class="site-card mr-card mr-card-accent">
-                    <h3>The Great Pyramid of Khufu</h3>
+                <article class="mr-card mr-card-accent mr-attraction">
+                    <h3 class="mr-card-title">The Great Pyramid of Khufu</h3>
                     <p>Built for King Khufu of the Fourth Dynasty more than 4,500 years ago, the Great Pyramid is the largest of the Giza pyramids and the only one of the Seven Wonders of the Ancient World still standing. Your guide explains how it fits into Khufu's funerary complex, what its precise design reveals about Old Kingdom engineering and organization, and why the pyramid became a lasting symbol of royal power.</p>
                     <p>Entering the Great Pyramid is optional and requires an additional ticket, subject to official availability.</p>
-                    <figure class="site-media">
+                    <figure class="mr-attraction-media">
                         <img src="/giza-pyramids-great-gate-private-tour-guests.webp" alt="Two guests holding the Egyptian Tour Guide sign at the Great Gate entrance to the Giza Pyramids area" width="1134" height="816" loading="lazy" decoding="async">
                     </figure>
                 </article>
 
-                <article class="site-card mr-card mr-card-accent">
-                    <h3>The Pyramid of Khafre</h3>
+                <article class="mr-card mr-card-accent mr-attraction">
+                    <h3 class="mr-card-title">The Pyramid of Khafre</h3>
                     <p>The pyramid of Khufu's son Khafre is slightly smaller than the Great Pyramid but stands on higher ground, which can make it look taller. It is also the pyramid that still preserves part of its original smooth limestone casing near the top, giving you an idea of how the pyramids once looked. Your guide explains its architecture and its connection to the Great Sphinx and the Valley Temple.</p>
                 </article>
 
-                <article class="site-card mr-card mr-card-accent">
-                    <h3>The Pyramid of Menkaure</h3>
+                <article class="mr-card mr-card-accent mr-attraction">
+                    <h3 class="mr-card-title">The Pyramid of Menkaure</h3>
                     <p>The smallest of the three main pyramids belongs to King Menkaure. Its lower courses were cased in red granite, and it is accompanied by smaller satellite pyramids. Your guide explains how Menkaure's complex completes the remarkable royal ensemble of Giza.</p>
                 </article>
 
-                <article class="site-card mr-card mr-card-accent">
-                    <h3>The Panoramic Viewpoint</h3>
+                <article class="mr-card mr-card-accent mr-attraction">
+                    <h3 class="mr-card-title">The Panoramic Viewpoint</h3>
                     <p>From the desert viewpoint on the plateau, the pyramids line up across the horizon, offering one of the most memorable views in Egypt. Your guide gives you time here for photographs and to take in the scale of the whole site.</p>
-                    <figure class="site-media">
+                    <figure class="mr-attraction-media">
                         <img src="/giza-pyramids-women-private-tour-group.webp" alt="Group of travelers smiling and waving in the desert with the Giza pyramids behind them" width="1416" height="720" loading="lazy" decoding="async">
                     </figure>
                 </article>
 
-                <article class="site-card mr-card mr-card-accent">
-                    <h3>The Great Sphinx</h3>
+                <article class="mr-card mr-card-accent mr-attraction">
+                    <h3 class="mr-card-title">The Great Sphinx</h3>
                     <p>Carved from the natural limestone bedrock of the plateau, the Great Sphinx combines the body of a lion with a human head wearing the royal headdress. Most Egyptologists attribute it to the reign of Khafre, close to whose pyramid complex it lies. Your guide explains its symbolism as a guardian figure, how later Egyptians came to venerate it, and its place within the Giza necropolis.</p>
                 </article>
 
-                <article class="site-card mr-card mr-card-accent">
-                    <h3>The Valley Temple of Khafre</h3>
+                <article class="mr-card mr-card-accent mr-attraction">
+                    <h3 class="mr-card-title">The Valley Temple of Khafre</h3>
                     <p>Beside the Sphinx stands the Valley Temple of Khafre, built of massive granite and limestone blocks. It marked the beginning of the causeway leading up to Khafre's pyramid and is one of the best-preserved temples of the Old Kingdom. Your guide explains its likely role in the rituals connected with the king's burial.</p>
                 </article>
             </section>
 
-            <section class="section-block" aria-labelledby="experience-heading">
+            <section class="mr-tour-section" aria-labelledby="experience-heading">
                 <h2 id="experience-heading">A Private Egyptologist-Guided Experience</h2>
                 <p>Your licensed Egyptologist explains the history, beliefs, and engineering behind each monument, answers your questions, and adjusts the depth of the explanations to your group. Because the tour is private, the pace is yours, with time for photographs at every stop and no forced shopping: optional stops happen only if you ask for them.</p>
                 <p>The Giza Plateau is more than three pyramids and a Sphinx. It is a royal cemetery with temples, causeways and smaller tombs, and it is easy to see the monuments without understanding how they fit together. A licensed Egyptologist guide reads the site for you: who built each monument, why it stands where it does, and what it tells us about the kings who ruled Egypt during the Old Kingdom.</p>
                 <p>Your guide also handles the practical side: the route around the plateau, where to stand for photographs, how to avoid the busiest moments, and how to decline offers from camel and souvenir sellers politely and firmly. In Giza, you can request Merna or Rania personally, subject to availability.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="packages-heading">
+            <section class="mr-tour-section" aria-labelledby="packages-heading">
                 <h2 id="packages-heading">Choose Your Private Tour Package</h2>
                 <p>Both packages are fully private and can be customized around your group. Contact us for a personalized quotation.</p>
-                <div class="package-grid mr-card-grid">
-                    <article class="package-card mr-card mr-card-accent-top">
-                        <h3>Full Package</h3>
+                <div class="mr-package-grid">
+                    <article class="mr-card mr-card-accent-top mr-package">
+                        <h3 class="mr-card-title">Full Package</h3>
                         <p>Everything arranged for you, including standard site admission.</p>
-                        <ul class="check-list">
+                        <ul class="mr-check-list">
                             <li>Private licensed Egyptologist guide</li>
                             <li>Private air-conditioned vehicle</li>
                             <li>Hotel pickup and drop-off</li>
                             <li>Standard admission tickets to the Giza Pyramids and Great Sphinx archaeological area</li>
                             <li>Complimentary bottled water</li>
                         </ul>
-                        <p class="package-note">Ideal if you prefer a fully arranged visit with standard tickets handled for you.</p>
+                        <p class="mr-package-note">Ideal if you prefer a fully arranged visit with standard tickets handled for you.</p>
                     </article>
-                    <article class="package-card mr-card mr-card-accent-top">
-                        <h3>Guide &amp; Transportation</h3>
+                    <article class="mr-card mr-card-accent-top mr-package">
+                        <h3 class="mr-card-title">Guide &amp; Transportation</h3>
                         <p>Your private guide and transport, with tickets purchased by you.</p>
-                        <ul class="check-list">
+                        <ul class="mr-check-list">
                             <li>Private licensed Egyptologist guide</li>
                             <li>Private air-conditioned vehicle</li>
                             <li>Hotel pickup and drop-off</li>
                             <li>Complimentary bottled water</li>
                         </ul>
-                        <p class="package-note">Standard archaeological site admission tickets are not included in this package. Guests purchase their own admission tickets.</p>
+                        <p class="mr-package-note">Standard archaeological site admission tickets are not included in this package. Guests purchase their own admission tickets.</p>
                     </article>
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="included-heading">
+            <section class="mr-tour-section" aria-labelledby="included-heading">
                 <h2 id="included-heading">What's Included &amp; Not Included</h2>
-                <div class="info-panel mr-card mr-card-accent">
-                    <h3 style="margin-top: 0;">Included in Both Packages</h3>
-                    <ul class="check-list">
+                <div class="mr-incl-grid">
+                    <div class="mr-card mr-card-accent-top mr-card-pad">
+                        <h3 class="mr-card-title">Included in Both Packages</h3>
+                        <ul class="mr-check-list">
                         <li>A private licensed Egyptologist guide for your group only.</li>
                         <li>Private air-conditioned vehicle.</li>
                         <li>Hotel pickup and drop-off in Cairo and Giza.</li>
                         <li>Complimentary bottled water.</li>
                         <li>Personalized explanations, a flexible pace, and time for photography.</li>
-                    </ul>
-                    <h3>Not Included in Either Package</h3>
-                    <ul class="check-list cross-list">
+                        </ul>
+                    </div>
+                    <div class="mr-card mr-card-pad">
+                        <h3 class="mr-card-title">Not Included in Either Package</h3>
+                        <ul class="mr-cross-list">
                         <li>Standard site admission tickets in the Guide &amp; Transportation package.</li>
                         <li>Great Pyramid interior admission.</li>
                         <li>Camel riding.</li>
@@ -723,58 +488,59 @@
                         <li>Breakfast and lunch.</li>
                         <li>Personal expenses and optional purchases.</li>
                         <li>Additional transportation charges for hotels in New Cairo, the Fifth Settlement, or the airport area, if applicable and agreed in advance.</li>
-                    </ul>
+                        </ul>
+                    </div>
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="optional-heading">
+            <section class="mr-tour-section" aria-labelledby="optional-heading">
                 <h2 id="optional-heading">Optional Experiences at the Pyramids</h2>
                 <p>Add an extra experience to your day if you wish. These activities are not included in either package.</p>
-                <div class="activity-grid mr-card-grid">
-                    <article class="activity-card mr-card mr-card-media">
-                        <div class="activity-body">
-                            <span class="activity-tag">Extra ticket</span>
-                            <h3>Inside the Great Pyramid</h3>
-                            <p>You may choose to buy an additional admission ticket to enter the Great Pyramid of Khufu, subject to official availability. The interior involves narrow passages, steep inclines, and physical effort, so it may not be suitable for everyone. Your guide will explain what to expect before you decide.</p>
+                <div class="mr-activity-grid">
+                    <article class="mr-card mr-activity">
+                        <div class="mr-activity-body">
+                            <span class="mr-tag">Extra ticket</span>
+                            <h3 class="mr-card-title">Inside the Great Pyramid</h3>
+                            <p class="mr-card-text">You may choose to buy an additional admission ticket to enter the Great Pyramid of Khufu, subject to official availability. The interior involves narrow passages, steep inclines, and physical effort, so it may not be suitable for everyone. Your guide will explain what to expect before you decide.</p>
                         </div>
                     </article>
-                    <article class="activity-card mr-card mr-card-media">
+                    <article class="mr-card mr-activity">
                         <img src="/Camel.webp" alt="Decorated camel resting in the desert with the Giza pyramids in the distance" width="1080" height="1546" loading="lazy" decoding="async" style="object-position: center 60%;">
-                        <div class="activity-body">
-                            <span class="activity-tag">Additional charge</span>
-                            <h3>Camel Riding</h3>
-                            <p>An optional camel ride can be arranged according to your preferences and availability, a classic way to enjoy the desert setting of the pyramids.</p>
+                        <div class="mr-activity-body">
+                            <span class="mr-tag">Additional charge</span>
+                            <h3 class="mr-card-title">Camel Riding</h3>
+                            <p class="mr-card-text">An optional camel ride can be arranged according to your preferences and availability, a classic way to enjoy the desert setting of the pyramids.</p>
                         </div>
                     </article>
-                    <article class="activity-card mr-card mr-card-media">
+                    <article class="mr-card mr-activity">
                         <img src="/rania-licensed-tour-guide-giza-pyramids.webp" alt="Licensed guide Rania on horseback in front of the Giza Pyramids" width="1600" height="1450" loading="lazy" decoding="async" style="object-position: center bottom;">
-                        <div class="activity-body">
-                            <span class="activity-tag">Additional charge</span>
-                            <h3>Horse Riding</h3>
-                            <p>An optional horse ride can be arranged in permitted areas near the pyramids, subject to availability.</p>
+                        <div class="mr-activity-body">
+                            <span class="mr-tag">Additional charge</span>
+                            <h3 class="mr-card-title">Horse Riding</h3>
+                            <p class="mr-card-text">An optional horse ride can be arranged in permitted areas near the pyramids, subject to availability.</p>
                         </div>
                     </article>
-                    <article class="activity-card mr-card mr-card-media">
+                    <article class="mr-card mr-activity">
                         <img src="/giza-pyramids-quad-bike-adventure.webp" alt="Visitor riding a red quad bike in the desert with the Giza Pyramids in the distance" width="720" height="720" loading="lazy" decoding="async">
-                        <div class="activity-body">
-                            <span class="activity-tag">Additional charge</span>
-                            <h3>Quad Bike / ATV Adventure</h3>
-                            <p>An optional quad bike adventure can be arranged in permitted desert areas near the Giza Pyramids, subject to availability.</p>
+                        <div class="mr-activity-body">
+                            <span class="mr-tag">Additional charge</span>
+                            <h3 class="mr-card-title">Quad Bike / ATV Adventure</h3>
+                            <p class="mr-card-text">An optional quad bike adventure can be arranged in permitted desert areas near the Giza Pyramids, subject to availability.</p>
                         </div>
                     </article>
                 </div>
-                <p class="schedule-note" style="margin-top: 18px;"><strong>Good to Know:</strong> All optional activities carry additional charges and are entirely optional. You can request them before or during the tour, and your guide can help with the arrangements. Costs are explained and agreed with you before you take part. Activities are subject to availability, local regulations, and safety requirements, and adding them may extend the standard tour duration.</p>
+                <p class="mr-note"><strong>Good to Know:</strong> All optional activities carry additional charges and are entirely optional. You can request them before or during the tour, and your guide can help with the arrangements. Costs are explained and agreed with you before you take part. Activities are subject to availability, local regulations, and safety requirements, and adding them may extend the standard tour duration.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="meal-heading">
+            <section class="mr-tour-section" aria-labelledby="meal-heading">
                 <h2 id="meal-heading">Optional Breakfast or Lunch with a Pyramids View</h2>
                 <p>If you would like a break, you can request an optional breakfast or lunch at a restaurant overlooking the pyramids, subject to availability. Meals are not included in either package, and you choose your own meal according to your personal preferences, dietary requirements, and any food allergies.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="families-heading">
+            <section class="mr-tour-section" aria-labelledby="families-heading">
                 <h2 id="families-heading">For Families, Seniors &amp; Guests with Mobility Needs</h2>
-                <div class="info-panel mr-card mr-card-accent">
-                    <ul class="check-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li><span><strong>Children:</strong> age-appropriate, interactive explanations that keep younger travelers curious.</span></li>
                         <li><span><strong>Families:</strong> flexible, family-friendly sightseeing at a comfortable pace.</span></li>
                         <li><span><strong>Seniors:</strong> comfortable pacing with rest breaks along the way.</span></li>
@@ -784,24 +550,24 @@
                 </div>
                 <p style="margin-top: 16px;">The Giza archaeological area includes sand and uneven terrain, and some locations and optional experiences have limited accessibility. Please tell us about your group's needs when you book so your guide can plan the most comfortable visit possible. Traveling with children or grandparents? See our <a href="/family-private-tours-egypt/" class="internal-link mr-link">family-friendly private tours in Egypt</a>.</p>
                 <p style="margin-top: 16px;"><strong>This tour is also a good fit for:</strong></p>
-                <ul class="check-list">
+                <ul class="mr-check-list">
                     <li><span>Guests visiting the <a href="/grand-egyptian-museum-private-tour/" class="internal-link mr-link">Grand Egyptian Museum</a> on a separate day.</span></li>
                     <li><span>Travelers on a Cairo layover or a short stay who want the essential Giza sights in half a day.</span></li>
                     <li><span>Photographers who want time at the viewpoint and around the Sphinx at a quieter hour.</span></li>
                 </ul>
             </section>
 
-            <section class="section-block" aria-labelledby="pickup-heading">
+            <section class="mr-tour-section" aria-labelledby="pickup-heading">
                 <h2 id="pickup-heading">Flexible Pickup &amp; Private Transportation</h2>
                 <p>Your private driver picks you up from your hotel and returns you there at the end of the tour. Pickup and drop-off at hotels in Cairo and Giza are included, and pickup and drop-off can be at different hotels if your plans require it.</p>
                 <p>You choose your pickup time, subject to official site opening hours, and we recommend an early start to help avoid crowds and heat. Hotels in New Cairo, the Fifth Settlement, or the airport area may require an additional transportation charge, which we agree with you in advance. Learn more about our <a href="/transportation/" class="internal-link mr-link">private transportation in Egypt</a>.</p>
             </section>
 
-            <section class="section-block" aria-labelledby="why-heading">
+            <section class="mr-tour-section" aria-labelledby="why-heading">
                 <h2 id="why-heading">Why Choose Merna &amp; Rania?</h2>
                 <p>You can request Merna or Rania personally, subject to availability, or another licensed guide from their team of 32 professional guides. Guiding is available in Arabic, English, Chinese, Italian, Japanese, French, German, Spanish, and Greek, subject to availability on your date. If you prefer a female guide, read more about our <a href="/female-tour-guides-egypt/" class="internal-link mr-link">female tour guides in Egypt</a>.</p>
-                <div class="info-panel mr-card mr-card-accent">
-                    <ul class="policy-list">
+                <div class="mr-card mr-card-accent mr-card-pad">
+                    <ul class="mr-check-list">
                         <li><span><strong>No Deposit Required:</strong> Reserve your private tour without any upfront deposit.</span></li>
                         <li><span><strong>Flexible Payment:</strong> Pay in cash when meeting your guide or by bank transfer in <strong>USD, EUR, or EGP</strong>.</span></li>
                         <li><span><strong>Free Cancellation:</strong> Free, including cancellations less than 48 hours before the tour. We appreciate 48 hours' notice as a courtesy, but it is not a condition.</span></li>
@@ -812,121 +578,121 @@
                 </div>
             </section>
 
-            <section class="section-block" aria-labelledby="gallery-heading">
+            <section class="mr-tour-section" aria-labelledby="gallery-heading">
                 <h2 id="gallery-heading">Real Guest Moments at Giza</h2>
-                <div class="gallery-grid two-up">
-                    <figure class="gallery-card mr-card mr-card-media">
-                        <img src="/three-women-smiling-giza-sphinx-pyramid.webp" alt="Licensed tour guide with two women travelers on the Giza Plateau with the Great Sphinx and a pyramid in the background" width="1600" height="1200" loading="lazy" decoding="async" class="pos-center">
+                <div class="mr-photo-grid mr-photo-grid-2">
+                    <figure class="mr-card mr-photo">
+                        <img src="/three-women-smiling-giza-sphinx-pyramid.webp" alt="Licensed tour guide with two women travelers on the Giza Plateau with the Great Sphinx and a pyramid in the background" width="1600" height="1200" loading="lazy" decoding="async" class="mr-pos-center">
                     </figure>
-                    <figure class="gallery-card mr-card mr-card-media">
-                        <img src="/great-sphinx-giza-private-tour-selfie.webp" alt="Three smiling visitors taking a selfie in front of the Great Sphinx, with a pyramid behind it" width="1600" height="1200" loading="lazy" decoding="async" class="pos-center">
+                    <figure class="mr-card mr-photo">
+                        <img src="/great-sphinx-giza-private-tour-selfie.webp" alt="Three smiling visitors taking a selfie in front of the Great Sphinx, with a pyramid behind it" width="1600" height="1200" loading="lazy" decoding="async" class="mr-pos-center">
                     </figure>
                 </div>
             </section>
         </div>
 
-        <aside>
-            <div class="booking-sidebar mr-card mr-card-feature">
-                <h2>Request Your Private Tour Quote</h2>
-                <p>Share your preferred date, hotel, group size, package, and any optional activities. We reply directly 24/7.</p>
-                <ul class="sidebar-highlights">
+        <aside aria-label="Booking">
+            <div class="mr-card mr-card-feature mr-sidebar">
+                <h2 class="mr-sidebar-title">Request Your Private Tour Quote</h2>
+                <p class="mr-sidebar-text">Share your preferred date, hotel, group size, package, and any optional activities. We reply directly 24/7.</p>
+                <ul class="mr-trust-list mr-sidebar-highlights" role="list" aria-label="Tour highlights">
                     <li>100% private licensed Egyptologist guide</li>
                     <li>Hotel pickup at a time you choose</li>
                     <li>No deposit required to reserve</li>
                     <li>Free cancellation (no penalties)</li>
                 </ul>
-                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn mr-btn mr-btn-primary">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <a href="/contact/" class="secondary-btn mr-btn mr-btn-secondary mr-btn-block">Contact Us</a>
-                <p class="sidebar-note">Every quote is tailored to your group with no obligation.</p>
-                <p class="tb-note">Standard private tour terms. <a href="/process-policies/">Booking policies</a></p>
+                <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="/contact/" class="mr-btn mr-btn-secondary mr-btn-block">Contact Us</a>
+                <p class="mr-trust-note">Every quote is tailored to your group with no obligation.</p>
+                <p class="mr-trust-note">Standard private tour terms. <a href="/process-policies/">Booking policies</a></p>
             </div>
         </aside>
     </div>
 
-    <section class="faq-section mr-section" aria-labelledby="faq-heading">
-        <h2 id="faq-heading">Giza Pyramids &amp; Sphinx Private Tour FAQ</h2>
-        <div class="faq-list">
-            <div class="faq-item">
+    <section class="mr-faq mr-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="mr-faq-title">Giza Pyramids &amp; Sphinx Private Tour FAQ</h2>
+        <div class="mr-faq-list">
+            <div class="mr-faq-item">
                 <h3>How long does the private Giza Pyramids tour take?</h3>
                 <p>The tour usually takes about 4–5 hours, including hotel pickup and return. Timing depends on your hotel location, traffic, your pace, and any optional activities you add, which may extend the tour.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Which pyramids will we visit?</h3>
                 <p>You will explore the exterior of the three main pyramids of Giza: the Great Pyramid of Khufu, the Pyramid of Khafre, and the Pyramid of Menkaure. The tour also includes the panoramic viewpoint, the Great Sphinx, and the Valley Temple of Khafre.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>What is included in the Full Package?</h3>
                 <p>The Full Package includes a private licensed Egyptologist guide, a private air-conditioned vehicle, hotel pickup and drop-off, standard admission tickets to the Giza Pyramids and Great Sphinx archaeological area, and complimentary bottled water. Great Pyramid interior admission and optional activities are not included.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I purchase my own entrance tickets?</h3>
                 <p>Yes. Choose the Guide &amp; Transportation package, which includes your private Egyptologist guide, private air-conditioned vehicle, hotel pickup and drop-off, and complimentary bottled water. You then purchase your own standard site admission tickets.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I go inside the Great Pyramid?</h3>
                 <p>Yes, you can choose to enter the Great Pyramid of Khufu with an additional ticket, subject to official availability. The interior involves narrow passages, steep inclines, and physical effort, so it may not be suitable for everyone.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Is Great Pyramid interior admission included?</h3>
                 <p>No. Great Pyramid interior admission is not included in either package. It requires a separate ticket, and the cost will be explained and agreed with you before you enter.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I arrange camel riding during the tour?</h3>
                 <p>Yes. An optional camel ride can be arranged according to your preferences and availability. Additional charges apply, and the cost is explained and agreed with you before you ride.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Are horse riding and quad bike activities available?</h3>
                 <p>Yes. Optional horse riding and quad bike experiences can be arranged in permitted areas near the pyramids, subject to availability, local regulations, and safety requirements. Additional charges apply and are agreed with you in advance.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I choose my hotel pickup time?</h3>
                 <p>Yes. You choose your pickup time, subject to official site opening hours. We recommend an early morning visit to help avoid crowds and heat. Pickup and drop-off at hotels in Cairo and Giza are included, and pickup and drop-off can be at different hotels. Hotels in New Cairo, the Fifth Settlement, or the airport area may require an additional transportation charge, agreed with you in advance.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Is the tour suitable for children and seniors?</h3>
                 <p>Yes. Your guide offers age-appropriate, interactive explanations for children and comfortable pacing with rest breaks for seniors. Please note that the Giza archaeological area includes sand and uneven terrain.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can wheelchair arrangements be made?</h3>
                 <p>Wheelchairs can be arranged upon request, subject to availability. The Giza archaeological area includes uneven terrain, and some locations and optional experiences have limited accessibility, so please tell us about any mobility needs when you book.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can we have breakfast or lunch overlooking the pyramids?</h3>
                 <p>Yes. An optional breakfast or lunch break at a restaurant overlooking the pyramids can be requested, subject to availability. Meals are not included in either package, and you choose your own meal according to your preferences, dietary requirements, and any food allergies.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I request Merna or Rania personally?</h3>
                 <p>Yes, you can request Merna or Rania personally, subject to availability. Otherwise, they assign another licensed guide from their team of 32 professional guides. Guiding is available in Arabic, English, Chinese, Italian, Japanese, French, German, Spanish, and Greek, subject to availability on your date.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Do I need to pay a deposit?</h3>
                 <p>No deposit is required to reserve your private tour. Payment is made in cash when meeting your guide or by bank transfer in USD, EUR, or EGP.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>What is the cancellation policy?</h3>
                 <p>Cancellation is free, including cancellations made less than 48 hours before the tour. We appreciate 48 hours' notice as a courtesy, but it is not a condition. Full details are on our <a href="/process-policies/" class="internal-link mr-link">Booking Process &amp; Tour Policies</a> page.</p>
             </div>
-            <div class="faq-item">
+            <div class="mr-faq-item">
                 <h3>Can I combine the Giza Pyramids with the Grand Egyptian Museum?</h3>
                 <p>Yes. To see the pyramids and the Grand Egyptian Museum on the same day, choose our <a href="/giza-gem/" class="internal-link mr-link">Giza Pyramids &amp; Grand Egyptian Museum tour</a>, which combines both with a licensed Egyptologist guide and takes about 8 hours. This Giza tour focuses on the plateau and the Great Sphinx and takes approximately 4–5 hours, including hotel pickup and return.</p>
             </div>
         </div>
     </section>
 
-    <section class="section-block" aria-labelledby="related-heading">
+    <section class="mr-tour-section mr-related" aria-labelledby="related-heading">
         <h2 id="related-heading">Related Private Tours</h2>
-        <div class="related-grid mr-card-grid">
-            <article class="related-card mr-card">
-                <h3><a href="/giza-gem/">Giza Pyramids &amp; GEM Tour</a></h3>
-                <p>Combine the pyramids and the Sphinx with a visit to the Grand Egyptian Museum on one private day.</p>
+        <div class="mr-option-grid">
+            <article class="mr-card mr-card-pad">
+                <h3 class="mr-card-title"><a href="/giza-gem/">Giza Pyramids &amp; GEM Tour</a></h3>
+                <p class="mr-card-text">Combine the pyramids and the Sphinx with a visit to the Grand Egyptian Museum on one private day.</p>
             </article>
-            <article class="related-card mr-card">
-                <h3><a href="/grand-egyptian-museum-private-tour/">Grand Egyptian Museum Private Tour</a></h3>
-                <p>Spend a full visit at the Grand Egyptian Museum, including the Tutankhamun Galleries and the Khufu Boats Museum.</p>
+            <article class="mr-card mr-card-pad">
+                <h3 class="mr-card-title"><a href="/grand-egyptian-museum-private-tour/">Grand Egyptian Museum Private Tour</a></h3>
+                <p class="mr-card-text">Spend a full visit at the Grand Egyptian Museum, including the Tutankhamun Galleries and the Khufu Boats Museum.</p>
             </article>
-            <article class="related-card mr-card">
-                <h3><a href="/family-private-tours-egypt/">Family-Friendly Private Tours</a></h3>
-                <p>Private tours planned around children, grandparents, and families traveling together in Egypt.</p>
+            <article class="mr-card mr-card-pad">
+                <h3 class="mr-card-title"><a href="/family-private-tours-egypt/">Family-Friendly Private Tours</a></h3>
+                <p class="mr-card-text">Private tours planned around children, grandparents, and families traveling together in Egypt.</p>
             </article>
         </div>
         <p style="margin-top: 20px;">Connecting through Cairo International Airport? Our <a href="/cairo-layover-tour/" class="internal-link mr-link">private Cairo layover tour</a> brings you to the pyramids and back to the airport in time for your onward flight.</p>
@@ -934,10 +700,10 @@
         <p style="margin-top: 20px;">Planning your visit? Read our <a href="/post-pyramids-gem/" class="internal-link mr-link">Giza Pyramids &amp; GEM visitor guide</a> or browse all <a href="/day-tours/" class="internal-link mr-link">private day tours</a>.</p>
     </section>
 
-    <section class="final-cta mr-section" aria-labelledby="final-cta-heading">
+    <section class="mr-final-cta mr-section" aria-labelledby="final-cta-heading">
         <h2 id="final-cta-heading">Plan Your Private Giza Pyramids Tour</h2>
         <p>Tell us your preferred date, hotel, group size, package, and any optional activities, and we will send you a personalized quotation. No deposit is required, and cancellation is free.</p>
-        <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="book-btn mr-btn mr-btn-primary">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="https://wa.me/201029545765?text=Hi%20Merna%20%26%20Rania%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20the%20Giza%20Pyramids%20%26%20Sphinx%20Private%20Tour." target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-primary">Request Quote on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
     </section>
 </main>
 
@@ -1041,6 +807,7 @@
             });
         })();
     </script>
+<script src="/wa-float.js?v=2" defer></script>
 <script src="/copyright-year.js" defer></script>
 </body>
 </html>
