@@ -126,161 +126,29 @@
         @font-face { font-family: 'Poppins Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 600 900; size-adjust: 100.50%; ascent-override: 104.48%; descent-override: 34.83%; line-gap-override: 9.95%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
         @font-face { font-family: 'Playfair Display Fallback'; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold'); font-weight: 100 900; size-adjust: 105.54%; ascent-override: 102.52%; descent-override: 23.78%; line-gap-override: 0.00%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-        :root {
-            --gold: #C5A059;
-            --bg-dark: #0F0F0F;
-            --card-bg: #1A1A1A;
-            --white: #FFFFFF;
-            --text-gray: #A0A0A0;
-            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-
+        /* Page base. Components (header, hero, cards, sidebar, FAQ, footer) come from /components.css */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
-        body { background: var(--bg-dark); color: var(--white); overflow-x: hidden; scroll-behavior: smooth; line-height: 1.8; }
-        .playfair { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; }
-        .container { max-width: 1400px; margin: 0 auto; width: 92%; }
-        .article-container { max-width: 900px; margin: 0 auto; }
-        .gold-text { color: var(--gold); }
-
-        /* --- Header --- */
-        .main-header {
-            background: rgba(15, 15, 15, 0.98);
-            padding: 20px 0;
-            border-bottom: 1px solid rgba(197, 160, 89, 0.1);
-            position: sticky; top: 0; z-index: 4000;
+        html { overflow-x: clip; scroll-behavior: smooth; }
+        body { background: #0F0F0F; color: #FFFFFF; overflow-x: clip; }
+        a { color: #C5A059; text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #FFFFFF; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #C5A059; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
-        .header-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 50px; display: block; margin-bottom: 10px; }
-        .nav-container { flex-grow: 1; display: flex; justify-content: center; }
-        .nav-menu { list-style: none; display: flex; gap: 40px; }
-        .nav-menu a { text-decoration: none; color: var(--white); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; transition: var(--transition); }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
-
-        .hamburger { display: none; cursor: pointer; background: none; border: none; z-index: 5000; }
-        .hamburger span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.4s; }
-        
-        @media (max-width: 992px) {
-            .hamburger { display: block; }
-            .nav-container {
-                position: fixed; right: -100%; top: 0; width: 100%; height: 100vh;
-                background: rgba(10, 10, 10, 0.98); flex-direction: column; justify-content: center;
-                transition: 0.6s cubic-bezier(0.77, 0, 0.175, 1); z-index: 4500; visibility: hidden;
-            }
-            .nav-container.active { right: 0; visibility: visible; }
-            .nav-menu { flex-direction: column; align-items: center; gap: 30px; }
-            .hamburger.open span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
-            .hamburger.open span:nth-child(2) { opacity: 0; }
-            .hamburger.open span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
-        }
-
-        /* --- Article Layout --- */
-        .ca-article { max-width: 1200px; }
-        .post-header { padding: 90px 0 40px; text-align: center; max-width: 900px; margin: 0 auto; }
-        .post-header h1 { font-size: var(--mr-fs-h1); margin-bottom: 20px; line-height: var(--mr-lh-h1); text-wrap: balance; }
-        .post-header p { color: #bbb; font-size: var(--mr-fs-lead); line-height: var(--mr-lh-lead); }
-        .internal-link { color: var(--gold); text-decoration: none; border-bottom: 1px dashed var(--gold); font-weight: 500; transition: 0.3s; }
-        .internal-link:hover { color: var(--white); border-bottom-color: var(--white); }
-
-        .ca-hero { margin: 0 0 40px; }
-        .ca-hero img { display: block; width: 100%; height: auto; aspect-ratio: 1416 / 720; object-fit: cover; border-radius: 12px; border: 1px solid rgba(197, 160, 89, 0.2); }
-        .ca-hero figcaption { margin-top: 10px; text-align: center; font-size: var(--mr-fs-small); color: var(--text-gray); line-height: var(--mr-lh-small); }
-        .ca-intro { max-width: var(--mr-measure-faq); margin: 0 auto 70px; }
-        .ca-intro p { margin-bottom: 18px; font-size: var(--mr-fs-lead); color: #ddd; line-height: var(--mr-lh-lead); }
-
-        .exp-group { margin-bottom: 80px; }
-        .exp-group h2, .ca-pairs h2, .tips-container h2 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-h2); text-align: center; margin-bottom: 12px; line-height: var(--mr-lh-h2); }
-        .group-lead { text-align: center; color: var(--text-gray); max-width: var(--mr-measure); margin: 0 auto 35px; font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); }
-        .exp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
-        .exp-card { background: var(--card-bg); border: 1px solid rgba(197, 160, 89, 0.12); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.3s, transform 0.3s; }
-        .exp-card:hover { border-color: rgba(197, 160, 89, 0.5); transform: translateY(-4px); }
-        .exp-media { aspect-ratio: 4 / 3; overflow: hidden; background: #111; }
-        .exp-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .exp-body { padding: 28px 30px 32px; display: flex; flex-direction: column; flex: 1; }
-        .exp-body h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--white); font-size: var(--mr-fs-card); margin-bottom: 12px; line-height: var(--mr-lh-card); }
-        .exp-body p { color: #bbb; font-size: var(--mr-fs-card-text); margin-bottom: 22px; flex: 1; line-height: var(--mr-lh-card-text); }
-        .exp-link { align-self: flex-start; color: var(--gold); text-decoration: none; font-size: var(--mr-fs-btn); font-weight: var(--mr-fw-btn); letter-spacing: var(--mr-ls-btn); text-transform: uppercase; border-bottom: 1px solid rgba(197, 160, 89, 0.4); padding-bottom: 3px; line-height: var(--mr-lh-btn); display: inline-flex; align-items: center; min-height: 44px; }
-        .exp-link::after { content: " \2192"; }
-        .exp-link:hover, .exp-link:focus-visible { color: var(--white); border-bottom-color: var(--white); }
-
-        .ca-pairs { margin-bottom: 70px; }
-        .pair-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 30px; }
-        .pair { border-top: 2px solid var(--gold); background: rgba(197, 160, 89, 0.04); padding: 26px; border-radius: 0 0 8px 8px; }
-        .pair h3 { font-family: 'Playfair Display', 'Playfair Display Fallback', serif; color: var(--gold); font-size: var(--mr-fs-card); margin-bottom: 10px; line-height: var(--mr-lh-card); }
-        .pair p { color: #bbb; font-size: var(--mr-fs-card-text); line-height: var(--mr-lh-card-text); }
-
-        /* --- Tips Section --- */
-        .tips-container { max-width: 900px; margin: 0 auto 60px; background: rgba(197, 160, 89, 0.05); border-left: 4px solid var(--gold); padding: 35px; border-radius: 4px; }
-        .tips-container h2 { text-align: left; font-size: var(--mr-fs-h2); margin-bottom: 20px; line-height: var(--mr-lh-h2); }
-        .tips-container ul { list-style: none; }
-        .tips-container li { margin-bottom: 15px; padding-left: 25px; position: relative; color: #eee; font-size: var(--mr-fs-body); line-height: var(--mr-lh-list); }
-        .tips-container li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); }
-
-        .ca-cta { text-align: center; max-width: 900px; margin: 0 auto 100px; padding: 50px 40px; background: rgba(197, 160, 89, 0.05); border-radius: 12px; border: 1px solid rgba(197, 160, 89, 0.15); }
-        .ca-cta h2 { font-size: var(--mr-fs-h2); margin-bottom: 12px; line-height: var(--mr-lh-h2); }
-        .ca-cta p { color: #ccc; margin-bottom: 25px; }
-        .cta-row { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
-        .cta-button {
-            display: inline-block; padding: 16px 36px;
-            background: var(--gold); color: #000;
-            text-decoration: none; font-weight: var(--mr-fw-btn); letter-spacing: var(--mr-ls-btn);
-            text-transform: uppercase; font-size: var(--mr-fs-btn); border-radius: 4px;
-            transition: var(--transition); line-height: var(--mr-lh-btn);
-        }
-        .cta-button:hover, .cta-button:focus-visible { background: var(--white); }
-        .cta-outline { display: inline-block; padding: 15px 34px; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-weight: var(--mr-fw-btn); letter-spacing: var(--mr-ls-btn); text-transform: uppercase; font-size: var(--mr-fs-btn); border-radius: 4px; transition: 0.3s; line-height: var(--mr-lh-btn); }
-        .cta-outline:hover, .cta-outline:focus-visible { background: var(--gold); color: #000; }
-        a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-
-        .exp-grid-3 { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-        .exp-grid-3 .exp-body { padding: 24px 24px 28px; }
-        .exp-grid-3 .exp-body h3 { font-size: var(--mr-fs-card); line-height: var(--mr-lh-card); }
-        @media (max-width: 900px) {
-            .exp-grid, .pair-grid { grid-template-columns: 1fr; }
-            .exp-grid { max-width: 620px; margin: 0 auto; }
-        }
-        @media (max-width: 600px) {
-            .post-header { padding: 60px 0 30px; }
-            .ca-hero img { aspect-ratio: 4 / 3; object-position: 50% 60%; }
-            .exp-body { padding: 22px 22px 26px; }
-            .exp-body h3 { font-size: var(--mr-fs-card); }
-            .tips-container { padding: 25px 20px; }
-            .ca-cta { padding: 40px 22px; }
-        }
-
-        /* --- Footer --- */
-        .master-footer { background: #050505; padding: 100px 0 30px; border-top: 1px solid var(--gold); margin-top: 50px; }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 80px; }
-        .footer-brand img { height: 60px; margin-bottom: 30px; }
-        .footer-head { color: var(--gold); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 35px; font-weight: 700; }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 18px; }
-        .footer-links a { color: #888; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
-        .footer-links a:hover { color: var(--gold); padding-left: 8px; }
-        @media (max-width: 992px) {
-            .footer-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-                text-align: center;
-            }
-        }
-
-        .wa-float { position: fixed; bottom: 35px; left: 35px; width: 65px; height: 65px; background: #25d366; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 3900; box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: 0.3s; }
-        .wa-float:hover { transform: scale(1.1); }
-        /* Booking assurances (shared trust pattern) */
-        p.tb-scope { margin: 12px auto 0; max-width: 760px; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); text-align: center; }
-        .post-header p.post-byline { margin-top: 14px; color: #a8a8a8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); letter-spacing: 1px; }
-        .tb-scope a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
     </style>
+    <link rel="stylesheet" href="/components.css?v=6">
+    <script>document.documentElement.classList.add('mr-js');</script>
 </head>
 
-<body>
+<body class="mr-ds">
 
-<header class="main-header">
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="container header-container">
-        <a href="https://mmernaguide.info/" class="logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
-        <nav class="nav-container" id="nav-container" aria-label="Main">
-            <ul class="nav-menu">
+<header class="mr-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="mr-container mr-header-inner">
+        <a href="https://mmernaguide.info/" class="mr-logo"><img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="75" height="50" decoding="async"></a>
+        <nav class="mr-nav" id="nav-container" aria-label="Main">
+            <ul class="mr-nav-list">
                 <li><a href="https://mmernaguide.info/">Home</a></li>
                 <li><a href="/about/">About Us</a></li>
                 <li><a href="/tours/">Our Tours</a></li>
@@ -290,229 +158,241 @@
                 <li><a href="/blogs/" class="active">Travel Guide</a></li>
             </ul>
         </nav>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
+        <button class="mr-burger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-container"><span></span><span></span><span></span></button>
     </div>
 </header>
 
-<main id="main-content" class="container ca-article">
-    <section class="post-header">
-        <h1 class="playfair gold-text">Cairo and Giza Experiences: A Visual Guide</h1>
-        <p>From ancient wonders to bazaar evenings and quiet hours on the Nile, here is what Cairo and Giza have to offer.</p>
-        <p class="post-byline">By Egyptian Tour Guide – Merna &amp; Rania</p>
-    </section>
+<main id="main-content" class="mr-container mr-article">
+    <nav class="mr-breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://mmernaguide.info/">Home</a> › <a href="/blogs/">Travel Guide</a> › <span aria-current="page">Cairo and Giza Experiences</span>
+    </nav>
+    <header class="mr-article-header">
+        <h1 class="mr-hero-title">Cairo and Giza Experiences: A Visual Guide</h1>
+        <p class="mr-article-dek">From ancient wonders to bazaar evenings and quiet hours on the Nile, here is what Cairo and Giza have to offer.</p>
+        <p class="mr-article-byline">By Egyptian Tour Guide – Merna &amp; Rania</p>
+    </header>
 
-    <figure class="ca-hero">
+    <figure class="mr-article-figure mr-article-hero">
         <img src="/giza-pyramids-women-private-tour-group.webp" alt="Group of travelers smiling and waving in the desert with the Giza pyramids behind them" width="1416" height="720" fetchpriority="high" decoding="async">
         <figcaption>Our guests in the desert of the Giza Plateau.</figcaption>
     </figure>
 
-    <div class="ca-intro">
+    <div class="mr-prose">
         <p>Cairo and neighboring Giza hold some of the most famous sights on earth, but a visit here is about more than monuments. This visual guide brings together ten experiences our guests enjoy, each shown with a real photograph from our tours, so you can picture your days and decide what to combine.</p>
-        <p>For a shorter overview of activities and practical planning advice, see our <a href="/things-to-do-in-cairo/" class="internal-link">things to do in Cairo</a> page.</p>
+        <p>For a shorter overview of activities and practical planning advice, see our <a href="/things-to-do-in-cairo/" class="internal-link mr-link">things to do in Cairo</a> page.</p>
     </div>
 
-        <section class="exp-group" aria-labelledby="ancient-heading">
+        <section class="mr-article-section" aria-labelledby="ancient-heading">
             <h2 id="ancient-heading">Ancient Wonders</h2>
-            <p class="group-lead">Most visits begin with the monuments and museums that made Cairo and Giza famous.</p>
-            <div class="exp-grid">
-            <article class="exp-card">
-                <div class="exp-media">
-                    <img src="/giza-sphinx-private-tour-group-selfie.webp" alt="Group of travelers taking a selfie in front of the Great Sphinx with a pyramid behind it" width="1600" height="1200" loading="lazy" decoding="async" style="object-position: 50% 40%;">
+            <p class="mr-article-lead">Most visits begin with the monuments and museums that made Cairo and Giza famous.</p>
+            <div class="mr-tile-grid mr-tile-grid-2">
+            <article class="mr-tile">
+                <div class="mr-tile-media">
+                    <img class="mr-pos-40" src="/giza-sphinx-private-tour-group-selfie.webp" alt="Group of travelers taking a selfie in front of the Great Sphinx with a pyramid behind it" width="1600" height="1200" loading="lazy" decoding="async">
                 </div>
-                <div class="exp-body">
-                    <h3>The Pyramids and the Sphinx</h3>
-                    <p>Stand beside the Great Pyramid of Khufu and the Great Sphinx on the Giza Plateau, the only surviving wonder of the ancient world. A licensed Egyptologist brings the history of the pyramid builders to life.</p>
-                    <a href="/giza-gem/" class="exp-link">Giza Pyramids &amp; GEM tour</a>
-                </div>
-            </article>
-            <article class="exp-card">
-                <div class="exp-media">
-                    <img src="/grand-egyptian-museum-ramses-ii-tour-group.webp" alt="Tour group holding the Egyptian Tour Guide sign beneath a colossal statue of Ramesses II at the Grand Egyptian Museum" width="1200" height="1600" loading="lazy" decoding="async" style="object-position: 50% 45%;">
-                </div>
-                <div class="exp-body">
-                    <h3>The Grand Egyptian Museum</h3>
-                    <p>Close to the pyramids, the Grand Egyptian Museum displays treasures from thousands of years of Egyptian history, with a colossal statue of Ramesses II greeting visitors inside.</p>
-                    <a href="/giza-gem/" class="exp-link">Plan a GEM visit</a>
+                <div class="mr-tile-body">
+                    <h3 class="mr-tile-title">The Pyramids and the Sphinx</h3>
+                    <p class="mr-tile-text">Stand beside the Great Pyramid of Khufu and the Great Sphinx on the Giza Plateau, the only surviving wonder of the ancient world. A licensed Egyptologist brings the history of the pyramid builders to life.</p>
+                    <a href="/giza-gem/" class="mr-tile-cta">Giza Pyramids &amp; GEM tour</a>
                 </div>
             </article>
-            <article class="exp-card">
-                <div class="exp-media">
-                    <img src="/saqqara-step-pyramid-guide-guests.webp" alt="Three travelers taking a selfie in front of the Step Pyramid of Djoser at Saqqara" width="1024" height="768" loading="lazy" decoding="async" style="object-position: 50% 50%;">
+            <article class="mr-tile">
+                <div class="mr-tile-media">
+                    <img class="mr-pos-45" src="/grand-egyptian-museum-ramses-ii-tour-group.webp" alt="Tour group holding the Egyptian Tour Guide sign beneath a colossal statue of Ramesses II at the Grand Egyptian Museum" width="1200" height="1600" loading="lazy" decoding="async">
                 </div>
-                <div class="exp-body">
-                    <h3>Saqqara, Memphis and Dahshur</h3>
-                    <p>South of Giza, Saqqara's Step Pyramid of Djoser, the ancient capital of Memphis and the Bent and Red Pyramids at Dahshur show how pyramid building began.</p>
-                    <a href="/memphis-saqqara-dahshur/" class="exp-link">Memphis, Saqqara &amp; Dahshur tour</a>
+                <div class="mr-tile-body">
+                    <h3 class="mr-tile-title">The Grand Egyptian Museum</h3>
+                    <p class="mr-tile-text">Close to the pyramids, the Grand Egyptian Museum displays treasures from thousands of years of Egyptian history, with a colossal statue of Ramesses II greeting visitors inside.</p>
+                    <a href="/giza-gem/" class="mr-tile-cta">Plan a GEM visit</a>
                 </div>
             </article>
-            <article class="exp-card">
-                <div class="exp-media">
-                    <img src="/egyptian-museum-tahrir-cairo-private-tour-guests.webp" alt="Two travelers taking a selfie in front of the Egyptian Museum in Tahrir Square" width="1080" height="1440" loading="lazy" decoding="async" style="object-position: 50% 35%;">
+            <article class="mr-tile">
+                <div class="mr-tile-media">
+                    <img class="mr-pos-center" src="/saqqara-step-pyramid-guide-guests.webp" alt="Three travelers taking a selfie in front of the Step Pyramid of Djoser at Saqqara" width="1024" height="768" loading="lazy" decoding="async">
                 </div>
-                <div class="exp-body">
-                    <h3>The Egyptian Museum and NMEC</h3>
-                    <p>In central Cairo, the historic Egyptian Museum in Tahrir pairs well with the National Museum of Egyptian Civilization and its Royal Mummies Hall.</p>
-                    <a href="/egyptian-museum-nmec-tour/" class="exp-link">Egyptian Museum &amp; NMEC tour</a>
+                <div class="mr-tile-body">
+                    <h3 class="mr-tile-title">Saqqara, Memphis and Dahshur</h3>
+                    <p class="mr-tile-text">South of Giza, Saqqara's Step Pyramid of Djoser, the ancient capital of Memphis and the Bent and Red Pyramids at Dahshur show how pyramid building began.</p>
+                    <a href="/memphis-saqqara-dahshur/" class="mr-tile-cta">Memphis, Saqqara &amp; Dahshur tour</a>
+                </div>
+            </article>
+            <article class="mr-tile">
+                <div class="mr-tile-media">
+                    <img class="mr-pos-35" src="/egyptian-museum-tahrir-cairo-private-tour-guests.webp" alt="Two travelers taking a selfie in front of the Egyptian Museum in Tahrir Square" width="1080" height="1440" loading="lazy" decoding="async">
+                </div>
+                <div class="mr-tile-body">
+                    <h3 class="mr-tile-title">The Egyptian Museum and NMEC</h3>
+                    <p class="mr-tile-text">In central Cairo, the historic Egyptian Museum in Tahrir pairs well with the National Museum of Egyptian Civilization and its Royal Mummies Hall.</p>
+                    <a href="/egyptian-museum-nmec-tour/" class="mr-tile-cta">Egyptian Museum &amp; NMEC tour</a>
                 </div>
             </article>
             </div>
         </section>
 
-        <section class="exp-group" aria-labelledby="historic-heading">
+        <section class="mr-article-section" aria-labelledby="historic-heading">
             <h2 id="historic-heading">Historic Cairo</h2>
-            <p class="group-lead">Centuries of Islamic and Christian heritage sit within a short drive of each other.</p>
-            <div class="exp-grid exp-grid-3">
-            <article class="exp-card">
-                <div class="exp-media">
-                    <img src="/cairo-citadel-muhammad-ali-mosque-tour-selfie.webp" alt="Three travelers taking a selfie beside the domes and minarets of the Mosque of Muhammad Ali at the Cairo Citadel" width="1200" height="1468" loading="lazy" decoding="async" style="object-position: 50% 60%;">
+            <p class="mr-article-lead">Centuries of Islamic and Christian heritage sit within a short drive of each other.</p>
+            <div class="mr-tile-grid">
+            <article class="mr-tile">
+                <div class="mr-tile-media">
+                    <img class="mr-pos-60" src="/cairo-citadel-muhammad-ali-mosque-tour-selfie.webp" alt="Three travelers taking a selfie beside the domes and minarets of the Mosque of Muhammad Ali at the Cairo Citadel" width="1200" height="1468" loading="lazy" decoding="async">
                 </div>
-                <div class="exp-body">
-                    <h3>Islamic Cairo and the Citadel</h3>
-                    <p>The Citadel of Salah El-Din and its Mosque of Muhammad Ali overlook the city, while the Sultan Hassan Mosque below is one of the great monuments of medieval Cairo.</p>
-                    <a href="/islamic-coptic-cairo/" class="exp-link">Islamic &amp; Coptic Cairo tour</a>
-                </div>
-            </article>
-            <article class="exp-card">
-                <div class="exp-media">
-                    <img src="/cop5.webp" alt="Two travelers taking a selfie with the Hanging Church behind them in Coptic Cairo" width="1200" height="1600" loading="lazy" decoding="async" style="object-position: 50% 45%;">
-                </div>
-                <div class="exp-body">
-                    <h3>Coptic Cairo</h3>
-                    <p>The narrow lanes of Coptic Cairo lead to the Hanging Church and the Church of St. Sergius and Bacchus (Abu Serga), among the city's oldest Christian sites.</p>
-                    <a href="/islamic-coptic-cairo/" class="exp-link">Explore Islamic &amp; Coptic Cairo</a>
+                <div class="mr-tile-body">
+                    <h3 class="mr-tile-title">Islamic Cairo and the Citadel</h3>
+                    <p class="mr-tile-text">The Citadel of Salah El-Din and its Mosque of Muhammad Ali overlook the city, while the Sultan Hassan Mosque below is one of the great monuments of medieval Cairo.</p>
+                    <a href="/islamic-coptic-cairo/" class="mr-tile-cta">Islamic &amp; Coptic Cairo tour</a>
                 </div>
             </article>
-            <article class="exp-card">
-                <div class="exp-media">
-                    <img src="/Khan-1.webp" alt="Shop in Khan El Khalili filled with glowing metal and glass lanterns" width="1080" height="1427" loading="lazy" decoding="async" style="object-position: 50% 45%;">
+            <article class="mr-tile">
+                <div class="mr-tile-media">
+                    <img class="mr-pos-45" src="/cop5.webp" alt="Two travelers taking a selfie with the Hanging Church behind them in Coptic Cairo" width="1200" height="1600" loading="lazy" decoding="async">
                 </div>
-                <div class="exp-body">
-                    <h3>Khan El Khalili Bazaar</h3>
-                    <p>Lantern shops, craft workshops and traditional coffee houses fill the historic alleys of Khan El Khalili and nearby Al-Muizz Street, especially lively in the evening.</p>
-                    <a href="/khan-el-khalili-bazaar-tour/" class="exp-link">Khan El Khalili walking tour</a>
+                <div class="mr-tile-body">
+                    <h3 class="mr-tile-title">Coptic Cairo</h3>
+                    <p class="mr-tile-text">The narrow lanes of Coptic Cairo lead to the Hanging Church and the Church of St. Sergius and Bacchus (Abu Serga), among the city's oldest Christian sites.</p>
+                    <a href="/islamic-coptic-cairo/" class="mr-tile-cta">Explore Islamic &amp; Coptic Cairo</a>
+                </div>
+            </article>
+            <article class="mr-tile">
+                <div class="mr-tile-media">
+                    <img class="mr-pos-45" src="/Khan-1.webp" alt="Shop in Khan El Khalili filled with glowing metal and glass lanterns" width="1080" height="1427" loading="lazy" decoding="async">
+                </div>
+                <div class="mr-tile-body">
+                    <h3 class="mr-tile-title">Khan El Khalili Bazaar</h3>
+                    <p class="mr-tile-text">Lantern shops, craft workshops and traditional coffee houses fill the historic alleys of Khan El Khalili and nearby Al-Muizz Street, especially lively in the evening.</p>
+                    <a href="/khan-el-khalili-bazaar-tour/" class="mr-tile-cta">Khan El Khalili walking tour</a>
                 </div>
             </article>
             </div>
         </section>
 
-        <section class="exp-group" aria-labelledby="outdoor-heading">
+        <section class="mr-article-section" aria-labelledby="outdoor-heading">
             <h2 id="outdoor-heading">Outdoor and Relaxed Experiences</h2>
-            <p class="group-lead">Optional activities that add variety between sightseeing days. Each is arranged separately and confirmed when you book.</p>
-            <div class="exp-grid exp-grid-3">
-            <article class="exp-card">
-                <div class="exp-media">
-                    <img src="/Camel3.webp" alt="Two travelers riding camels in the desert under a blue sky" width="1600" height="963" loading="lazy" decoding="async" style="object-position: 50% 45%;">
+            <p class="mr-article-lead">Optional activities that add variety between sightseeing days. Each is arranged separately and confirmed when you book.</p>
+            <div class="mr-tile-grid">
+            <article class="mr-tile">
+                <div class="mr-tile-media">
+                    <img class="mr-pos-45" src="/Camel3.webp" alt="Two travelers riding camels in the desert under a blue sky" width="1600" height="963" loading="lazy" decoding="async">
                 </div>
-                <div class="exp-body">
-                    <h3>Camel Riding</h3>
-                    <p>A camel ride is a classic way to enjoy the desert setting of the Giza Pyramids area, and rides can also be arranged in Saqqara.</p>
-                    <a href="/camel-ride-pyramids/" class="exp-link">Camel ride at the pyramids</a>
-                </div>
-            </article>
-            <article class="exp-card">
-                <div class="exp-media">
-                    <img src="/atv.webp" alt="Traveler seated on a red quad bike in the desert near the Giza pyramids" width="900" height="846" loading="lazy" decoding="async" style="object-position: 50% 50%;">
-                </div>
-                <div class="exp-body">
-                    <h3>Quad Biking Near the Pyramids</h3>
-                    <p>For something more active, a private quad bike ride crosses the desert near the Giza Pyramids, with the pyramids on the horizon. It does not enter the archaeological site.</p>
-                    <a href="/giza-pyramids-quad-bike-tour/" class="exp-link">Quad bike ride near the pyramids</a>
+                <div class="mr-tile-body">
+                    <h3 class="mr-tile-title">Camel Riding</h3>
+                    <p class="mr-tile-text">A camel ride is a classic way to enjoy the desert setting of the Giza Pyramids area, and rides can also be arranged in Saqqara.</p>
+                    <a href="/camel-ride-pyramids/" class="mr-tile-cta">Camel ride at the pyramids</a>
                 </div>
             </article>
-            <article class="exp-card">
-                <div class="exp-media">
-                    <img src="/Nile-Felluca2.webp" alt="Two travelers on a boat deck by the Nile at night with the lights of the Cairo skyline behind them" width="1280" height="960" loading="lazy" decoding="async" style="object-position: 50% 40%;">
+            <article class="mr-tile">
+                <div class="mr-tile-media">
+                    <img class="mr-pos-center" src="/atv.webp" alt="Traveler seated on a red quad bike in the desert near the Giza pyramids" width="900" height="846" loading="lazy" decoding="async">
                 </div>
-                <div class="exp-body">
-                    <h3>Evenings on the Nile</h3>
-                    <p>End a busy day on the river. A traditional felucca sails with the wind, offering a slower, quieter view of the city from the water.</p>
-                    <a href="/nile-felucca-ride/" class="exp-link">Nile felucca ride in Cairo</a>
+                <div class="mr-tile-body">
+                    <h3 class="mr-tile-title">Quad Biking Near the Pyramids</h3>
+                    <p class="mr-tile-text">For something more active, a private quad bike ride crosses the desert near the Giza Pyramids, with the pyramids on the horizon. It does not enter the archaeological site.</p>
+                    <a href="/giza-pyramids-quad-bike-tour/" class="mr-tile-cta">Quad bike ride near the pyramids</a>
+                </div>
+            </article>
+            <article class="mr-tile">
+                <div class="mr-tile-media">
+                    <img class="mr-pos-40" src="/Nile-Felluca2.webp" alt="Two travelers on a boat deck by the Nile at night with the lights of the Cairo skyline behind them" width="1280" height="960" loading="lazy" decoding="async">
+                </div>
+                <div class="mr-tile-body">
+                    <h3 class="mr-tile-title">Evenings on the Nile</h3>
+                    <p class="mr-tile-text">End a busy day on the river. A traditional felucca sails with the wind, offering a slower, quieter view of the city from the water.</p>
+                    <a href="/nile-felucca-ride/" class="mr-tile-cta">Nile felucca ride in Cairo</a>
                 </div>
             </article>
             </div>
         </section>
 
-        <section class="ca-pairs" aria-labelledby="pairs-heading">
+        <section class="mr-article-section" aria-labelledby="pairs-heading">
             <h2 id="pairs-heading">Combining Experiences</h2>
-            <div class="pair-grid">
-                <div class="pair">
-                    <h3>A Giza Day</h3>
-                    <p>The Pyramids and the Sphinx with the Grand Egyptian Museum, with a camel or quad bike ride added if you would like.</p>
+            <div class="mr-option-grid">
+                <div class="mr-card mr-card-pad">
+                    <h3 class="mr-card-title">A Giza Day</h3>
+                    <p class="mr-card-text">The Pyramids and the Sphinx with the Grand Egyptian Museum, with a camel or quad bike ride added if you would like.</p>
                 </div>
-                <div class="pair">
-                    <h3>A Historic Cairo Day</h3>
-                    <p>Islamic and Coptic Cairo by day, then Khan El Khalili in the evening, when the bazaar is at its liveliest.</p>
+                <div class="mr-card mr-card-pad">
+                    <h3 class="mr-card-title">A Historic Cairo Day</h3>
+                    <p class="mr-card-text">Islamic and Coptic Cairo by day, then Khan El Khalili in the evening, when the bazaar is at its liveliest.</p>
                 </div>
-                <div class="pair">
-                    <h3>A Slower Day</h3>
-                    <p>A museum visit in central Cairo followed by a felucca ride on the Nile in the late afternoon.</p>
+                <div class="mr-card mr-card-pad">
+                    <h3 class="mr-card-title">A Slower Day</h3>
+                    <p class="mr-card-text">A museum visit in central Cairo followed by a felucca ride on the Nile in the late afternoon.</p>
                 </div>
             </div>
         </section>
 
-        <div class="tips-container">
+        <div class="mr-article-box">
             <h2>Practical Tips</h2>
             <ul>
                 <li><strong>Plan around the heat:</strong> in the warmer months, open-air sites, camel rides and quad biking are more comfortable early in the morning or later in the afternoon.</li>
                 <li><strong>Give Khan El Khalili its own time:</strong> the bazaar is best enjoyed at a relaxed pace rather than squeezed in at the end of a long day.</li>
                 <li><strong>Tickets and activities are separate:</strong> optional activities do not automatically include admission to archaeological sites or museums.</li>
                 <li><strong>Carry water and small notes:</strong> the sun is strong at Giza, and small Egyptian pound notes are useful for tips and small purchases.</li>
-                <li><strong>Before you travel:</strong> read our <a href="/post-safety-tips/" class="internal-link">Egypt travel safety tips</a> for advice on documents, money and local customs.</li>
+                <li><strong>Before you travel:</strong> read our <a href="/post-safety-tips/" class="internal-link mr-link">Egypt travel safety tips</a> for advice on documents, money and local customs.</li>
             </ul>
         </div>
 
-        <div class="ca-cta">
-            <h2 class="playfair gold-text">Plan Your Cairo Days</h2>
+        <div class="mr-final-cta mr-article-cta">
+            <h2 class="mr-article-cta-title">Plan Your Cairo Days</h2>
             <p>Tell us which experiences interest you, and we will help you combine them into private tours at a comfortable pace.</p>
-            <div class="cta-row">
-                <a href="https://wa.me/201029545765" class="cta-button" target="_blank" rel="noopener noreferrer">Plan on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <a href="/day-tours/" class="cta-outline">Browse Day Tours</a>
+            <div class="mr-hero-cta">
+                <a href="https://wa.me/201029545765" class="mr-btn mr-btn-primary" target="_blank" rel="noopener noreferrer">Plan on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="/day-tours/" class="mr-btn mr-btn-secondary">Browse Day Tours</a>
             </div>
-            <p class="tb-scope">Our private tours need no deposit and can be cancelled free of charge. <a href="/process-policies/">How booking works</a></p>
+            <p class="mr-trust-note">Our private tours need no deposit and can be cancelled free of charge. <a href="/process-policies/">How booking works</a></p>
         </div>
 </main>
 
-<footer class="master-footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="90" height="60" decoding="async">
+<footer class="mr-footer">
+    <div class="mr-container">
+        <div class="mr-footer-grid">
+            <div class="mr-footer-brand">
+                <img src="/logo-header.webp" alt="Egyptian Tour Guide – Merna &amp; Rania" width="83" height="55" loading="lazy" decoding="async">
                 <p>Licensed Private Tour Guides. Our team has been crafting private and secure experiences across Egypt since 2025, and Rania has been guiding since 2015.</p>
             </div>
             <div>
-                <h2 class="footer-head">Explore</h2>
-                <ul class="footer-links">
-                    <li><a href="https://mmernaguide.info">Home</a></li>
-                    <li><a href="/about/">About Us</a></li>
-                    <li><a href="/tours/">Our Premium Tours</a></li>
-                    <li><a href="/blogs/">Travel Guide</a></li>
+                <h2 class="mr-footer-head">Company</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/about/">Our Story</a></li>
+                    <li><a href="/contact/">Contact Us</a></li>
+                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Inquiries</a></li>
+                    <li><a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer">WhatsApp Support<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-head">Support</h2>
-                <ul class="footer-links">
-                    <li><a href="mailto:mmernaguide@mmernaguide.info">Email Us</a></li>
-                    <li><a href="https://wa.me/201029545765">WhatsApp Support</a></li>
+                <h2 class="mr-footer-head">Explore</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://mmernaguide.info/">Home Page</a></li>
+                    <li><a href="/day-tours/">Daily Private Tours</a></li>
+                    <li><a href="/itineraries/">Multi-Day Programs</a></li>
+                    <li><a href="/transportation/">Private Transport</a></li>
+                    <li><a href="/things-to-do-in-cairo/">Activities</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mr-footer-head">Planning</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="/process-policies/">Booking Process &amp; Policies</a></li>
                     <li><a href="/privacy-policy/">Privacy Policy</a></li>
                     <li><a href="/privacy-policy/#section-14" role="button" aria-haspopup="dialog" data-cookie-settings>Cookie Settings</a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="footer-head">Social</h2>
-                <ul class="footer-links">
-                    <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <h2 class="mr-footer-head">Social</h2>
+                <ul class="mr-footer-links">
+                    <li><a href="https://www.facebook.com/mmernaguide" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.instagram.com/mmerna.guide/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.tiktok.com/@egyptiantour.guide" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 </ul>
             </div>
         </div>
-        <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 40px; color: #777; font-size: 0.8rem; letter-spacing: 1px;">
-            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA & RANIA. ALL RIGHTS RESERVED.
+        <div class="mr-footer-bottom">
+            © <span class="copyright-years" data-start="2025">2025</span> EGYPTIAN TOUR GUIDE – MERNA &amp; RANIA. ALL RIGHTS RESERVED.
         </div>
     </div>
 </footer>
 
-<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
+<aside aria-label="WhatsApp contact"><a href="https://wa.me/201029545765" class="wa-float mr-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp (opens in a new tab)">
     <img src="/whatsapp-icon.svg" alt="" width="35" aria-hidden="true">
 </a></aside>
 
@@ -564,6 +444,7 @@
             });
         })();
     </script>
+<script src="/wa-float.js?v=2" defer></script>
 <script src="/copyright-year.js" defer></script>
 </body>
 </html>
