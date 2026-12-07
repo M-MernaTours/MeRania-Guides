@@ -981,3 +981,14 @@
 @media (prefers-reduced-motion: reduce) {
     .mr-ds .mr-home-slides .slide, .mr-ds .mr-home-ctrl, .mr-ds .mr-home-dot::before, .mr-ds .mr-home-service, .mr-ds .mr-error-card { transition: none; }
 }
+
+/* Footer trust links, under the brand text: our Tourist.com page and our Tripadvisor reviews.
+   Plain links only: no third-party image or script is loaded. */
+.mr-ds .mr-footer-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; list-style: none; margin: 24px 0 0; padding: 0; }
+.mr-ds .mr-footer-trust li { margin: 0; }
+.mr-ds .mr-footer-trust-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; color: var(--mr-gold); border: 1px solid rgba(197, 160, 89, 0.5); border-radius: var(--mr-radius); font-size: 0.85rem; line-height: 1.4; text-decoration: none; white-space: nowrap; transition: background 0.3s ease, color 0.3s ease; }
+.mr-ds .mr-footer-trust-link:hover { background: rgba(197, 160, 89, 0.12); color: #FFFFFF; }
+.mr-ds .mr-footer-trust-link:focus-visible { outline: 2px solid var(--mr-gold); outline-offset: 3px; }
+@media (max-width: 768px) {
+    .mr-ds .mr-footer-trust { justify-content: center; margin-top: 20px; }
+}
