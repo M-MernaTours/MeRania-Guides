@@ -52,6 +52,12 @@
   // Explicit whatsapp_click event. Turn on only after the GA4 Admin rule that creates
   // "whatsapp_click" (if any) is removed at the same time, to avoid counting clicks twice.
   var SEND_WHATSAPP_EVENT = false;
+  // The Google tag is loaded only on the production hostname (www redirects to it) and never in
+  // browsers driven by automation (navigator.webdriver). Localhost, preview deployments
+  // (e.g. *.pages.dev) and automated QA therefore send no page views or events. Consent logic
+  // and the banner are unaffected.
+  var PRODUCTION_HOSTS = ['mmernaguide.info'];
+  var MEASURE = PRODUCTION_HOSTS.indexOf(location.hostname) !== -1 && navigator.webdriver !== true;
   var TRACE_URL = '/cdn-cgi/trace';   // Cloudflare edge endpoint on this proxied site
   var TRACE_TIMEOUT_MS = 2500;
 
@@ -118,7 +124,7 @@
     };
   }
   function loadGoogleTag() {
-    if (gaLoaded) return;
+    if (gaLoaded || !MEASURE) return;   // not production, or automated browser: send nothing
     gaLoaded = true;
     w['ga-disable-' + GA_ID] = false;
     var s = d.createElement('script');
