@@ -11,6 +11,8 @@ Checks (any failure exits non-zero):
   6. Every legacy redirect stub (root *.html and stub folders) is present.
   7. Every same-site reference (href, src, srcset, CSS url()) in HTML resolves to a
      file in the artifact.
+  9. Every canonical page has exactly one language switch (.mr-lang-switch) in the main
+     navigation that links to its hreflang partner (or /es/ for unpaired English pages).
 
 Usage: python3 .github/scripts/verify-pages-artifact.py [artifact-dir]   (default: _site)
 """
@@ -281,9 +283,81 @@ if es_pub_files:
                 if expected_url not in es_locs_in_sm:
                     errors.append(f"Spanish page in artifact missing from sitemap-es.xml: {es_f}")
 
+# 9. Language switcher (.mr-lang-switch) on every canonical page (active with sitemap-es.xml).
+#    Paired pages must link to their sitemap-es.xml hreflang partner; English pages without a
+#    Spanish partner must link to /es/ and must not appear in sitemap-es.xml (no artificial
+#    hreflang). Each switch is a plain, crawlable link in the main navigation list, with
+#    matching hreflang/lang, an accessible name, and a target that is a published, indexable,
+#    non-redirecting page.
+lang_switch_count = 0
+if "sitemap-es.xml" in pub:
+    ls_partner = {}
+    try:
+        ls_ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml": "http://www.w3.org/1999/xhtml"}
+        for u_el in ET.parse(os.path.join(SITE, "sitemap-es.xml")).getroot().findall("sm:url", ls_ns):
+            loc_path = urlparse((u_el.findtext("sm:loc", default="", namespaces=ls_ns) or "").strip()).path
+            alts = {l.attrib.get("hreflang"): urlparse(l.attrib.get("href", "")).path
+                    for l in u_el.findall("xhtml:link", ls_ns)}
+            if loc_path and alts.get("en") and alts.get("es"):
+                ls_partner[loc_path] = alts["es"] if loc_path == alts["en"] else alts["en"]
+    except ET.ParseError:
+        pass  # already reported by check 8
+    ls_pages = [urlparse(l).path for l in locs] + sorted("/" + f[:-len("index.html")] for f in es_html_pages)
+    for page_path in ls_pages:
+        page_file = resolve(page_path)
+        if not page_file:
+            continue  # reported by checks 5/8
+        page_lang = "es" if page_path.startswith("/es/") else "en"
+        target_lang = "en" if page_lang == "es" else "es"
+        html_txt = open(os.path.join(SITE, page_file), encoding="utf-8", errors="ignore").read()
+        switches = [m for m in re.finditer(r"<a\b([^>]*)>(.*?)</a>", html_txt, re.S | re.I)
+                    if re.search(r'\bclass="[^"]*\bmr-lang-switch\b', m.group(1))]
+        if len(switches) != 1:
+            errors.append(f"language switch: {page_file} has {len(switches)} .mr-lang-switch links (expected 1)")
+            continue
+        lang_switch_count += 1
+        m = switches[0]
+        attrs = dict((k.lower(), v) for k, v in re.findall(r'([\w-]+)="([^"]*)"', m.group(1)))
+        href = attrs.get("href", "")
+        if page_path in ls_partner:
+            expected = ls_partner[page_path]
+        elif page_lang == "en":
+            expected = "/es/"
+            if f"https://{DOMAIN}{page_path}" in set(l.strip() for l in re.findall(r"<loc>([^<]+)</loc>", open(os.path.join(SITE, "sitemap-es.xml"), encoding="utf-8").read())):
+                errors.append(f"language switch: unpaired English page {page_path} appears in sitemap-es.xml")
+        else:
+            errors.append(f"language switch: Spanish page {page_path} has no hreflang partner in sitemap-es.xml")
+            continue
+        if href != expected:
+            errors.append(f"language switch: {page_file} links to {href!r}, expected {expected!r}")
+        if not re.fullmatch(r"/(?:[a-z0-9-]+/)*", href):
+            errors.append(f"language switch: {page_file} href {href!r} is not a clean root-relative trailing-slash URL")
+        target_file = resolve(href) if href.startswith("/") else None
+        if not target_file:
+            errors.append(f"language switch: {page_file} target {href!r} does not resolve to a published page")
+        else:
+            t_html = open(os.path.join(SITE, target_file), encoding="utf-8", errors="ignore").read()
+            if re.search(r'http-equiv\s*=\s*"refresh"', t_html, re.I):
+                errors.append(f"language switch: {page_file} target {href} is a redirect page")
+            if _has_noindex(t_html):
+                errors.append(f"language switch: {page_file} target {href} is noindex")
+            if not re.search(r'<html\s+[^>]*lang="' + target_lang + r'"', t_html, re.I):
+                errors.append(f"language switch: {page_file} target {href} is not a lang=\"{target_lang}\" page")
+        if attrs.get("hreflang") != target_lang or attrs.get("lang") != target_lang:
+            errors.append(f"language switch: {page_file} hreflang/lang must both be {target_lang!r}")
+        if re.sub(r"<[^>]+>", "", m.group(2)).strip() != target_lang.upper():
+            errors.append(f"language switch: {page_file} visible text must be {target_lang.upper()!r}")
+        if not attrs.get("aria-label", "").startswith(target_lang.upper() + " "):
+            errors.append(f"language switch: {page_file} needs an aria-label starting with {target_lang.upper()!r}")
+        if any(k.startswith("on") for k in attrs) or "target" in attrs:
+            errors.append(f"language switch: {page_file} switch must be a plain link (no inline handlers or target)")
+        nav = re.search(r'<ul class="mr-nav-list">(.*?)</ul>', html_txt, re.S)
+        if not nav or m.group(0) not in nav.group(1):
+            errors.append(f"language switch: {page_file} switch is not inside the main navigation list")
+
 print(f"artifact files: {len(published)}; tracked public files: {len(public_tracked)}; "
       f"sitemap URLs: {len(locs)}; es pages: {len(es_html_pages)}; es sitemap URLs: {es_sitemap_urls_count}; "
-      f"es pairs: {es_pairs_count}; legacy root pages: {len(stubs)}; legacy stub folders: {len(stub_dirs)}")
+      f"es pairs: {es_pairs_count}; lang switches: {lang_switch_count}; legacy root pages: {len(stubs)}; legacy stub folders: {len(stub_dirs)}")
 if errors:
     print(f"{len(errors)} problem(s):")
     for e in errors:
