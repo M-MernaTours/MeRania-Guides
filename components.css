@@ -992,3 +992,19 @@
 @media (max-width: 768px) {
     .mr-ds .mr-footer-trust { justify-content: center; margin-top: 20px; }
 }
+
+/* Language switcher pill inside the navigation bar (EN->ES; same rule as es/assets/es-overrides.css).
+   Kept at the end of the file so it wins over equal-specificity nav rules, as it does on Spanish pages. */
+.mr-ds .mr-nav-list a.mr-lang-switch {
+    padding: 5px 11px;
+    border: 1px solid var(--mr-gold-soft);
+    border-radius: var(--mr-radius);
+    color: var(--mr-gold);
+    letter-spacing: 1.4px;
+}
+.mr-ds .mr-nav-list a.mr-lang-switch:hover,
+.mr-ds .mr-nav-list a.mr-lang-switch:focus-visible {
+    background: var(--mr-gold);
+    border-color: var(--mr-gold);
+    color: var(--mr-ink);
+}
