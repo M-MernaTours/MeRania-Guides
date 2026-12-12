@@ -19,6 +19,7 @@ import os
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from urllib.parse import unquote, urlparse
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else "_site"
@@ -132,8 +133,157 @@ for p in published:
 for path, pages in sorted(missing_refs.items()):
     errors.append(f"unresolved same-site reference {path} (in {len(pages)} page(s), e.g. {sorted(pages)[0]})")
 
+# 8. Spanish expansion verification (CL-03: active whenever any Spanish release file is present;
+#    preserves English-only baseline behavior cleanly when no Spanish files exist)
+ES_REQUIRED = [
+    "sitemap-es.xml",
+    "es/assets/es-common.js",
+    "es/assets/es-overrides.css",
+    "es/assets/cookie-consent-es.js",
+]
+es_pub_files = [p for p in published if p.startswith("es/") or p == "sitemap-es.xml"]
+es_html_pages = sorted(p for p in published if p.startswith("es/") and p.endswith("/index.html"))
+es_sitemap_urls_count = 0
+es_pairs_count = 0
+
+robots_txt = open(os.path.join(SITE, "robots.txt"), encoding="utf-8", errors="ignore").read() if "robots.txt" in pub else ""
+declares_es_sitemap = bool(re.search(rf"^[ \t]*Sitemap:[ \t]*https://{re.escape(DOMAIN)}/sitemap-es\.xml[ \t]*(?:#[^\r\n]*)?\r?$", robots_txt, re.I | re.M))
+if declares_es_sitemap and "sitemap-es.xml" not in pub:
+    errors.append("robots.txt declares sitemap-es.xml but it is not in the artifact")
+if es_pub_files and not declares_es_sitemap:
+    errors.append("Spanish files are published but robots.txt does not declare sitemap-es.xml")
+
+
+def _has_noindex(html_str):
+    for tag in re.findall(r"<meta\b[^>]*>", html_str, re.I):
+        nm = re.search(r'''\bname\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))''', tag, re.I)
+        ct = re.search(r'''\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))''', tag, re.I)
+        name_v = next((g for g in nm.groups() if g is not None), "").strip().lower() if nm else ""
+        cont_v = next((g for g in ct.groups() if g is not None), "").lower() if ct else ""
+        if name_v in ("robots", "googlebot") and re.search(r"\bnoindex\b", cont_v):
+            return True
+    return False
+
+
+if es_pub_files:
+    for req in ES_REQUIRED:
+        if req not in pub:
+            errors.append(f"required Spanish file missing: {req}")
+
+    if "sitemap-es.xml" in pub:
+        sm_ns = {
+            "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
+            "xhtml": "http://www.w3.org/1999/xhtml",
+        }
+        try:
+            sm_root = ET.parse(os.path.join(SITE, "sitemap-es.xml")).getroot()
+        except ET.ParseError as exc:
+            errors.append(f"malformed sitemap-es.xml: {exc}")
+            sm_root = None
+
+        if sm_root is not None:
+            url_els = sm_root.findall("sm:url", sm_ns)
+            es_sitemap_urls_count = len(url_els)
+            if not url_els:
+                errors.append("sitemap-es.xml contains zero <url> entries")
+
+            seen_locs = set()
+            alts_by_loc = {}
+            es_locs_in_sm = set()
+            en_locs_in_sm = set()
+            en_sm_set = set(locs)
+
+            for u_el in url_els:
+                loc = (u_el.findtext("sm:loc", default="", namespaces=sm_ns) or "").strip()
+                if not loc:
+                    errors.append("sitemap-es.xml contains <url> with empty <loc>")
+                    continue
+                if loc in seen_locs:
+                    errors.append(f"duplicate URL in sitemap-es.xml: {loc}")
+                    continue
+                seen_locs.add(loc)
+
+                parsed_loc = urlparse(loc)
+                if parsed_loc.scheme != "https" or parsed_loc.netloc != DOMAIN or not parsed_loc.path.endswith("/"):
+                    errors.append(f"invalid sitemap-es.xml <loc> format: {loc}")
+
+                resolved_file = resolve(parsed_loc.path)
+                if not resolved_file:
+                    errors.append(f"sitemap-es.xml URL has no page in artifact: {loc}")
+
+                if parsed_loc.path.startswith("/es/"):
+                    es_locs_in_sm.add(loc)
+                else:
+                    en_locs_in_sm.add(loc)
+                    if en_sm_set and loc not in en_sm_set:
+                        errors.append(f"sitemap-es.xml English URL missing from sitemap_index.xml: {loc}")
+
+                links = {}
+                for l_el in u_el.findall("xhtml:link", sm_ns):
+                    if l_el.attrib.get("rel") != "alternate":
+                        continue
+                    hl = l_el.attrib.get("hreflang", "")
+                    href = l_el.attrib.get("href", "").strip()
+                    if hl in links:
+                        errors.append(f"duplicate hreflang='{hl}' on {loc}")
+                    links[hl] = href
+                alts_by_loc[loc] = links
+
+                expected_hl = {"en", "es", "x-default"}
+                if set(links.keys()) != expected_hl:
+                    errors.append(f"sitemap-es.xml {loc} hreflang set {sorted(links.keys())} != ['en', 'es', 'x-default']")
+                else:
+                    if links["x-default"] != links["en"]:
+                        errors.append(f"sitemap-es.xml {loc} x-default ({links['x-default']}) != en ({links['en']})")
+                    expected_lang_key = "es" if parsed_loc.path.startswith("/es/") else "en"
+                    if links[expected_lang_key] != loc:
+                        errors.append(f"sitemap-es.xml {loc} self hreflang '{expected_lang_key}' mismatch: {links[expected_lang_key]}")
+                    # CL-17: each entry must pair one English URL with one distinct Spanish URL
+                    if links["en"] == links["es"]:
+                        errors.append(f"sitemap-es.xml {loc} en and es alternates are identical: {links['en']}")
+                    if not urlparse(links["es"]).path.startswith("/es/"):
+                        errors.append(f"sitemap-es.xml {loc} es alternate is not a Spanish URL: {links['es']}")
+                    if urlparse(links["en"]).path.startswith("/es/"):
+                        errors.append(f"sitemap-es.xml {loc} en alternate is a Spanish URL: {links['en']}")
+                    for hl_k, hl_href in links.items():
+                        p_alt = urlparse(hl_href)
+                        if p_alt.query or p_alt.fragment or not p_alt.path.endswith("/"):
+                            errors.append(f"hreflang '{hl_k}' target {hl_href} on {loc} must be a clean trailing-slash URL")
+                        if p_alt.scheme != "https" or p_alt.netloc != DOMAIN or not resolve(p_alt.path):
+                            errors.append(f"broken hreflang '{hl_k}' target {hl_href} on {loc}")
+
+                # Canonical, indexability and lang check for every page in sitemap-es.xml (EN and ES)
+                if resolved_file and resolved_file.endswith(".html"):
+                    html_txt = open(os.path.join(SITE, resolved_file), encoding="utf-8", errors="ignore").read()
+                    c_m = re.search(r'<link\s+[^>]*rel="canonical"[^>]*href="([^"]+)"', html_txt, re.I)
+                    if not c_m or c_m.group(1) != loc:
+                        errors.append(f"canonical mismatch in {resolved_file}: expected {loc}, found {c_m.group(1) if c_m else 'NONE'}")
+                    if _has_noindex(html_txt):
+                        errors.append(f"hreflang page is noindex: {resolved_file}")
+                    want_lang = "es" if resolved_file.startswith("es/") else "en"
+                    if not re.search(r'<html\s+[^>]*lang="' + want_lang + r'"', html_txt, re.I):
+                        errors.append(f"missing lang=\"{want_lang}\" in {resolved_file}")
+
+            # Verify full reciprocity between every EN and ES pair
+            for loc, links in alts_by_loc.items():
+                if set(links.keys()) != {"en", "es", "x-default"}:
+                    continue
+                partner = links["en"] if loc == links["es"] else links["es"]
+                if partner not in alts_by_loc:
+                    errors.append(f"non-reciprocal hreflang: {loc} points to {partner} missing from sitemap-es.xml")
+                elif alts_by_loc[partner] != links:
+                    errors.append(f"asymmetric hreflang alternates between {loc} and {partner}")
+            es_pairs_count = len(es_locs_in_sm)
+
+            # Verify every Spanish HTML page in artifact is included in sitemap-es.xml
+            for es_f in es_html_pages:
+                expected_url = f"https://{DOMAIN}/" + es_f[:-len("index.html")]
+                if expected_url not in es_locs_in_sm:
+                    errors.append(f"Spanish page in artifact missing from sitemap-es.xml: {es_f}")
+
 print(f"artifact files: {len(published)}; tracked public files: {len(public_tracked)}; "
-      f"sitemap URLs: {len(locs)}; legacy root pages: {len(stubs)}; legacy stub folders: {len(stub_dirs)}")
+      f"sitemap URLs: {len(locs)}; es pages: {len(es_html_pages)}; es sitemap URLs: {es_sitemap_urls_count}; "
+      f"es pairs: {es_pairs_count}; legacy root pages: {len(stubs)}; legacy stub folders: {len(stub_dirs)}")
 if errors:
     print(f"{len(errors)} problem(s):")
     for e in errors:

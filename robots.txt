@@ -25,3 +25,4 @@ User-agent: CCBot
 Disallow: /
 
 Sitemap: https://mmernaguide.info/sitemap_index.xml
+Sitemap: https://mmernaguide.info/sitemap-es.xml
