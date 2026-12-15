@@ -74,6 +74,29 @@ private messages. This exception does not authorize other guest photographs,
 other pages (including `female-tour-guides-egypt/`) or other uses; additional
 guest photographs or placements require separate authorization.
 
+### Exception — Owner-Approved Luxor Hot Air Balloon Guest Photographs (December 2026)
+The business owner has explicitly confirmed publication consent from all
+identifiable guests appearing in the following six authentic photographs,
+supplied by the owner for the Luxor hot air balloon pages. They are approved
+for use on `luxor-hot-air-balloon/` and `es/paseo-en-globo-luxor/`, and
+`luxor-hot-air-balloon-sunrise-view.webp` (including its `-800w` resized copy)
+is also approved for the balloon cards on `things-to-do-in-cairo/` and
+`es/que-hacer-en-el-cairo/`:
+- `luxor-hot-air-balloon-sunrise-view.webp`
+- `luxor-hot-air-balloon-before-sunrise.webp`
+- `luxor-hot-air-balloon-family-experience.webp`
+- `luxor-balloon-ride-family-guests.webp`
+- `luxor-hot-air-balloon-guest-experience.webp`
+- `luxor-hot-air-balloon-passengers.webp`
+
+The same conditions listed under the Nile Felucca exception apply. Do not
+publish guest names, nationalities, contact information, booking records or
+private messages. Keep the photographs authentic and unaltered (no AI-generated
+or stock replacements). `luxor-hot-air-balloon-before-sunrise.webp` shows
+third-party balloon operator branding: do not name those operators in page
+copy or imply ownership, partnership or endorsement. This exception does not
+authorize other guest photographs, pages or uses.
+
 ### Owner Confirmation — Existing Guest Photographs and Review Names (5 December 2026)
 Recorded from the owner's BUSINESS_FACTS.md (revision 2, confirmed 5 December
 2026). This records the owner's confirmation; signed consent forms were not
