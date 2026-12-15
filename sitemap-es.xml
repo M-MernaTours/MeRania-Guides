@@ -122,6 +122,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mmernaguide.info/luxor-west-bank-tour/"/>
   </url>
   <url>
+    <loc>https://mmernaguide.info/luxor-hot-air-balloon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmernaguide.info/luxor-hot-air-balloon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mmernaguide.info/es/paseo-en-globo-luxor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmernaguide.info/luxor-hot-air-balloon/"/>
+  </url>
+  <url>
+    <loc>https://mmernaguide.info/es/paseo-en-globo-luxor/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmernaguide.info/luxor-hot-air-balloon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mmernaguide.info/es/paseo-en-globo-luxor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmernaguide.info/luxor-hot-air-balloon/"/>
+  </url>
+  <url>
     <loc>https://mmernaguide.info/female-tour-guides-egypt/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://mmernaguide.info/female-tour-guides-egypt/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mmernaguide.info/es/guias-mujeres-egipto/"/>
