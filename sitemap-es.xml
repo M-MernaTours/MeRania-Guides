@@ -338,6 +338,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mmernaguide.info/nile-felucca-ride/"/>
   </url>
   <url>
+    <loc>https://mmernaguide.info/nile-dinner-cruise-cairo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmernaguide.info/nile-dinner-cruise-cairo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mmernaguide.info/es/crucero-con-cena-nilo-el-cairo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmernaguide.info/nile-dinner-cruise-cairo/"/>
+  </url>
+  <url>
+    <loc>https://mmernaguide.info/es/crucero-con-cena-nilo-el-cairo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmernaguide.info/nile-dinner-cruise-cairo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mmernaguide.info/es/crucero-con-cena-nilo-el-cairo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmernaguide.info/nile-dinner-cruise-cairo/"/>
+  </url>
+  <url>
     <loc>https://mmernaguide.info/camel-ride-pyramids/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://mmernaguide.info/camel-ride-pyramids/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mmernaguide.info/es/paseo-camello-piramides-giza/"/>
