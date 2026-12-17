@@ -63,15 +63,61 @@
             "https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html",
             "https://www.google.com/maps?cid=5744728708612786011"
           ],
-          "founder": {
-            "@type": "Person",
-            "name": "Merna Mohamed",
-            "jobTitle": "Founder & Licensed Egyptologist Tour Guide",
-            "alumniOf": {
-              "@type": "CollegeOrUniversity",
-              "name": "Helwan University"
+          "founder": { "@id": "https://mmernaguide.info/about/#merna-name" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://mmernaguide.info/about/#merna-name",
+          "name": "Merna Mohamed",
+          "url": "https://mmernaguide.info/about/#merna-name",
+          "jobTitle": "Founder & Licensed Egyptologist Tour Guide",
+          "affiliation": {
+            "@id": "https://mmernaguide.info/#agency"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Helwan University"
+          },
+          "hasCredential": {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "license",
+            "recognizedBy": {
+              "@type": "GovernmentOrganization",
+              "name": "Ministry of Tourism and Antiquities of Egypt"
             }
-          }
+          },
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Egyptian Tourist Guides Syndicate"
+          },
+          "knowsLanguage": "en"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://mmernaguide.info/about/#rania-name",
+          "name": "Rania",
+          "url": "https://mmernaguide.info/about/#rania-name",
+          "jobTitle": "Head of Tour Guides & Senior Licensed Egyptologist",
+          "affiliation": {
+            "@id": "https://mmernaguide.info/#agency"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Helwan University"
+          },
+          "hasCredential": {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "license",
+            "recognizedBy": {
+              "@type": "GovernmentOrganization",
+              "name": "Ministry of Tourism and Antiquities of Egypt"
+            }
+          },
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Egyptian Tourist Guides Syndicate"
+          },
+          "knowsLanguage": "en"
         },
         {
           "@type": "AboutPage",
@@ -81,6 +127,7 @@
           "description": "Meet Merna and Rania, licensed Egyptologist tour guides, and our wider team of 32 licensed guides leading private tours across Egypt.",
           "inLanguage": "en",
           "about": { "@id": "https://mmernaguide.info/#agency" },
+          "mentions": [{ "@id": "https://mmernaguide.info/about/#merna-name" }, { "@id": "https://mmernaguide.info/about/#rania-name" }],
           "primaryImageOfPage": "https://mmernaguide.info/about1.webp"
         }
       ]
