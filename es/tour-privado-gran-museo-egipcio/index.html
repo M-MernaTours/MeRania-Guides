@@ -285,6 +285,14 @@
     <link rel="stylesheet" href="/typography.css?v=5">
     <link rel="stylesheet" href="/components.css?v=8">
     <link rel="stylesheet" href="/es/assets/es-overrides.css?v=2">
+    <style>
+        /* Phase 14: guest review card inside tour sections (mirrors the .mr-list review rules in components.css) */
+        .mr-ds .mr-tour-section .mr-review-source { color: var(--mr-gold); font-size: var(--mr-fs-label); font-weight: 600; letter-spacing: var(--mr-ls-label); text-transform: uppercase; max-width: none; margin: 0 0 14px; }
+        .mr-ds .mr-tour-section .mr-review-quote p { color: #DDDDDD; font-style: italic; max-width: none; margin: 0; }
+        .mr-ds .mr-tour-section .mr-review-note { color: var(--mr-text-faint); font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); max-width: none; margin: 0 0 12px; }
+        .mr-ds .mr-tour-section .mr-review-meta { margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--mr-border); color: var(--mr-text-muted); font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); max-width: none; }
+        .mr-ds .mr-tour-section .mr-review-meta a { color: var(--mr-gold); text-decoration: underline; text-underline-offset: 3px; }
+    </style>
     <script>document.documentElement.classList.add('mr-js');</script>
 </head>
 <body class="mr-ds">
@@ -513,6 +521,12 @@
                         <li><span><strong>Apasionados por la historia:</strong> explicaciones arqueológicas en mayor profundidad.</span></li>
                     </ul>
                 </div>
+                <article class="mr-card mr-card-pad mr-review" style="margin-top: 16px;">
+                    <p class="mr-review-source"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">Calificación de 5 sobre 5</span> Reseña en Tripadvisor</p>
+                    <blockquote class="mr-review-quote"><p>«Merna hizo que las piedras cobraran vida.»</p></blockquote>
+                    <p class="mr-review-note">Traducida del inglés · Reseña de una visita en familia al Gran Museo Egipcio con Merna</p>
+                    <p class="mr-review-meta"><strong>Kris P</strong> · Visita: dic 2026 · En familia<br><a href="https://www.tripadvisor.com/Attraction_Review-g294201-d34005106-Reviews-Egyptian_Tour_Guide_Merna_Rania-Cairo_Cairo_Governorate.html" target="_blank" rel="noopener noreferrer">Ver en Tripadvisor<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></p>
+                </article>
                 <p style="margin-top: 16px;">Cuéntanos las necesidades de tu grupo al reservar. Las condiciones de accesibilidad las establece el museo y pueden variar entre zonas, por lo que tu guía planificará la ruta más cómoda. ¿Viajas con niños o abuelos? Consulta nuestros <a href="/es/tours-privados-familias-egipto/" class="internal-link mr-link">tours privados para familias en Egipto</a>.</p>
                 <p style="margin-top: 16px;"><strong>Este tour es especialmente recomendable para:</strong></p>
                 <ul class="mr-check-list">
