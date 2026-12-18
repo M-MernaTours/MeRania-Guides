@@ -48,6 +48,9 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
+        /* Spanish note for visitors coming from /es/ */
+        .mr-ds .mr-error-es { color: #A8A8A8; font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); margin: 24px auto 0; }
+        .mr-ds .mr-error-es a { color: var(--mr-gold); text-decoration: underline; text-underline-offset: 3px; }
     </style>
     <link rel="stylesheet" href="/components.css?v=8">
     <script>document.documentElement.classList.add('mr-js');</script>
@@ -84,6 +87,7 @@
                 <a href="/tours/" class="mr-btn mr-btn-secondary">Explore Private Tours</a>
                 <a href="https://wa.me/201029545765" target="_blank" rel="noopener noreferrer" class="mr-btn mr-btn-secondary">Chat on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
             </div>
+            <p class="mr-error-es" lang="es">¿Prefieres leer en español? La página que buscas no existe o ha cambiado de dirección. <a href="/es/" hreflang="es">Ir a la web en español</a></p>
         </section>
 
         <section class="mr-section mr-error-recovery" aria-labelledby="recovery-heading">
