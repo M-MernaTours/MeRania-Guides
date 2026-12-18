@@ -181,7 +181,8 @@
 .mr-ds .mr-fact-value { display: block; color: var(--mr-text); font-size: var(--mr-fs-small); line-height: var(--mr-lh-small); }
 .mr-ds .mr-hero-cta { margin-top: 24px; }
 .mr-ds .mr-hero-media { margin: 0; }
-.mr-ds .mr-hero-media img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; border: 1px solid rgba(197, 160, 89, 0.25); border-radius: var(--mr-radius); }
+.mr-ds .mr-hero-media img { display: block; width: 100%; height: auto; object-fit: cover; object-position: center 30%; border: 1px solid rgba(197, 160, 89, 0.25); border-radius: var(--mr-radius); }
+.mr-ds .mr-hero-media:where(:not(.mr-hero-media-natural)) img { aspect-ratio: 4 / 3; }   /* natural heroes keep the ratio from their width/height attributes */
 
 /* Photo strip / gallery */
 .mr-ds .mr-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mr-grid-gap); margin: 36px 0 0; padding: 0; list-style: none; }
@@ -276,7 +277,6 @@
 
 /* Hero extras */
 .mr-ds .mr-hero-sub { color: var(--mr-text-muted); font-size: var(--mr-fs-body); line-height: var(--mr-lh-body); margin: -10px 0 24px; max-width: var(--mr-measure); }
-.mr-ds .mr-hero-media-natural img { aspect-ratio: auto; }   /* wide photos shown whole */
 
 /* Card headings that are links (related tours) */
 .mr-ds .mr-card-title a { color: var(--mr-gold); text-decoration: none; }
