@@ -125,6 +125,7 @@
   }
   function loadGoogleTag() {
     if (gaLoaded || !MEASURE) return;   // not production, or automated browser: send nothing
+    if (isNotFoundPage()) return;   // not-found page: its URL is visitor-typed text, so nothing is sent (Phase 19C)
     gaLoaded = true;
     w['ga-disable-' + GA_ID] = false;
     var s = d.createElement('script');
@@ -133,7 +134,11 @@
     d.head.appendChild(s);
     w.gtag('js', new Date());
     // single config = single page_view; no Google signals or ad-personalization signals
-    w.gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    w.gtag('config', GA_ID, {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: cleanPageLocation(), page_referrer: cleanReferrer(),
+      page_type: pageType(), page_language: pageLanguage(), tour_slug: tourSlug()
+    });
   }
   function apply(c, isChange) {
     var prev = { analytics: state.analytics, advertising: state.advertising };
@@ -494,10 +499,136 @@
     if (p === '/' || p === '/index.html') return 'home';
     if (/^\/post-/.test(p)) return 'blog_article';
     if (/^\/itinerary-/.test(p)) return 'itinerary';
-    if (/^\/(tours|day-tours|itineraries|blogs)\//.test(p)) return 'hub';
+    if (/^\/(tours|day-tours|itineraries|blogs|things-to-do-in-cairo)\//.test(p)) return 'hub';
     if (/^\/(about|contact|egypt-tour-reviews|process-policies|privacy-policy)\//.test(p)) return 'company';
     if (/^\/(transportation|female-tour-guides-egypt|family-private-tours-egypt)\//.test(p)) return 'service';
     return 'tour';
+  }
+
+  // ---- Page context for GA4 (Phase 19C) ----
+  // Sent through the single config call, so every GA4 event (and the Ads conversion ping
+  // that GA4 forwards for key events) uses these values instead of the raw browser URL.
+  // Data minimisation, not a guarantee: free text that does not look like an email address
+  // or phone number (for example a name typed into a campaign value) cannot be detected.
+  function pageLanguage() {
+    var l = (d.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase();
+    return l === 'es' ? 'es' : 'en';
+  }
+  function decodeAll(v) {           // undo repeated percent-encoding (at most 3 rounds)
+    for (var i = 0; i < 3; i++) {
+      var n;
+      try { n = decodeURIComponent(String(v).replace(/\+/g, ' ')); } catch (e) { break; }
+      if (n === v) break;
+      v = n;
+    }
+    return String(v);
+  }
+  // Email-like: any "@" (also full-width) after decoding. Phone-like: 9 or more digits,
+  // optionally separated by spaces, dots, dashes, slashes or brackets, with or without "+".
+  var PHONE_LIKE = /\d(?:[\s().\/-]*\d){8,}/;
+  function looksPersonal(v) {
+    v = decodeAll(v);
+    return /[@\uFF20]/.test(v) || PHONE_LIKE.test(v);
+  }
+  var UTM_KEYS = /^utm_(source|medium|campaign|term|content|id)$/;
+  var CLICK_KEYS = /^(gclid|gbraid|wbraid|dclid)$/;
+  function cleanParam(k, v) {
+    if (CLICK_KEYS.test(k)) return /^[A-Za-z0-9_-]{1,256}$/.test(v) ? v : null;
+    if (k === 'utm_id' && /^\d{1,20}$/.test(v)) return v;   // numeric campaign IDs
+    v = decodeAll(v);
+    return v.length <= 150 && !looksPersonal(v) ? v : null;
+  }
+  // The not-found page (the only noindex page that loads this script) is served at whatever
+  // URL was requested. Google tags also read that raw URL directly (e.g. the Ads "top" field),
+  // which page_location cannot override, so the Google tag is not loaded there at all.
+  function isNotFoundPage() {
+    return !!d.querySelector('meta[name="robots"][content*="noindex"]');
+  }
+  function cleanPath(p) {
+    return p.split('/').map(function (s) { return s && looksPersonal(s) ? '(redacted)' : s; }).join('/');
+  }
+  // Origin + cleaned path + only campaign and click-ID parameters (first occurrence of each,
+  // values checked); the fragment and every other parameter are dropped.
+  function cleanPageLocation() {
+    try {
+      var u = new URL(location.href), o = [], seen = {};
+      u.search.replace(/^\?/, '').split('&').forEach(function (pair) {
+        if (!pair) return;
+        var i = pair.indexOf('='), k = decodeAll(i < 0 ? pair : pair.slice(0, i)).toLowerCase();
+        if ((!UTM_KEYS.test(k) && !CLICK_KEYS.test(k)) || seen[k]) return;
+        seen[k] = true;
+        var v = cleanParam(k, i < 0 ? '' : pair.slice(i + 1));
+        if (v) o.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+      });
+      return u.origin + cleanPath(u.pathname) + (o.length ? '?' + o.join('&') : '');
+    } catch (e) { return location.origin + '/'; }
+  }
+  // The 107 canonical pages: an internal referrer keeps its path only if it is one of these.
+  var KNOWN_PATHS = ' ' +
+    '/ /about/ /contact/ /process-policies/ /privacy-policy/ /egypt-tour-reviews/ ' +
+    '/transportation/ /tours/ /female-tour-guides-egypt/ /family-private-tours-egypt/ /day-tours/ ' +
+    '/itineraries/ /things-to-do-in-cairo/ /giza-gem/ /grand-egyptian-museum-private-tour/ ' +
+    '/giza-pyramids-sphinx-private-tour/ /cairo-layover-tour/ /day-trips-from-hurghada/ ' +
+    '/alexandria-day-tour/ /memphis-saqqara-dahshur/ /egyptian-museum-nmec-tour/ ' +
+    '/garbage-city-cave-church-tour/ /islamic-coptic-cairo/ /fayoum-day-tour/ ' +
+    '/camel-ride-pyramids/ /nile-felucca-ride/ /nile-dinner-cruise-cairo/ ' +
+    '/khan-el-khalili-bazaar-tour/ /itinerary-2-tours/ /itinerary-3-days/ /itinerary-4-tours/ ' +
+    '/itinerary-5-days-cairo-luxor/ /itinerary-8-days/ /itinerary-10-days/ /itinerary-12-days/ ' +
+    '/itinerary-nile-cruise/ /giza-pyramids-quad-bike-tour/ /luxor-east-bank-tour/ ' +
+    '/luxor-west-bank-tour/ /luxor-hot-air-balloon/ /blogs/ /post-pyramids-gem/ ' +
+    '/post-fayoum-safari/ /post-alexandria-day/ /post-luxor-express/ /post-cairo-activities/ ' +
+    '/post-safety-tips/ /post-best-time-to-visit-egypt/ /post-things-to-do-in-egypt/ ' +
+    '/post-inside-great-pyramid/ /post-how-many-days-in-cairo/ ' +
+    '/post-grand-egyptian-museum-vs-egyptian-museum/ /post-private-tour-guide-cost-egypt/ ' +
+    '/post-egypt-with-kids/ /post-is-private-guide-worth-it-egypt/ ' +
+    '/post-8-10-12-days-egypt-itinerary/ /es/ /es/cairo-islamico-copto/ ' +
+    '/es/consejos-seguridad-viajar-egipto/ /es/contacto/ /es/crucero-con-cena-nilo-el-cairo/ ' +
+    '/es/cuanto-cuesta-guia-privado-egipto/ /es/cuantos-dias-en-el-cairo/ ' +
+    '/es/entrar-gran-piramide-giza/ /es/excursion-alejandria-desde-el-cairo/ ' +
+    '/es/excursion-fayum-safari-desierto/ /es/excursiones-desde-hurghada/ /es/excursiones-un-dia/ ' +
+    '/es/gran-museo-egipcio-vs-museo-egipcio/ /es/guia-de-viaje/ ' +
+    '/es/guia-piramides-giza-gran-museo-egipcio/ /es/guia-safari-fayum-wadi-el-hitan/ ' +
+    '/es/guias-mujeres-egipto/ /es/itinerario-2-tours-el-cairo/ /es/itinerario-3-dias-el-cairo/ ' +
+    '/es/itinerario-4-tours-el-cairo/ /es/itinerario-5-dias-el-cairo-luxor/ /es/itinerarios/ ' +
+    '/es/mejor-epoca-para-viajar-a-egipto/ /es/nosotros/ /es/opiniones/ ' +
+    '/es/paseo-camello-piramides-giza/ /es/paseo-en-globo-luxor/ /es/paseo-faluca-nilo-el-cairo/ ' +
+    '/es/piramides-giza-gran-museo-egipcio/ /es/politica-de-privacidad/ ' +
+    '/es/que-hacer-en-el-cairo-guia/ /es/que-hacer-en-el-cairo/ /es/que-ver-en-alejandria-un-dia/ ' +
+    '/es/que-ver-en-egipto-guia/ /es/que-ver-en-luxor-guia/ /es/reservas-y-politicas/ ' +
+    '/es/tour-bazar-jan-el-jalili/ /es/tour-ciudad-basura-iglesia-cueva/ ' +
+    '/es/tour-escala-el-cairo/ /es/tour-luxor-orilla-este/ /es/tour-luxor-orilla-oeste/ ' +
+    '/es/tour-menfis-saqqara-dahshur/ /es/tour-museo-egipcio-nmec/ ' +
+    '/es/tour-privado-gran-museo-egipcio/ /es/tour-privado-piramides-giza-esfinge/ ' +
+    '/es/tour-quad-piramides-giza/ /es/tours-privados-familias-egipto/ /es/tours/ ' +
+    '/es/transporte-privado-egipto/ /es/vale-la-pena-guia-privado-egipto/ ' +
+    '/es/viajar-a-egipto-con-ninos/ ';
+  // Referrer without query or fragment. External: origin only (enough for source attribution;
+  // their paths can hold names that no pattern recognises). Internal: the path only when it is
+  // a known canonical page, otherwise the origin (e.g. arriving from the not-found page).
+  function cleanReferrer() {
+    try {
+      if (!d.referrer) return undefined;
+      var r = new URL(d.referrer);
+      if (!/^https?:$/.test(r.protocol)) return undefined;
+      var p = r.pathname.replace(/index\.html$/, '');
+      if (r.origin === location.origin && KNOWN_PATHS.indexOf(' ' + p + ' ') !== -1) return r.origin + p;
+      return r.origin + '/';
+    } catch (e) { return undefined; }
+  }
+  var WA_LINK = /^(https?:\/\/(wa\.me|api\.whatsapp\.com)\/|whatsapp:)/i;
+  // tour_slug only for these known tour and itinerary pages (never from other URL paths).
+  var TOUR_SLUGS = ' ' +
+    'giza-gem grand-egyptian-museum-private-tour giza-pyramids-sphinx-private-tour ' +
+    'cairo-layover-tour day-trips-from-hurghada alexandria-day-tour memphis-saqqara-dahshur ' +
+    'egyptian-museum-nmec-tour garbage-city-cave-church-tour islamic-coptic-cairo ' +
+    'fayoum-day-tour camel-ride-pyramids nile-felucca-ride nile-dinner-cruise-cairo ' +
+    'khan-el-khalili-bazaar-tour giza-pyramids-quad-bike-tour luxor-east-bank-tour ' +
+    'luxor-west-bank-tour luxor-hot-air-balloon itinerary-2-tours itinerary-3-days ' +
+    'itinerary-4-tours itinerary-5-days-cairo-luxor itinerary-8-days itinerary-10-days ' +
+    'itinerary-12-days itinerary-nile-cruise ';
+  function tourSlug() {
+    var m = /^\/([a-z0-9-]+)\/(index\.html)?$/.exec(location.pathname);
+    return m && TOUR_SLUGS.indexOf(' ' + m[1] + ' ') !== -1 ? m[1] : undefined;
   }
   var lastContact = { el: null, t: 0 };
   d.addEventListener('click', function (e) {
@@ -505,6 +636,17 @@
     var a = e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '', method = null;
+    if (!SEND_WHATSAPP_EVENT && WA_LINK.test(href)) {
+      // Placement detail for each WhatsApp activation. Reporting only: NOT a key event and
+      // never to be imported into Google Ads. The key event "whatsapp_click" stays the one
+      // GA4 creates from the enhanced-measurement "click", which counts every activation,
+      // so this event is deliberately not de-duplicated, to stay 1:1 with it.
+      w.gtag('event', 'whatsapp_cta_context', {
+        contact_method: 'whatsapp',
+        cta_location: a.closest('.wa-float') ? 'floating_button' : a.closest('header, nav') ? 'header' : a.closest('footer') ? 'footer' : 'content'
+      });
+      return;
+    }
     if (/^tel:/i.test(href)) method = 'phone';
     else if (SEND_WHATSAPP_EVENT && /^(https?:\/\/(wa\.me|api\.whatsapp\.com)\/|whatsapp:)/i.test(href)) method = 'whatsapp';
     else if (/^mailto:/i.test(href) || href.indexOf('/cdn-cgi/l/email-protection') !== -1) method = 'email';
